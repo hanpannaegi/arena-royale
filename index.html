@@ -46,7 +46,7 @@
     "@type": "WebApplication",
     "name": "아레나 배틀로얄",
     "url": "https://hanpannaegi.github.io/arena-royale/",
-    "description": "이름만 넣으면 배틀로얄로 당첨자를 뽑는 무료 내기·추첨 게임. 챔피언, 팀전, 순위 지정 방식을 지원합니다.",
+    "description": "이름만 넣으면 배틀로얄로 당첨자를 뽑는 무료 내기·추첨 게임. 챔피언, 팀전, 순서 지정 방식을 지원합니다.",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
     "inLanguage": "ko",
@@ -499,17 +499,7 @@
     .about details[open] summary::after{transform:rotate(225deg);margin-bottom:-3px;}
     .about details p{padding:0 15px 13px;}
     .about summary:focus-visible,.about-return:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
-    .about-changelog{width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel-2);}
-    .about-changelog table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:.85rem;}
-    .about-changelog th,.about-changelog td{padding:10px 14px;vertical-align:top;overflow-wrap:anywhere;}
-    .about-changelog thead th{color:var(--text);font-weight:700;border-bottom:1px solid var(--line-2);}
-    .about-changelog thead th:first-child{width:132px;}
-    .about-changelog tbody th{font-weight:550;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums;}
-    .about-changelog tbody tr+tr>*{border-top:1px solid rgba(226,232,240,.32);}
 
-    .about-changelog ul{list-style:none;display:grid;gap:0;}
-    .about-changelog li{word-break:keep-all;}
-    @media (max-width: 520px) {.about-changelog thead th:first-child{width:100px;}.about-changelog th,.about-changelog td{padding:9px 8px;font-size:.78rem;}}
     .about-cta{border-top:1px solid var(--line);margin-top:32px;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
     .about-cta h3{margin:0 0 4px;}
     .about-return{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel-2);color:var(--text);padding:10px 18px;font-size:.9rem;font-weight:750;white-space:nowrap;}
@@ -1169,7 +1159,8 @@
     .result-unified .r-actions .result-remap{grid-column:1 / -1;min-height:38px;background:transparent;border:1px dashed #475569;color:#cbd5e1;font-weight:600;}
     .result-unified .r-actions .result-remap:hover{border-color:#94a3b8;color:#f1f5fb;}
     .result-unified .result-cross{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;margin:0;padding:0 6px;font-size:13px;line-height:1.4;color:#94a3b8;}
-    .result-unified .result-cross a{color:#7dd3fc;font-weight:700;text-decoration:none;padding:3px 0;}
+    .result-unified .result-cross a{position:relative;color:#7dd3fc;font-weight:700;text-decoration:none;padding:3px 0;}
+    .result-unified .result-cross a::after{content:"";position:absolute;inset:-9px -7px;}
     .result-unified .result-cross a:hover{text-decoration:underline;}
 
     .result-unified .result-support{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;flex-shrink:0;margin:0;padding:12px 6px;min-height:50px;border:0;border-top:1px solid #344158;background:transparent;color:#ffe4ae;font-size:var(--ui-font);font-weight:500;line-height:1.4;text-align:center;}
@@ -1532,12 +1523,12 @@
 
       <div class="sidebar-main">
       <div class="settings-section fold-card" id="foldCardMode">
-        <button type="button" class="fold-head" id="foldHeadMode" aria-expanded="true" aria-controls="foldBodyMode" onclick="toggleSettingCard('Mode')"><span class="fold-title"><span class="settings-step" id="foldStepMode" aria-hidden="true">01</span>게임 모드</span><span class="fold-summary" id="foldSummaryMode" hidden>미선택</span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="fold-head" id="foldHeadMode" aria-expanded="true" aria-controls="foldBodyMode" onclick="toggleSettingCard('Mode')"><span class="fold-title"><span class="settings-step" id="foldStepMode" aria-hidden="true">01</span>당첨 방식</span><span class="fold-summary" id="foldSummaryMode" hidden>미선택</span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="fold-body" id="foldBodyMode">
         <div class="seg">
           <button type="button" id="modeChampion" aria-pressed="false" onclick="setGameMode('champion',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 4 5 5-7 5 7 4-5-2 13H5z"/></svg>챔피언<small>최후의 1인</small></button>
           <button type="button" id="modeTeam" aria-pressed="false" onclick="setGameMode('team',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg>팀전<small>두 팀의 대결</small></button>
-          <button type="button" id="modeRank" aria-pressed="false" onclick="setGameMode('rank',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>순위 지정<small>원하는 등수</small></button>
+          <button type="button" id="modeRank" aria-pressed="false" onclick="setGameMode('rank',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>순서 지정<small>원하는 등수</small></button>
         </div>
 
         </div>
@@ -1604,7 +1595,7 @@
       </div>
       <div class="match-actions">
         <p class="start-brief" id="startBrief" aria-live="polite"></p>
-        <button type="button" id="btnStart" class="btn btn-start" disabled onclick="startMatch()"><svg class="start-bolt" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4 14h7l-1 8 10-12h-7z"/></svg><span class="start-label">대결 시작</span></button>
+        <button type="button" id="btnStart" class="btn btn-start" disabled onclick="startMatch()"><svg class="start-bolt" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4 14h7l-1 8 10-12h-7z"/></svg><span class="start-label">게임 시작</span></button>
 
         <a id="recordDownload" class="record-download" hidden>녹화 영상 다운로드</a>
       </div>
@@ -1707,7 +1698,7 @@
         </div>
       </dialog>
       <button type="button" id="btnReopen" class="reopen-btn" onclick="reopenResult()">🏆 결과 다시 보기</button>
-      <button type="button" id="btnStageStart" class="stage-start" disabled onclick="startMatch()"><svg class="start-bolt" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4 14h7l-1 8 10-12h-7z"/></svg><span class="start-label">대결 시작</span></button>
+      <button type="button" id="btnStageStart" class="stage-start" disabled onclick="startMatch()"><svg class="start-bolt" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 2 4 14h7l-1 8 10-12h-7z"/></svg><span class="start-label">게임 시작</span></button>
       <div class="result" id="resultModal"><div class="r-card" id="resultCard" role="dialog" aria-modal="true" aria-label="경기 결과"></div></div>
     </main>
     <div class="mobile-dock"><button type="button" id="btnMobileSettings" aria-controls="gameSidebar" aria-expanded="false" onclick="setMobileSettings(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>게임 설정</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
@@ -1719,8 +1710,8 @@
 
   <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
     <div class="record-heading"><h2 id="privacyTitle">개인정보 및 데이터 이용 안내</h2><button type="button" class="icon-btn" aria-label="닫기" onclick="document.getElementById('privacyDialog').close()">×</button></div>
-    <p>2026년 12월 15일 · 아레나 배틀로얄 (한판내기)</p>
-    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단과 설정은 경기 실행 및 이전 명단 불러오기를 위해 브라우저에 저장되며(마지막 명단은 코인 소용돌이·러닝머신 서바이벌과 함께 사용), 초기화 또는 브라우저 사이트 데이터 삭제로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 이전 방식의 주소 쿼리에 포함된 이름은 최초 HTTP 요청에 노출될 수 있습니다.</p>
+    <p>2026년 12월 23일 · 아레나 배틀로얄 (한판내기)</p>
+    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단과 설정은 경기 실행 및 이전 명단 불러오기를 위해 브라우저에 저장되며(마지막 명단은 코인 소용돌이·러닝머신 서바이벌과 함께 사용), 초기화 또는 브라우저 사이트 데이터 삭제로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
     <h3>방문 통계 및 외부 서비스</h3><p>Google Analytics 4로 방문 및 게임 이용 통계를 분석합니다. 쿠키·기기와 브라우저 정보·이용 기록 등이 Google에 의해 처리될 수 있습니다. 게임 이벤트에는 명단을 넣지 않습니다. 광고 개인 최적화와 Google Signals 수집은 이 페이지의 설정에서 비활성화합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 처리 안내</a>에서 자세한 정보를 확인할 수 있습니다. GitHub Pages 및 jsDelivr는 페이지·폰트 제공을 위한 연결 정보를 처리할 수 있습니다.</p>
     <p>카카오톡 공유 버튼을 누르면 그때 카카오 SDK를 불러와 결과 문구(참가자 이름 포함)와 링크를 카카오(카카오톡)로 전달합니다. 카카오의 정책이 적용됩니다.</p>
     <p>후원(LinkTo) 및 건의하기(Google Forms)는 외부 서비스로 이동합니다. 해당 서비스의 정책이 적용되며, 건의 내용에 이름·연락처·계좌번호 등 개인정보를 입력하지 마세요.</p>
@@ -1730,7 +1721,7 @@
   <section class="about" aria-labelledby="aboutTitle">
     <div class="about-in">
       <h2 id="aboutTitle" tabindex="-1">아레나 배틀로얄 — 이름만 넣으면 끝나는 내기·추첨 게임</h2>
-      <p class="about-lead">커피 내기, 점심 내기, 발표 순서 정하기, 청소 당번 뽑기, 경품 추첨, 팀 나누기까지. 이름을 입력하고 <b>대결 시작</b>을 누르면 캐릭터들이 아레나에서 싸우고, 탈락 순서대로 순위가 정해집니다. 설치나 로그인 없이 무료로 즐겨 보세요.</p>
+      <p class="about-lead">커피 내기, 점심 내기, 발표 순서 정하기, 청소 당번 뽑기, 경품 추첨, 팀 나누기까지. 이름을 입력하고 <b>게임 시작</b>을 누르면 캐릭터들이 아레나에서 싸우고, 탈락 순서대로 순위가 정해집니다. 설치나 로그인 없이 무료로 즐겨 보세요.</p>
       <div class="about-facts"><span>2~30명 참가</span><span>8개 아레나</span><button type="button" class="catalog-link" onclick="openGuideSection('itemsTitle')">아이템 도감 ↓</button><span>3가지 당첨 방식</span><span>12종 캐릭터 도형</span><a class="catalog-link" href="/coin-swirl/">코인 소용돌이 →</a><a class="catalog-link" href="/treadmill-run/">러닝머신 서바이벌 →</a></div>
 
       <h3>이럴 때 쓰세요</h3>
@@ -1747,7 +1738,7 @@
       <div class="about-grid">
         <article class="about-card about-mode-champion"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 4 5 5-7 5 7 4-5-2 13H5z"/></svg>챔피언</h4><p>끝까지 살아남은 1명이 승리합니다. 한턱 쏘기나 1등 상품을 정할 때 좋습니다.</p></article>
         <article class="about-card about-mode-team"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg>팀전</h4><p>랜덤 또는 직접 지정으로 두 팀을 편성합니다. 인원이 적은 팀은 체력·공격력 보정을 받습니다.</p></article>
-        <article class="about-card about-mode-rank"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>순위 지정</h4><p>첫 탈락자를 뽑거나 1등·3등·5등처럼 여러 등수를 함께 선택할 수 있습니다.</p></article>
+        <article class="about-card about-mode-rank"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>순서 지정</h4><p>첫 탈락자를 뽑거나 1등·3등·5등처럼 여러 등수를 함께 선택할 수 있습니다.</p></article>
       </div>
 
       <h3>8개의 개성 있는 아레나</h3>
@@ -1777,21 +1768,21 @@
       <h3 id="gameGuideTitle" tabindex="-1">사용 방법</h3>
       <ol class="about-grid about-steps">
         <li class="about-card"><h4>참가자 입력</h4><p>이름은 쉼표나 줄바꿈으로 구분하세요. 둘 다 없으면 띄어쓰기로 나눕니다. 빈칸으로 시작하면 샘플 4명이 대결합니다.</p></li>
-        <li class="about-card"><h4>게임 설정</h4><p>당첨 방식과 아레나를 선택합니다. 순위 지정은 당첨 인원을 먼저 정한 후 등수를 선택하세요.</p></li>
-        <li class="about-card"><h4>대결 시작</h4><p>대결 시작을 누르면 자동으로 전투가 진행됩니다. 결과는 글이나 이미지로 공유할 수 있습니다. PC에서는 Enter로 시작, Space로 일시정지, 결과 화면에서 R로 다시 대결합니다.</p></li>
+        <li class="about-card"><h4>게임 설정</h4><p>당첨 방식과 아레나를 선택합니다. 순서 지정은 당첨 인원을 먼저 정한 후 등수를 선택하세요.</p></li>
+        <li class="about-card"><h4>게임 시작</h4><p>게임 시작을 누르면 자동으로 전투가 진행됩니다. 결과는 글이나 이미지로 공유할 수 있습니다. PC에서는 Enter로 시작, Space로 일시정지, 결과 화면에서 R로 다시 하기합니다.</p></li>
       </ol>
 
       <h3 id="faqTitle" tabindex="-1">자주 묻는 질문</h3>
       <div class="about-faq">
         <details><summary>아이템은 언제 얻고, 효과는 어디서 보나요?</summary><p>등장 예고가 끝나면 먼저 닿은 캐릭터가 획득합니다. 평소에는 0.9초, 중앙 보급 때는 1.3초 후부터 획득할 수 있습니다. <button type="button" class="catalog-link" onclick="openGuideSection('itemsTitle')">아이템 도감 보기 ↑</button></p></details>
         <details><summary>아레나 전용 아이템도 희귀 등급인가요?</summary><p>네. 희귀 등급이 뽑히면 1/3 확률로 현재 아레나의 전용 아이템이 나옵니다. 어떤 아이템이 나오는지는 아레나 선택 화면에서 확인하세요.</p></details>
-        <details><summary>꼴찌가 커피를 사기로 했다면 어떻게 설정하나요?</summary><p><b>순위 지정 → 당첨 인원 1명 → 꼴찌(첫 탈락)</b>를 선택하세요. 참가자를 추가해도 꼴찌가 당첨됩니다. 등수를 직접 누르면 그 등수로 고정됩니다.</p></details>
+        <details><summary>꼴찌가 커피를 사기로 했다면 어떻게 설정하나요?</summary><p><b>순서 지정 → 당첨 인원 1명 → 꼴찌(첫 탈락)</b>를 선택하세요. 참가자를 추가해도 꼴찌가 당첨됩니다. 등수를 직접 누르면 그 등수로 고정됩니다.</p></details>
         <details><summary>당첨자가 정해지면 바로 확인할 수 있나요?</summary><p>선택한 등수가 모두 확정되면 경기 중에도 <b>결과 바로 보기</b>로 당첨자를 확인하고 복사할 수 있습니다. 경기는 계속되며 전체 순위는 종료 후에 나옵니다.</p></details>
         <details><summary>내 캐릭터는 어떻게 찾나요?</summary><p>캐릭터나 이름표, 참가자 카드를 누르면 해당 캐릭터가 강조됩니다. 한 번 더 누르면 해제됩니다. 관전 표시라 경기 결과에는 영향을 주지 않습니다.</p></details>
         <details id="comebackGuide"><summary>왕관은 누구에게 생기나요?</summary><p>개인전에서 체력 선두에게 왕관이 생깁니다. 다른 사람이 체력을 충분히 앞서면 왕관이 옮겨갑니다. 왕관을 쓰면 자기장을 포함해 받는 피해가 <b>15% 증가</b>합니다. 체력이 35% 미만인 캐릭터는 공격 피해가 <b>1.35배</b>로 늘어납니다.</p></details>
         <details><summary>배경음악과 효과음을 따로 조절할 수 있나요?</summary><p>PC에서는 스피커 옆 조절 버튼, 모바일에서는 더보기 메뉴의 <b>소리 설정</b>을 여세요. 음악과 효과음을 각각 조절할 수 있습니다. 스피커 버튼으로 두 소리를 한 번에 끄거나 다시 켤 수 있습니다.</p></details>
         <details><summary>동시에 탈락하면 순위는 어떻게 정하나요?</summary><p>같은 순간에 여러 명이 탈락하면 게임에서 탈락이 먼저 처리된 사람이 더 낮은 순위가 됩니다. 결과창에 동시 탈락 표시가 나옵니다.</p></details>
-        <details><summary>결과는 공정한가요?</summary><p>시작 위치와 경기 진행 요소는 무작위로 결정되며 당첨자는 경기 결과에 따라 정해집니다. 팀전에서는 인원이 적은 팀의 체력과 공격력을 보정합니다. 참가자별 당첨 확률이 동일하다고 보증하지 않습니다.</p></details>
+        <details><summary>결과는 공정한가요?</summary><p>개인전은 모두 같은 체력과 능력으로 시작하고, 출발 자리와 아이템은 매번 무작위로 정해집니다. 이름을 입력한 순서나 캐릭터 모양·색상에 따른 유불리는 없습니다. 팀전에서는 인원이 적은 팀의 체력과 공격력을 보정합니다.</p></details>
         <details><summary>한 사람이 여러 번 참가할 수 있나요?</summary><p>이름 뒤에 *숫자를 붙이세요. 반복 횟수를 합쳐 최대 30명까지 참가할 수 있습니다. 예를 들어 <b>민수*2</b>라고 쓰면 민수가 두 번 참가합니다.</p></details>
         <details><summary>같은 참가자로 다시 하려면 어떻게 공유하나요?</summary><p><b>링크 복사</b>로 명단과 설정을 공유하세요. 링크를 열어 새로 대결하면 결과는 달라질 수 있습니다. 링크를 받은 사람이 명단을 볼 수 있으며, 공유 링크는 암호화되지 않습니다.</p></details>
         <details><summary>휴대폰에서도 되나요?</summary><p>네. 별도 앱 없이 모바일 브라우저에서 그대로 실행됩니다.</p></details>
@@ -1799,35 +1790,6 @@
         <details><summary>캐릭터 색상이나 도형에 따라 유리한가요?</summary><p>아니요. 12가지 도형과 색상은 시각적인 구분 용도이며, 도형이나 색상에 따른 능력치 차이는 없습니다.</p></details>
         <details><summary>대결 영상을 저장할 수 있나요?</summary><p>녹화를 지원하는 브라우저에서 경기 영상을 녹화하고 파일로 저장할 수 있습니다. 지원되는 녹화 방식과 파일 형식은 브라우저에 따라 다릅니다.</p></details>
         <details><summary>참가자 명단은 서버에 저장되나요?</summary><p>게임 전용 서버에 명단을 업로드하지 않습니다. 명단은 브라우저에 저장될 수 있으며 공유 링크에 포함될 수 있으니 닉네임 사용을 권장합니다.</p></details>
-      </div>
-
-      <h3 id="updateGuideTitle" tabindex="-1">최근 업데이트</h3>
-      <p class="about-section-note">주요 기능 추가와 개선 사항을 날짜별로 안내합니다. (한국 시간)</p>
-      <div class="about-changelog">
-        <table aria-labelledby="updateGuideTitle">
-          <thead><tr><th scope="col">날짜</th><th scope="col">업데이트 내용</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><time datetime="2026-12-16">2026.12.16</time></th><td><ul>
-              <li>근접전 이름표, 결승 연출, 모바일 가로 화면과 결과창 개선</li>
-              <li>보호막 등 아이템 효과 조정, 포털 통과 후 충돌 강화와 압축벽 충격 추가</li>
-              <li>아이템 도감과 아레나별 전용 아이템 안내 추가</li>
-              <li>소규모 대결 속도와 맵별 음악 개선, 모바일 시작 버튼 고정</li>
-              <li>꼴찌 자동 선택과 경기 중 당첨 결과 확인 지원</li>
-            </ul></td></tr>
-            <tr><th scope="row"><time datetime="2026-12-15">2026.12.15</time></th><td><ul><li>경기 결과 카카오톡 공유 추가</li></ul></td></tr>
-            <tr><th scope="row"><time datetime="2026-12-11">2026.12.11</time></th><td><ul>
-              <li>아레나 추가 및 전투 연출 개선</li>
-              <li>캐릭터 디자인 및 참가 인원 조정</li>
-              <li>게임 설정 및 편의 기능 개선</li>
-              <li>PC·모바일 UI 및 이용 안내 개선</li>
-              <li>접이식 게임 설정 및 요약 표시 추가</li>
-              <li>모바일 경기 화면 및 설정창 개선</li>
-              <li>참가자별 캐릭터 미니 카드 추가</li>
-              <li>주요 경기 기록 6종 및 반응형 카드 추가</li>
-            </ul></td></tr>
-            <tr><th scope="row"><time datetime="2026-12-10">2026.12.10</time></th><td>아레나 배틀로얄 초기 버전 개발</td></tr>
-          </tbody>
-        </table>
       </div>
 
       <div class="about-cta">
@@ -3280,7 +3242,7 @@
       const card=$('foldCardExtra');if(card)card.hidden=!extra;
       if(!extra)openSettingCards.delete('Extra');
       setText('foldStepMap',extra?'04':'03');
-      setText('foldSummaryMode',({champion:'챔피언',team:'팀전',rank:'순위 지정'})[gameMode]||'미선택');
+      setText('foldSummaryMode',({champion:'챔피언',team:'팀전',rank:'순서 지정'})[gameMode]||'미선택');
       $('foldSummaryMode').dataset.mode=gameMode||'none';
       $('foldSummaryMode').dataset.incomplete=String(!gameMode);
       setText('foldSummaryRoster',isSampleInput()?'샘플 4명':`총 ${n}명`);
@@ -3317,7 +3279,7 @@
       ['btnStart','btnStageStart'].forEach((id) => { const b = $(id); if (b) b.disabled = locked || !gameMode || count < 2 || !validRanks || invalidCount(); });
       const shuffle = $('btnShuffle');
       if (shuffle) shuffle.disabled = locked || count < 2;
-      for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'게임 모드를 선택하세요':isSampleInput()?'샘플 대결 시작':'대결 시작'; } }
+      for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'당첨 방식를 선택하세요':isSampleInput()?'샘플 게임 시작':'게임 시작'; } }
       updateStartBrief(count, validRanks);
       syncMatchControls();
       updatePreviousNamesButton();
@@ -4223,7 +4185,7 @@
       if (f.hp < f.minHp) f.minHp = f.hp;
       if (f.hp <= 0) {
         const knocked = label === '자기장' && f.knockBy && now - f.knockAt < 1500;
-        eliminateFighter(f, knocked ? f.knockBy + '·장외' : label, color, null, now);
+        eliminateFighter(f, knocked ? f.knockBy + '·장외' : label, knocked && f.knockColor || color, null, now);
       }
     }
 
@@ -4232,7 +4194,7 @@
       if (attacker && attacker.team && attacker.team === target.team) return;
       const resistance = now<target.steelUntil ? 0.28 : now<target.giantUntil ? 0.64 : 1;
       target.vx += kx*resistance; target.vy += ky*resistance;
-      if (attacker ? Math.hypot(kx, ky) > 3 : label) { target.knockBy = attacker ? attacker.name : label; target.knockAt = now; }
+      if (attacker ? Math.hypot(kx, ky) > 3 : label) { target.knockBy = attacker ? attacker.name : label; target.knockColor = attacker?.color || labelColor; target.knockAt = now; }
       if (now < target.shieldUntil) {
         target.guardHit=now;target.guardAngle=Math.atan2(-ky,-kx);
         sfx('block',target.x);
@@ -5886,7 +5848,7 @@
       detailBtn.onclick=()=>{const open=detail.hidden;detail.hidden=!open;card.classList.toggle('details-open',open);detailBtn.setAttribute('aria-expanded',String(open));detailBtn.querySelector('span').textContent=open?'상세정보 접기':'상세정보 보기';};
       rank.appendChild(detailBtn);
       const actions = el('div', 'r-actions');
-      const again = el('button', 'btn btn-start', '다시 대결');
+      const again = el('button', 'btn btn-start', '다시 하기');
       again.type = 'button';
       again.title = mapChoice === 'random' ? '같은 참가자 · 랜덤 아레나로 다시' : '같은 참가자 · 같은 아레나로 다시';
       again.onclick = () => { resetMatch(); startMatch(); };
@@ -6076,7 +6038,7 @@
       g.fillText(`${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`, W - P, P + 26);
       g.textAlign = 'center';
       g.fillStyle = '#cbd5e1'; g.font = `600 34px ${FONT}`;
-      g.fillText(fit((team ? '팀 대결 결과' : res.mode === 'rank' ? '순위 지정' : '최후의 1인'), W - P * 2), W / 2, 160);
+      g.fillText(fit((team ? '팀 대결 결과' : res.mode === 'rank' ? '순서 지정' : '최후의 1인'), W - P * 2), W / 2, 160);
       g.fillStyle = accent; g.font = `800 30px ${FONT}`;
       g.fillText(fit(team ? 'TEAM VICTORY' : res.mode === 'rank' ? prizeLabel(resultRanks(res),n) : 'CHAMPION',W-P*2), W / 2, 214);
       g.fillStyle = '#f8fafc'; g.font = `800 66px ${FONT}`;
@@ -9339,7 +9301,7 @@
           if (gb) gb.style.width = `${(hb / tot) * 100}%`;
         }
       }
-      // 순위 지정: 다음 탈락자가 당첨일 때 화면 테두리 강조
+      // 순서 지정: 다음 탈락자가 당첨일 때 화면 테두리 강조
       const aliveN = fighters.filter((f) => f.alive).length;
       const hot = live && !pendingResult && gameMode === 'rank' && aliveN >= 2 && selectedRanks.includes(aliveN) && simTime >= countdownUntil;
       stageArea.classList.toggle('hot', hot);
@@ -9456,7 +9418,7 @@
         recordState='armed';
         $('recordDialog').close();
         if(running&&!pendingResult)startRecording();
-        else showToast('녹화 예약 완료 · 대결 시작 시 녹화');
+        else showToast('녹화 예약 완료 · 게임 시작 시 녹화');
         resumeRecordDialog();updateRecordButton();
       }catch(err){
         releaseRecordTab();
