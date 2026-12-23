@@ -2797,7 +2797,10 @@
       return Math.max(.01,Math.min(w/2-5,h/2-safeY)/platformExtent);
     }
     function mobileArenaGeometry(w,h,hudBottom){
-      const radius=platformScale(w,h)*WORLD_R,center=h/2;
+      const scale=platformScale(w,h),radius=scale*WORLD_R,extent=scale*platformExtent;
+      // Portrait: center the deck in the space below the HUD, but keep the feed area when there was one.
+      const lowest=h-Math.max(extent+1,h/2-radius>=186?radius+186:0);
+      const center=h>w?Math.max(h/2,Math.min((hudBottom+h)/2,lowest)):h/2;
       const top=Math.min(Math.max(0,hudBottom),center-radius);
       return {center,radius,top,bottom:h-top,toastBottom:Math.max(8,h-center-radius-48)};
     }
