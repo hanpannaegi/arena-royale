@@ -3278,7 +3278,7 @@
       ['btnStart','btnStageStart'].forEach((id) => { const b = $(id); if (b) b.disabled = locked || !gameMode || count < 2 || !validRanks || invalidCount(); });
       const shuffle = $('btnShuffle');
       if (shuffle) shuffle.disabled = locked || count < 2;
-      for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'당첨 방식를 선택하세요':isSampleInput()?'샘플 게임 시작':'게임 시작'; } }
+      for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'당첨 방식을 선택하세요':isSampleInput()?'샘플 게임 시작':'게임 시작'; } }
       updateStartBrief(count, validRanks);
       syncMatchControls();
       updatePreviousNamesButton();
