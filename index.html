@@ -70,7 +70,7 @@
   <meta name="twitter:description" content="오늘 커피 살 사람은 누구? 이름을 입력하고 무료 배틀로얄 한 판으로 정해 보세요. 랜덤 당첨자 뽑기와 팀 나누기도 할 수 있어요." />
   <meta name="twitter:image" content="https://hanpannaegi.github.io/arena-royale/og-image.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1122' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M32 12l6 14h-12z' fill='%23facc15'/%3E%3Crect x='17' y='33' width='13' height='13' rx='3' fill='%23f472b6'/%3E%3Ccircle cx='42' cy='40' r='7' fill='%2334d399'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" crossorigin="anonymous" media="print" onload="this.media='all'" />
   <style>
     :root {
       --bg: #04060d;
@@ -2849,7 +2849,11 @@
     // 명단을 쓰는 동안에만 설정 창을 키운다. 줄이는 것은 조금 늦춰 누르던 단추가 움직이지 않게 한다.
     {const ta=$('participantsInput');let later=0;
       ta?.addEventListener?.('focus',()=>{clearTimeout(later);$('gameLayout')?.classList.add('typing');});
-      ta?.addEventListener?.('blur',()=>{later=setTimeout(()=>{$('gameLayout')?.classList.remove('typing');updateHudSpacing();},380);});}
+      ta?.addEventListener?.('blur',()=>{later=setTimeout(()=>{$('gameLayout')?.classList.remove('typing');updateHudSpacing();},380);});
+      // 이름을 여러 줄로 넣으면 입력칸도 함께 늘린다.
+      const size=v=>{ta.style.height=ta.style.maxHeight=v;};
+      ta?.addEventListener?.('input',()=>{size('');if(ta.scrollHeight>ta.clientHeight+2)size(Math.min(innerHeight<560?92:132,ta.scrollHeight+2)+'px');});
+      document.addEventListener?.('click',()=>setTimeout(()=>{if(ta&&!ta.value)size('');},0));}
 
     // ================= 전체화면 (경기장 영역만) =================
     // 아이폰 사파리처럼 요소 전체화면을 지원하지 않는 브라우저에서는 버튼을 숨김
@@ -7100,6 +7104,25 @@
       return c;
     }
 
+    // 오로라 띠는 옆으로만 흐른다. 한 물결만큼 길게 그려 두고 밀어 가며 붙여, 매 장면 넓은 선을 다시 긋지 않는다.
+    const auroraStrips = new Map();
+    function auroraStrip(color) {
+      const key = color + '|' + viewW;
+      if (!auroraStrips.has(key)) {
+        if (auroraStrips.size > 3) auroraStrips.clear();
+        const w = Math.ceil(viewW + Math.PI * 2 / 0.006), h = 112, c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const g = c.getContext('2d');
+        if (!g) return null;
+        g.beginPath();
+        for (let x = -20; x <= w + 20; x += 20) x > -20 ? g.lineTo(x, h / 2 + Math.sin(x * 0.006) * 26) : g.moveTo(x, h / 2 + Math.sin(x * 0.006) * 26);
+        // Soft aurora ribbon: layered strokes instead of one hard band.
+        g.lineCap = 'round'; g.lineJoin = 'round';
+        [[54, 0.035], [34, 0.05], [16, 0.06], [4, 0.08]].forEach(([lw, a]) => { g.strokeStyle = `rgba(${color},${a})`; g.lineWidth = lw; g.stroke(); });
+        auroraStrips.set(key, { c, w, h });
+      }
+      return auroraStrips.get(key);
+    }
     function drawBackground(now) {
       const map = MAP_CONFIGS[currentMapKey];
       drawSurround(map);
@@ -7127,16 +7150,10 @@
       });
       ctx.globalAlpha = 1;
       if (currentMapKey === 'ice') {
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         for (let k = 0; k < 3; k++) {
-          ctx.beginPath();
-          for (let x = 0; x <= viewW; x += 20) {
-            const y = viewH * (0.08 + k * 0.05) + Math.sin(x * 0.006 + t * (0.4 + k * 0.2) + k) * 26;
-            x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-          }
-          // Soft aurora ribbon: layered strokes instead of one hard band.
-          const col = k === 1 ? '167,139,250' : '103,232,249';
-          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          [[54, 0.035], [34, 0.05], [16, 0.06], [4, 0.08]].forEach(([w, a]) => { ctx.strokeStyle = `rgba(${col},${a})`; ctx.lineWidth = w; ctx.stroke(); });
+          const strip = auroraStrip(k === 1 ? '167,139,250' : '103,232,249'), wave = Math.PI * 2 / 0.006;
+          if (strip) ctx.drawImage(strip.c, -(((t * (0.4 + k * 0.2) + k) / 0.006) % wave), viewH * (0.08 + k * 0.05) - strip.h / 2, strip.w, strip.h);
         }
       }
     }
