@@ -9160,6 +9160,7 @@
       badge.style.transform = 'translate(-50%,0) scale(' + Math.min(1.06, scale) + ')';
     }
 
+    const shot={x:0,y:0,s:1};
     function drawAnnounce(now) {
       let text = null, sub = null, color = '#ffffff', k = 0, big = 1, hero = false;
       if (running && now < countdownUntil) {
@@ -9185,8 +9186,10 @@
       if (hero && !countdown) {
         // 우승 자막은 세 게임이 같은 모양을 쓴다
         const tall=viewH>viewW, size=Math.max(30,Math.min(60,viewW*(tall?.105:.05))), font=(w,z)=>`${w} ${z}px 'Pretendard', 'Apple SD Gothic Neo', sans-serif`;
-        ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,k));ctx.translate(viewW/2,tall?Math.min(viewH-size-70,arenaCenterY+viewW*.40):Math.min(viewH-size-44,arenaCenterY+viewH*.27));ctx.scale(big,big);
-        ctx.font=font(900,size);const w=Math.min(viewW*.92,Math.max(ctx.measureText(text).width+60,170)),lab=sub?20:0;
+        ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,k));ctx.font=font(900,size);const w=Math.min(viewW*.92,Math.max(ctx.measureText(text).width+60,170)),lab=sub?20:0;
+        const top=labelTopPx+12+size*.5+lab+14,champ=gameMode==='champion'?pendingResult?.rankingFighters[0]:null;
+        const under=champ&&shot.y+champ.y*shot.s-champ.r*shot.s-56<top+size*.5+18&&Math.abs(shot.x+champ.x*shot.s-viewW/2)<w/2+champ.r*shot.s;
+        ctx.translate(viewW/2,under?tall?Math.min(viewH-size-70,arenaCenterY+viewW*.40):Math.min(viewH-size-44,arenaCenterY+viewH*.27):top);ctx.scale(big,big);
         ctx.fillStyle='rgba(6,12,28,.92)';roundRect(-w/2,-size*.5-lab-14,w,size+lab+32,24);ctx.fill();ctx.strokeStyle='#ffd35c';ctx.lineWidth=2;ctx.stroke();
         ctx.textAlign='center';ctx.textBaseline='middle';if(sub){ctx.font=font(700,16);ctx.fillStyle='#ffd35c';ctx.fillText(sub,0,-size*.5-lab+6);}
         ctx.font=font(900,size);ctx.fillStyle=color;ctx.fillText(text,0,size*.08+4,w-32);ctx.restore();return;
@@ -9274,6 +9277,7 @@
       const centerX = closeUp ? viewW/2+sx-cam.x*s : Math.max(limit, Math.min(viewW-limit,viewW/2+sx-cam.x*s));
       const centerY = closeUp ? arenaCenterY+sy-cam.y*s : Math.max(limit, Math.min(viewH-limit,arenaCenterY-platformDrop*worldScale+sy-cam.y*s))+platformDrop*s;
       if(mobileArenaBounds)setToastBottom(Math.max(8,viewH-centerY-WORLD_R*s-48));
+      shot.x=centerX;shot.y=centerY;shot.s=s;
       ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * centerX, dpr * centerY);
 
       const hopTop=((mobileArenaBounds?.top ?? labelTopPx)-centerY)/s+48/Math.max(worldScale,.45);
