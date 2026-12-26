@@ -4313,7 +4313,7 @@
         killer.kills += 1;
         if (!headlessMode && killer.alive && killer.hp < killer.maxHp * 0.15 && comebackShown < 2) {
           comebackShown++;
-          floatText(killer.x, killer.y - killer.r - 58, '역전!', '#ff9fb0', 20);
+          floatText(killer, '역전!', '#ff9fb0', 20);
           rings.push({ x: killer.x, y: killer.y, r: killer.r, max: killer.r + 60, life: 1, color: '#fb7185', w: 6 });
         }
       }
@@ -4881,11 +4881,10 @@
       vfxStreaks(x, y, 22, color, 12, 26, 18);
     }
 
-    function floatText(x, y, text, color, size) {
+    function floatText(f, text, color, size) {
       if (headlessMode) return;
       if (floatTexts.length >= 2) floatTexts.shift();
-      const lab = labelUnit();
-      floatTexts.push({ x, y: y - 26 * lab, text, color, size: size || 14, life: 48, max: 48 });
+      floatTexts.push({ f, text, color, size: size || 14, life: 66, max: 66 });
     }
 
     const opponent = (f, other) => other.alive && f.id !== other.id && (!f.team || f.team !== other.team);
@@ -5260,9 +5259,9 @@
       }
     }
 
-    function doAnnounce(text, sub, color, hero = false) {
+    function doAnnounce(text, sub, color, hero = false, dur = hero ? 1300 : 1800) {
       if (headlessMode) return;
-      announce = { text, sub, color, hero, t0: simTime + (hero ? 380 : 0), dur: hero ? 1300 : 1050 };
+      announce = { text, sub, color, hero, t0: simTime + (hero ? 380 : 0), dur };
     }
 
     // ================= 경기 흐름 =================
@@ -6205,7 +6204,7 @@
           const before=f.hp;f.hp=Math.max(f.hp,f.maxHp*(DUEL_FLOOR+DUEL_KEEP*f.hp/f.maxHp));
           if(f.hp>before){showHealthChange(f,before,now,false);if(!headlessMode)vfxShock(f.x,f.y,f.r,f.r+64,'#7dffc8',26,8);}
         }
-        if(gameMode!=='team'&&!headlessMode)doAnnounce(alive.map(f=>[...f.name].length>7?[...f.name].slice(0,7).join('')+'…':f.name).join('  vs  '),'결승 · 둘 다 체력 회복','#8dffcf');
+        if(gameMode!=='team'&&!headlessMode)doAnnounce(alive.map(f=>[...f.name].length>7?[...f.name].slice(0,7).join('')+'…':f.name).join('  vs  '),'결승 · 둘 다 체력 회복','#8dffcf',false,3400);
       }
       if (duel && gameMode!=='team') {
         // Ease back into damage after the last elimination, then accelerate long duels.
@@ -8478,8 +8477,7 @@
       const small=running && list.length<10;
       ctx.font=`650 ${(small?14:13.5)*lab}px 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`;
       const fontKey=ctx.font;
-      const placed=[], occupied=list.some(f=>f.hpChange?.label) ? tags.slice() : null;
-      if(occupied)for(const it of fieldItems)occupied.push({x0:it.x-25,x1:it.x+25,y0:it.y-25,y1:it.y+25,weight:5});
+      const placed=[];
       const priority=f=>f===watched?2:f.id===crown.id?1:0;
       // Resolve the selected fighter first, then the leader and stable spawn order.
       const order=list.slice().sort((a,b)=>priority(b)-priority(a)||a.id-b.id);
@@ -8488,46 +8486,17 @@
         if(f._lwKey!==key){f._lw=ctx.measureText(f.name).width;f._lwKey=key;}
         const r=f.r,w=Math.max(r*2.3,(small?34:28)*lab,Math.min(108*lab,f._lw))+4*lab;
         const y=fighterScreenY(f,now),x=Math.max(left+w/2,Math.min(right-w/2,f.x));
-        return {f,r,w,x,y,anchor:x,base:y-r,half:Math.min(54*lab,f._lw/2)+3*lab};
+        return {f,r,w,x,y};
       });
-      // Keep the vertical anchor fixed. Separate close labels sideways, sharing
-      // the minimum displacement and returning smoothly after contact.
-      if(running && !pendingResult && list.length<=15){
-        const sorted=rows.slice().sort((a,b)=>a.anchor-b.anchor||a.f.id-b.f.id);
-        for(const a of rows){
-          const reach=Math.min(30*lab,a.half+8*lab);
-          a.lo=Math.max(left+a.w/2,a.anchor-reach);
-          a.hi=Math.min(right-a.w/2,a.anchor+reach);
-          a.x=Math.max(a.lo,Math.min(a.hi,a.anchor+(a.f._shift||0)*.70));
-        }
-        for(let pass=0;pass<4;pass++){
-          let changed=false;
-          for(let i=0;i<sorted.length;i++)for(let j=i+1;j<sorted.length;j++){
-            const a=sorted[i],b=sorted[j],dy=Math.abs(a.base-b.base);
-            if(dy>=25*lab)continue;
-            const span=(a.half+b.half)*Math.min(1,(25-dy/lab)/7);
-            const need=span-(b.x-a.x);
-            if(need<=.01)continue;
-            const dx=Math.min(a.x-a.lo,Math.max(need/2,need-(b.hi-b.x)));
-            a.x-=dx;b.x=Math.min(b.hi,b.x+need-dx);changed=true;
-          }
-          if(!changed)break;
-        }
-      }
-      for(const {f,r,w,x,y,anchor} of rows){
-        f._nameX=x; f._shift=x-anchor;
+      for(const {f,r,w,x,y} of rows){
+        f._nameX=x;
         // Names, bars and crowns stay above the fighter, including at the edge of the arena.
         const crownPad=crown.id===f.id?16*lab:0;
         const box={x0:x-w/2,x1:x+w/2,y0:y-r-28*lab-crownPad,y1:y-r-3*lab};
         f._labelDim=list.length>15 && f!==watched && placed.some(b=>box.x0<b.x1 && box.x1>b.x0 && box.y0<b.y1 && box.y1>b.y0);
         if(!f._labelDim)placed.push(box);
-        if(occupied){
-          const pad=(f===watched?9:3)*lab+r*0.2;
-          occupied.push({x0:f.x-r-pad,x1:f.x+r+pad,y0:y-r-pad,y1:y+r+pad},
-            {x0:box.x0-3*lab,x1:box.x1+3*lab,y0:box.y0-lab,y1:box.y1+lab,weight:f===watched?90:12});
-        }
       }
-      return {tags,occupied};
+      return tags;
     }
 
     // A polished enamel surface and a two-part bevel baked once per silhouette/colour.
@@ -8756,39 +8725,17 @@
       f.hpChange={at,from:before/f.maxHp,to:f.hp/f.maxHp,label,positive:delta>0};
     }
     const healthTags=[];
-    function drawHealthTags(now,layout) {
+    function drawHealthTags(now) {
       if(!healthTags.length)return;
       const m=ctx.getTransform();
       ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);
       const small=viewW<490, h=small?21:24;
       ctx.font='800 '+(small?12:14)+'px Pretendard, "Malgun Gothic", sans-serif';
       ctx.textAlign='center';ctx.textBaseline='middle';
-      const used=(layout.occupied||[]).map(b=>({
-        x:((b.x0+b.x1)*m.a/2+m.e)/dpr, y:((b.y0+b.y1)*m.d/2+m.f)/dpr,
-        w:(b.x1-b.x0)*m.a/dpr,h:(b.y1-b.y0)*m.d/dpr,weight:b.weight||1
-      }));
-      for (const {x,ny,crownOn,change} of healthTags) {
+      for (const {x,ny,change} of healthTags) {
         const u=(now-change.at)/1050, w=ctx.measureText(change.label).width+16;
         const cx=Math.max(w/2+3,Math.min(viewW-w/2-3,(m.a*x+m.e)/dpr));
-        const base=(m.d*ny+m.f)/dpr;
-        const lift=calmMotion()?0:9*easeOut(u);
-        let cy=base-30-lift-(crownOn?19:0);
-        const top=labelTopPx+h/2, bottom=viewH-h/2-5;
-        if(cy<top)cy=base+53;
-        if(cy>bottom)cy=base-60;
-        cy=Math.max(top,Math.min(bottom,cy));
-        // Leave item names and the selected fighter readable during healing and swaps.
-        const step=-(h+3);
-        let best=Infinity, pos=cy;
-        for(const candidate of [cy,cy+step,cy+2*step,cy-3*step,cy-4*step]){
-          if(candidate<top || candidate>bottom)continue;
-          let overlap=0;
-          for(const p of used)if(Math.abs(p.x-cx)<(p.w+w)/2 && Math.abs(p.y-candidate)<(p.h+h)/2+1)overlap+=p.weight;
-          if(overlap<best){pos=candidate;best=overlap;}
-          if(!overlap)break;
-        }
-        cy=pos;
-        used.push({x:cx,y:cy,w,h,weight:100});
+        const cy=Math.max(labelTopPx+h/2,(m.d*ny+m.f)/dpr-34-(change.crown?19:0));
         const col=change.positive?'#64ffaf':'#ff8a96';
         ctx.globalAlpha=Math.min(1,Math.max(0,(1-u)*4));
         ctx.fillStyle=change.positive?'#042e24':'#420f21';
@@ -8820,7 +8767,8 @@
           ratio+=(change.from-change.to)*(1-easeOut(age/400));
           ratio=Math.min(1,Math.max(0,ratio)); shown=ratio;
         }
-        if(change.label)healthTags.push({x,ny,crownOn:crown.id===f.id,change});
+        change.crown??=crown.id===f.id;
+        if(change.label)healthTags.push({x,ny,change});
       } else if(change) f.hpChange=null;
       if(running && !pendingResult){
         watchTargets.push({f,x:(m.a*f.x+m.e)/dpr,y:(m.d*y+m.f)/dpr,r:r*m.a/dpr,
@@ -9126,16 +9074,17 @@
       ctx.lineJoin = 'round';
       for (let i = floatTexts.length - 1; i >= 0; i--) {
         const t = floatTexts[i];
-        t.life -= 1; t.y -= 0.7;
+        t.life -= 1;
         if (t.life <= 0) { floatTexts.splice(i, 1); continue; }
         const k = t.life / t.max;
         const pop = k > 0.85 ? 1 + (k - 0.85) * 3 : 1;
         ctx.globalAlpha = Math.min(1, k * 2.2);
         ctx.font = `750 ${t.size * lab * pop}px 'Pretendard', sans-serif`;
         ctx.lineWidth = 4 * lab; ctx.strokeStyle = 'rgba(3,6,14,0.85)';
-        ctx.strokeText(t.text, t.x, t.y);
+        const x = t.f.x, y = t.f.y - t.f.r - 66 * lab;
+        ctx.strokeText(t.text, x, y);
         ctx.fillStyle = t.color;
-        ctx.fillText(t.text, t.x, t.y);
+        ctx.fillText(t.text, x, y);
       }
       ctx.restore();
     }
@@ -9176,7 +9125,7 @@
         const e = (now - announce.t0) / announce.dur;
         if (e < 0) { updateCombatAnnouncement(null); return; }
         if (e >= 1) announce = null;
-        else { text = announce.text; sub = announce.sub; color = announce.color; hero = !!announce.hero; k = e < 0.15 ? e / 0.15 : e > 0.75 ? (1 - e) / 0.25 : 1; big = e < 0.15 ? 1.4 - e / 0.15 * 0.4 : 1; }
+        else { text = announce.text; sub = announce.sub; color = announce.color; hero = !!announce.hero; const a = hero ? 0.15 : 160 / announce?.dur, z = hero ? 0.25 : 260 / announce?.dur; k = e < a ? e / a : e > 1 - z ? (1 - e) / z : 1; big = e < a ? 1.4 - e / a * 0.4 : 1; }
       }
       const countdown = running && now < countdownUntil;
       // Mid-match events use the HTML badge so they never cover fighters; the canvas draws only the countdown and the finish title.
@@ -9319,13 +9268,13 @@
       if(!duel)drawParticles();
       drawFloatTexts();
       healthTags.length=0;
-      const layout=planNameLabels(list,now);
-      if(!pendingResult)drawItemLabels(layout.tags);
+      const tags=planNameLabels(list,now);
+      if(!pendingResult)drawItemLabels(tags);
 
       if(duel || watched)list.forEach(f=>drawFocus(f,now,duel));
       for(const f of list)if(f!==watched)drawFighterLabel(f,now);
       if(watched)drawFighterLabel(watched,now);
-      drawHealthTags(now,layout);
+      drawHealthTags(now);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // 비네트
