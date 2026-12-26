@@ -117,7 +117,7 @@ async function checkMaps(browser,url) {
       ctx.setTransform(dpr*worldScale,0,0,dpr*worldScale,dpr*viewW/2,dpr*arenaCenterY);
       planNameLabels(pair,simTime);
       ctx.restore();
-      if(Math.abs(pair[1]._nameX-pair[0]._nameX)<(pair[0]._lw+pair[1]._lw)/2)throw Error('duel label overlap');
+      if(pair.some(f=>Math.abs(f._nameX-f.x)>.01))throw Error('name label left its fighter');
       for(let i=0;i<100;i++){
         leader.hop=9;
         updateHop(leader,simTime+i*STEP,-WORLD_R);
