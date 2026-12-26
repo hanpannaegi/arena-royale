@@ -304,8 +304,6 @@
     }
     .pill b { color: var(--text); }
     .pill.phase b { color: #7dd3fc; }
-    .pill.phase.p2 b { color: #fde047; }
-    .pill.phase.p3 b { color: #fb7185; }
 
     .toast {
       position: absolute;
@@ -717,8 +715,6 @@
     .hud .pill { background:rgba(5,9,20,.88); border-color:rgba(148,163,184,.34); font-weight:500; line-height:1.3; text-shadow:0 1px 2px #0009; }
     #hudStatusPill b { color:#93c5fd; }
     #hudZone { color:#86efac; }
-    .hud .pill.phase.p2 b { color:#fde68a; }
-    .hud .pill.phase.p3 b { color:#fda4af; }
     .toast { font-weight:650; line-height:1.45; color:#ffe49a; max-width:calc(100% - 28px); white-space:normal; overflow-wrap:anywhere; text-align:center; text-shadow:0 1px 2px #0009; }
     .combat-announcement { display:none; position:absolute; top:64px; left:50%; transform:translate(-50%,0); width:max-content; max-width:calc(100% - 24px); text-align:center; pointer-events:none; z-index:8; border:1px solid var(--event-color,#fb7185); border-radius:12px; background:rgba(7,12,24,.91); padding:7px 12px; box-shadow:0 4px 18px #0006; color:var(--event-color,#fb7185); }
     .combat-announcement[hidden] { display:none !important; }
@@ -1158,9 +1154,9 @@
     @media(min-width:861px){.stage:not(.mobile-toolbar) .result-unified .r-actions .btn{padding-block:8.5px 7.5px;}}
     .result-unified .r-actions .result-remap{grid-column:1 / -1;min-height:38px;background:transparent;border:1px dashed #475569;color:#cbd5e1;font-weight:600;}
     .result-unified .r-actions .result-remap:hover{border-color:#94a3b8;color:#f1f5fb;}
-    .result-unified .result-cross{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;margin:0;padding:0 6px;font-size:13px;line-height:1.4;color:#94a3b8;}
+    .result-unified .result-cross{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;margin:0;padding:0;font-size:13px;line-height:1.4;color:#94a3b8;}
     .result-unified .result-cross a{position:relative;color:#7dd3fc;font-weight:700;text-decoration:none;padding:3px 0;}
-    .result-unified .result-cross a::after{content:"";position:absolute;inset:-9px -7px;}
+    .result-unified .result-cross a::after{content:"";position:absolute;inset:-9px -6px;}
     .result-unified .result-cross a:hover{text-decoration:underline;}
 
     .result-unified .result-support{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;flex-shrink:0;margin:0;padding:12px 6px;min-height:50px;border:0;border-top:1px solid #344158;background:transparent;color:#ffe4ae;font-size:var(--ui-font);font-weight:500;line-height:1.4;text-align:center;}
@@ -1719,7 +1715,7 @@
   <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
     <div class="record-heading"><h2 id="privacyTitle">개인정보 및 데이터 이용 안내</h2><button type="button" class="icon-btn" aria-label="닫기" onclick="document.getElementById('privacyDialog').close()">×</button></div>
     <p>2026년 12월 23일 · 아레나 배틀로얄 (한판내기)</p>
-    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단과 설정은 경기 실행 및 이전 명단 불러오기를 위해 브라우저에 저장되며(마지막 명단은 코인 소용돌이·러닝머신 서바이벌과 함께 사용), 초기화 또는 브라우저 사이트 데이터 삭제로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
+    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단과 설정은 경기 실행 및 이전 명단 불러오기를 위해 브라우저에 저장되며(마지막 명단은 한판내기의 다른 게임과 함께 사용), 초기화 또는 브라우저 사이트 데이터 삭제로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
     <h3>방문 통계 및 외부 서비스</h3><p>Google Analytics 4로 방문 및 게임 이용 통계를 분석합니다. 쿠키·기기와 브라우저 정보·이용 기록 등이 Google에 의해 처리될 수 있습니다. 게임 이벤트에는 명단을 넣지 않습니다. 광고 개인 최적화와 Google Signals 수집은 이 페이지의 설정에서 비활성화합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 처리 안내</a>에서 자세한 정보를 확인할 수 있습니다. GitHub Pages 및 jsDelivr는 페이지·폰트 제공을 위한 연결 정보를 처리할 수 있습니다.</p>
     <p>카카오톡 공유 버튼을 누르면 그때 카카오 SDK를 불러와 결과 문구(참가자 이름 포함)와 링크를 카카오(카카오톡)로 전달합니다. 카카오의 정책이 적용됩니다.</p>
     <p>후원(LinkTo) 및 건의하기(Google Forms)는 외부 서비스로 이동합니다. 해당 서비스의 정책이 적용되며, 건의 내용에 이름·연락처·계좌번호 등 개인정보를 입력하지 마세요.</p>
@@ -1730,7 +1726,7 @@
     <div class="about-in">
       <h2 id="aboutTitle" tabindex="-1">아레나 배틀로얄 — 이름만 넣으면 끝나는 내기·추첨 게임</h2>
       <p class="about-lead">커피 내기, 점심 내기, 발표 순서 정하기, 청소 당번 뽑기, 경품 추첨, 팀 나누기까지. 이름을 입력하고 <b>게임 시작</b>을 누르면 캐릭터들이 아레나에서 싸우고, 탈락 순서대로 순위가 정해집니다. 설치나 로그인 없이 무료로 즐겨 보세요.</p>
-      <div class="about-facts"><span>2~30명 참가</span><span>8개 아레나</span><button type="button" class="catalog-link" onclick="openGuideSection('itemsTitle')">아이템 도감 ↓</button><span>3가지 당첨 방식</span><span>12종 캐릭터 도형</span><a class="catalog-link" href="/coin-swirl/">코인 소용돌이 →</a><a class="catalog-link" href="/treadmill-run/">러닝머신 서바이벌 →</a></div>
+      <div class="about-facts"><span>2~30명 참가</span><span>8개 아레나</span><button type="button" class="catalog-link" onclick="openGuideSection('itemsTitle')">아이템 도감 ↓</button><span>3가지 당첨 방식</span><span>12종 캐릭터 도형</span><a class="catalog-link" href="/neon-pinball/">네온 핀볼 →</a><a class="catalog-link" href="/claw-escape/">인형뽑기 대탈출 →</a><a class="catalog-link" href="/treadmill-run/">러닝머신 서바이벌 →</a><a class="catalog-link" href="/coin-swirl/">코인 소용돌이 →</a></div>
 
       <h3>이럴 때 쓰세요</h3>
       <div class="about-grid">
@@ -3869,9 +3865,10 @@
       }
     }
 
-    function setPhaseHud(label, cls) {
+    // 경기 중에는 비워서 숨긴다(대기 중·경기 종료만 보인다)
+    function setPhaseHud(label) {
       const pill = $('hudPhasePill');
-      if (pill) pill.className = 'pill phase ' + (cls || '');
+      if (pill) pill.hidden = !label;
       setText('hudPhase', label);
     }
 
@@ -4313,7 +4310,6 @@
         killer.kills += 1;
         if (!headlessMode && killer.alive && killer.hp < killer.maxHp * 0.15 && comebackShown < 2) {
           comebackShown++;
-          floatText(killer, '역전!', '#ff9fb0', 20);
           rings.push({ x: killer.x, y: killer.y, r: killer.r, max: killer.r + 60, life: 1, color: '#fb7185', w: 6 });
         }
       }
@@ -5149,7 +5145,6 @@
         const spec = itemRoll(now,true), a = angle + (i * Math.PI * 2) / 3;
         fieldItems.push({ ...spec, x: Math.cos(a) * 68, y: Math.sin(a) * 68, r: 14, born: now, readyAt: now + SUPPLY_PREVIEW_MS, supply: true });
       }
-      doAnnounce('중앙 보급', '', '#7dd3fc');
       if(!headlessMode)musicCue(6,.98);
       sfx('warn');
     }
@@ -5250,13 +5245,8 @@
       if (p <= currentPhase && reason !== 'sudden') return;
       currentPhase = p;
       if (headlessMode) return;
-      if (p === 1) setPhaseHud('1단계', '');
-      else if (p === 2) { setPhaseHud('2단계 · 축소', 'p2'); sfx('phase'); }
-      else if (p === 3) {
-        const sd = reason === 'sudden';
-        setPhaseHud(sd ? '서든데스' : '결승', 'p3');
-        sfx('duel');
-      }
+      setPhaseHud('');
+      if (p > 1) sfx(p === 2 ? 'phase' : 'duel');
     }
 
     function doAnnounce(text, sub, color, hero = false, dur = hero ? 1300 : 1800) {
@@ -5593,7 +5583,7 @@
       currentPhase = 0; slowMoScale = 1; announce = null; cam = { x: 0, y: 0, z: 1 };
       crown = { id: null, since: 0 };
       resetHazards();
-      setPhaseHud('대기 중', '');
+      setPhaseHud('대기 중');
       setText('hudZone', '100%');
       stageArea.classList.remove('hot');
       if(stageArea.classList.contains('mobile-combat'))updateHudSpacing();
@@ -5671,7 +5661,7 @@
       clearCombatVfx();
       resetPowers();
       if (hz) { hz.lasers = []; hz.eruptions = []; hz.wells = []; hz.tiles = []; }
-      if (!headlessMode) setPhaseHud('경기 종료', '');
+      if (!headlessMode) setPhaseHud('경기 종료');
       track('game_complete', { game_mode: res.mode, map_name: currentMapKey, player_count: fighters.length, duration_sec: Math.round(res.duration) });
       setControlsLocked(false);
       syncHud();
@@ -5921,7 +5911,7 @@
       cross.setAttribute('aria-label', '같은 멤버로 다른 게임');
       const crossNames = isSampleInput() ? '' : String($('participantsInput')?.value || '').trim().slice(0, 2000);
       cross.appendChild(el('span', null, '같은 멤버로 다른 게임'));
-      [['coin', '/coin-swirl/', '코인 소용돌이'], ['treadmill', '/treadmill-run/', '러닝머신 서바이벌']].forEach(([game, path, title]) => {
+      [['pinball', '/neon-pinball/', '핀볼'], ['claw', '/claw-escape/', '인형뽑기'], ['treadmill', '/treadmill-run/', '러닝머신'], ['coin', '/coin-swirl/', '코인']].forEach(([game, path, title]) => {
         const a = el('a', null, title);
         a.href = path + (crossNames ? '#' + new URLSearchParams({ n: crossNames }) : '');
         a.onclick = () => track('cross_game', { to_game: game });
@@ -6204,7 +6194,6 @@
           const before=f.hp;f.hp=Math.max(f.hp,f.maxHp*(DUEL_FLOOR+DUEL_KEEP*f.hp/f.maxHp));
           if(f.hp>before){showHealthChange(f,before,now,false);if(!headlessMode)vfxShock(f.x,f.y,f.r,f.r+64,'#7dffc8',26,8);}
         }
-        if(gameMode!=='team'&&!headlessMode)doAnnounce(alive.map(f=>[...f.name].length>7?[...f.name].slice(0,7).join('')+'…':f.name).join('  vs  '),'결승 · 둘 다 체력 회복','#8dffcf',false,3400);
       }
       if (duel && gameMode!=='team') {
         // Ease back into damage after the last elimination, then accelerate long duels.
