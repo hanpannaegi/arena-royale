@@ -1615,17 +1615,17 @@
         </div>
       <div id="optRank" class="opt-box">
         <div class="row">
-          <label class="rank-step rank-heading" for="winCountInput"><span class="rank-step-number">1</span>당첨 인원</label>
-          <div class="rank-input"><input type="number" id="winCountInput" class="rank-ctl" min="1" max="30" value="1" inputmode="numeric" oninput="onRankInput()" onblur="onRankBlur()" aria-label="당첨 인원"/><span>명</span></div>
+          <label class="rank-step rank-heading" for="winCountInput"><span class="rank-step-number">1</span>몇 명이 걸리나요?</label>
+          <div class="rank-input"><input type="number" id="winCountInput" class="rank-ctl" min="1" max="30" value="1" inputmode="numeric" oninput="onRankInput()" onblur="onRankBlur()" aria-label="걸릴 인원"/><span>명</span></div>
         </div>
         <div class="row">
-          <span class="rank-step rank-heading" id="rankPickHeading"><span class="rank-step-number">2</span>당첨 순위 선택</span>
+          <span class="rank-step rank-heading" id="rankPickHeading"><span class="rank-step-number">2</span>몇 등이 걸리나요?</span>
           <span class="rank-count-summary" id="rankCountSummary">0 / 1 선택</span>
         </div>
         <div class="rank-quick" role="group" aria-label="빠른 선택"><button type="button" class="chip rank-ctl" id="btnRankFirst" onclick="pickRankPreset('first')">1등부터</button><button type="button" class="chip rank-ctl" id="btnRankLast" onclick="pickRankPreset('last')">꼴찌(첫 탈락)</button></div>
         <div class="rank-picks" id="rankPicks" role="group" aria-labelledby="rankPickHeading"></div>
         <div id="rankSelectionSummary" aria-live="polite"></div>
-        <div id="rankHint" class="hint">이름을 적고 당첨될 등수를 골라 주세요.</div>
+        <div id="rankHint" class="hint">이름을 적고 걸릴 등수를 골라 주세요.</div>
       </div>
           <button type="button" class="fold-next" id="foldNextExtra" onclick="completeSettingCard()">팀 편성 완료<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
@@ -1756,7 +1756,7 @@
   <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
     <div class="record-heading"><h2 id="privacyTitle">개인정보 및 데이터 이용 안내</h2><button type="button" class="icon-btn" aria-label="닫기" onclick="document.getElementById('privacyDialog').close()">×</button></div>
     <p>2026년 12월 23일 · 아레나 배틀로얄 (한판내기)</p>
-    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단은 따로 저장하지 않아 페이지를 새로 열면 사라집니다. 결과 창에 보여 주는 오늘 당첨 횟수만 이름과 함께 이 브라우저에 하루 동안 저장하며, 결과 창의 지우기로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
+    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단은 따로 저장하지 않아 페이지를 새로 열면 사라집니다. 결과 창에 보여 주는 오늘 걸린 횟수만 이름과 함께 이 브라우저에 하루 동안 저장하며, 결과 창의 지우기로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
     <h3>방문 통계 및 외부 서비스</h3><p>Google Analytics 4로 방문 및 게임 이용 통계를 분석합니다. 쿠키·기기와 브라우저 정보·이용 기록 등이 Google에 의해 처리될 수 있습니다. 게임 이벤트에는 명단을 넣지 않습니다. 광고 개인 최적화와 Google Signals 수집은 이 페이지의 설정에서 비활성화합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 처리 안내</a>에서 자세한 정보를 확인할 수 있습니다. GitHub Pages 및 jsDelivr는 페이지·폰트 제공을 위한 연결 정보를 처리할 수 있습니다.</p>
     <p>카카오톡 공유 버튼을 누르면 그때 카카오 SDK를 불러와 결과 문구(참가자 이름 포함)와 링크를 카카오(카카오톡)로 전달합니다. 카카오의 정책이 적용됩니다.</p>
     <p>후원(LinkTo) 및 건의하기(Google Forms)는 외부 서비스로 이동합니다. 해당 서비스의 정책이 적용되며, 건의 내용에 이름·연락처·계좌번호 등 개인정보를 입력하지 마세요.</p>
@@ -1767,7 +1767,7 @@
     <div class="about-in">
       <h2 id="aboutTitle" tabindex="-1">아레나 배틀로얄 — 이름만 넣으면 끝나는 내기·추첨 게임</h2>
       <p class="about-lead">커피 내기, 점심 내기, 발표 순서 정하기, 청소 당번 뽑기, 경품 추첨, 팀 나누기까지. 이름을 입력하고 <b>게임 시작</b>을 누르면 캐릭터들이 아레나에서 싸우고, 늦게 떨어질수록 순위가 높아요. 설치나 로그인 없이 공짜로 할 수 있어요.</p>
-      <div class="about-facts"><span>2~30명 참가</span><span>8개 아레나</span><button type="button" class="catalog-link" onclick="openGuideSection('itemsTitle')">아이템 도감 ↓</button><span>3가지 당첨 방식</span><span>12종 캐릭터 도형</span><a class="catalog-link" href="/neon-pinball/">네온 핀볼 →</a><a class="catalog-link" href="/claw-escape/">인형뽑기 대탈출 →</a><a class="catalog-link" href="/treadmill-run/">러닝머신 서바이벌 →</a><a class="catalog-link" href="/coin-swirl/">코인 소용돌이 →</a></div>
+      <div class="about-facts"><span>2~30명 참가</span><span>8개 아레나</span><button type="button" class="catalog-link" onclick="openGuideSection('itemsTitle')">아이템 도감 ↓</button><span>걸리는 방식 3가지</span><span>12종 캐릭터 도형</span><a class="catalog-link" href="/neon-pinball/">네온 핀볼 →</a><a class="catalog-link" href="/claw-escape/">인형뽑기 대탈출 →</a><a class="catalog-link" href="/treadmill-run/">러닝머신 서바이벌 →</a><a class="catalog-link" href="/coin-swirl/">코인 소용돌이 →</a></div>
 
       <h3>이럴 때 쓰세요</h3>
       <div class="about-grid">
@@ -1779,9 +1779,9 @@
         <article class="about-card"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>사다리 타기·룰렛 대신</h4><p>제비뽑기, 사다리 타기, 돌림판 룰렛 대신 화면을 같이 보면서 응원해 보세요.</p></article>
       </div>
 
-      <h3>당첨 방식 3가지</h3>
+      <h3>걸리는 방식 3가지</h3>
       <div class="about-grid">
-        <article class="about-card about-mode-champion"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 4 5 5-7 5 7 4-5-2 13H5z"/></svg>끝까지 남은 1명</h4><p>마지막까지 살아남은 한 명이 당첨돼요. 먼저 떨어진 1명을 고르면 맨 처음 탈락한 사람이 당첨되고, 경기도 거기서 끝나요.</p></article>
+        <article class="about-card about-mode-champion"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 4 5 5-7 5 7 4-5-2 13H5z"/></svg>끝까지 남은 1명</h4><p>마지막까지 살아남은 한 명이 걸려요. 먼저 떨어진 1명을 고르면 맨 처음 탈락한 사람이 걸리고, 경기도 거기서 끝나요.</p></article>
         <article class="about-card about-mode-team"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg>팀전</h4><p>무작위로 나누거나 직접 골라서 두 팀을 만들어요. 사람이 적은 팀은 체력과 공격력이 조금 더 세요.</p></article>
         <article class="about-card about-mode-rank"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>직접 고르기</h4><p>맨 먼저 떨어진 사람을 뽑거나 1등, 3등, 5등처럼 여러 등수를 같이 골라도 돼요.</p></article>
       </div>
@@ -1821,8 +1821,8 @@
       <div class="about-faq">
         <details><summary>아이템은 언제 얻고, 효과는 어디서 보나요?</summary><p>나온다는 표시가 끝나면 먼저 닿은 캐릭터가 가져가요. 보통은 0.9초, 가운데에 여러 개가 떨어질 때는 1.3초 뒤부터 가져갈 수 있어요. <button type="button" class="catalog-link" onclick="openGuideSection('itemsTitle')">아이템 도감 보기 ↑</button></p></details>
         <details><summary>아레나 전용 아이템도 희귀 등급인가요?</summary><p>네. 희귀 아이템이 나올 때 셋 중 한 번은 그 아레나에서만 나오는 아이템이에요. 뭐가 나오는지는 아레나를 고를 때 볼 수 있어요.</p></details>
-        <details><summary>꼴찌가 커피를 사기로 했다면 어떻게 설정하나요?</summary><p><b>먼저 떨어진 1명</b>을 고르세요. 맨 처음 탈락한 사람이 당첨되고 바로 끝나요. 꼴찌를 두 명 넘게 뽑으려면 <b>직접 고르기</b>에서 당첨 인원을 늘리고 꼴찌부터를 누르세요.</p></details>
-        <details><summary>당첨자가 정해지면 바로 확인할 수 있나요?</summary><p>고른 등수가 다 나오면 경기 중에도 <b>결과 바로 보기</b>로 당첨자를 보고 복사할 수 있어요. 경기는 계속되고 전체 순위는 끝난 뒤에 나와요.</p></details>
+        <details><summary>꼴찌가 커피를 사기로 했다면 어떻게 설정하나요?</summary><p><b>먼저 떨어진 1명</b>을 고르세요. 맨 처음 탈락한 사람이 걸리고 바로 끝나요. 꼴찌를 두 명 넘게 뽑으려면 <b>직접 고르기</b>에서 걸릴 인원을 늘리고 꼴찌부터를 누르세요.</p></details>
+        <details><summary>걸린 사람이 정해지면 바로 확인할 수 있나요?</summary><p>고른 등수가 다 나오면 경기 중에도 <b>결과 바로 보기</b>로 걸린 사람을 보고 복사할 수 있어요. 경기는 계속되고 전체 순위는 끝난 뒤에 나와요.</p></details>
         <details><summary>내 캐릭터는 어떻게 찾나요?</summary><p>캐릭터나 이름, 왼쪽 위 현황표를 누르면 그 캐릭터가 눈에 띄게 보여요. 한 번 더 누르면 원래대로 돌아와요. 보기만 편해질 뿐 결과는 그대로예요.</p></details>
         <details id="comebackGuide"><summary>왕관은 누구에게 생기나요?</summary><p>팀전이 아닐 때 체력이 가장 많은 사람이 왕관을 써요. 다른 사람이 체력을 한참 앞서면 왕관이 옮겨 가요. 왕관을 쓰면 자기장까지 포함해서 맞을 때 <b>15%</b> 더 아파요. 체력이 35%보다 적으면 때리는 힘이 <b>1.35배</b>로 세져요.</p></details>
         <details><summary>결승에서 체력이 왜 늘어나나요?</summary><p>세 명 이상이 하다가 둘만 남으면 둘 다 체력을 채워서 차이를 줄여요. 앞서던 쪽이 조금 유리하지만 뒤집을 수도 있어요.</p></details>
@@ -2949,11 +2949,11 @@
     }
 
     // Commas or line breaks separate names; a list with neither ("철수 영희 민지") is split on spaces.
-    function rosterUsesSpaces(raw) { return !/[\n,，]/.test(String(raw || '')); }
+    function rosterUsesSpaces(raw) { return !/[\n,，、;/]/.test(String(raw || '')); }
     function isRosterSeparator(data, current) { return /[,，\n]/.test(data) || (rosterUsesSpaces(current) && /\s/.test(data)); }
     function rosterTokens(rawInput) {
       const raw = String(rawInput || '').slice(0, 2000).replace(/\s*\*\s*(\d+)/g, '*$1');
-      return raw.split(rosterUsesSpaces(raw) ? /\s+/ : /[\n,，]+/).map((s) => s.trim()).filter(Boolean);
+      return raw.split(/[\n,，]/.test(raw) ? /[\n,，]+/ : rosterUsesSpaces(raw) ? /\s+/ : /[、;/]+/).map((s) => s.trim()).filter(Boolean);
     }
     // Parse a whole roster only once. A space inside a comma/newline entry belongs to the name.
     function rosterEntries(rawInput) {
@@ -3340,7 +3340,7 @@
       $('foldSummaryRoster').dataset.incomplete=String(n<2);
       renderParticipantChips(names);
       {const empty=isSampleInput();for(const id of ['rosterOpenCards','rosterTools'])if($(id))$(id).hidden=empty;if(empty&&$('rosterSummaryCards'))$('rosterSummaryCards').hidden=true;}
-      setText('foldExtraTitle',gameMode==='rank'?'당첨 순위':'팀 편성');
+      setText('foldExtraTitle',gameMode==='rank'?'걸릴 등수':'팀 편성');
       let validExtra=true;
       if(gameMode==='team'){
         const [a,b]=teamCounts(ensureTeamPreview(names));
@@ -3371,7 +3371,7 @@
       ['btnStart','btnStageStart'].forEach((id) => { const b = $(id); if (b) b.disabled = locked || !gameMode || count < 2 || !validRanks || invalidCount(); });
       const shuffle = $('btnShuffle');
       if (shuffle) shuffle.disabled = locked || count < 2;
-      for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'당첨 방식을 골라 주세요':'게임 시작'; } }
+      for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'누가 걸릴지 골라 주세요':'게임 시작'; } }
       updateStartBrief(count, validRanks);
       syncMatchControls();
       syncSettingCards();
@@ -3386,7 +3386,7 @@
       if (locked || !gameMode) return;
       if (invalidCount()) { box.dataset.blocked='true'; box.textContent='이름 뒤 횟수는 1부터 30까지 쓸 수 있어요.'; return; }
       if (count < 2) { box.dataset.blocked = 'true'; box.textContent = `${2 - count}명만 더 적으면 시작할 수 있어요`; return; }
-      if (!validRanks) { box.dataset.blocked = 'true'; box.textContent = `당첨될 등수를 ${Math.max(1, winCount - selectedRanks.length)}개만 더 골라 주세요`; return; }
+      if (!validRanks) { box.dataset.blocked = 'true'; box.textContent = `걸릴 등수를 ${Math.max(1, winCount - selectedRanks.length)}개만 더 골라 주세요`; return; }
     }
 
     function updateNamesMeta(count) {
@@ -3512,8 +3512,8 @@
     }
 
     function prizeLabel(ranks,total){
-      if(ranks.length===1 && ranks[0]===total)return '꼴찌('+total+'등) 당첨';
-      return rankLabelText(ranks)+' 당첨';
+      if(ranks.length===1 && ranks[0]===total)return '꼴찌('+total+'등) 걸림';
+      return rankLabelText(ranks)+' 걸림';
     }
 
     function resultRanks(res) {
@@ -3559,9 +3559,9 @@
       const summary = $('rankSelectionSummary');
       if (summary) {
         summary.dataset.ready=String(ready);
-        summary.textContent=n<2?'':selectedRanks.length?rankLabelText(selectedRanks)+' 당첨'+(ready?'':' · '+(winCount-selectedRanks.length)+'개 더 선택'):'당첨될 등수를 골라 주세요.';
+        summary.textContent=n<2?'':selectedRanks.length?rankLabelText(selectedRanks)+' 걸림'+(ready?'':' · '+(winCount-selectedRanks.length)+'개 더 선택'):'걸릴 등수를 골라 주세요.';
       }
-      setText('rankHint',n<2?'두 명 이상 적으면 등수를 고를 수 있어요.':winCount===n?'모두 당첨돼요.':'1등은 끝까지 남은 사람, '+n+'등은 맨 먼저 떨어진 사람이에요. 고른 등수를 다시 누르면 취소돼요.');
+      setText('rankHint',n<2?'두 명 이상 적으면 등수를 고를 수 있어요.':winCount===n?'모두 걸려요.':'1등은 끝까지 남은 사람, '+n+'등은 맨 먼저 떨어진 사람이에요. 고른 등수를 다시 누르면 취소돼요.');
       refreshStartControls();
     }
 
@@ -3899,7 +3899,7 @@
         const shortHud = stageArea.classList.contains('short-combat');
         if ((gameMode === 'champion' || gameMode === 'team' && !shortHud) && (running || pendingResult)) {
           target.hidden = gameMode !== 'team';
-          target.textContent = '이긴 팀 당첨';
+          target.textContent = '이긴 팀 가리기';
           // Tight HUDs trade the zone figure for the rule: the ring already shows the zone.
           if (zonePill && (viewW <= 760 || shortHud)) zonePill.hidden = true;
         }
@@ -3919,7 +3919,7 @@
         add('블루 '); add(String(a), true, '#93c5fd'); add(' : '); add(String(b), true, '#fdba74'); add(' 오렌지');
       } else if (gameMode === 'rank' && !lastOnly) {
         const confirmed = selectedRanks.filter(r=>r>alive || (r===1 && alive===1)).length;
-        add(viewW<=380?'당첨':'당첨 확정'); add(confirmed+'/'+winCount+'명', true);
+        add(viewW<=380?'걸림':'걸린 사람'); add(confirmed+'/'+winCount+'명', true);
       } else {
         add('생존 '); add(String(alive), true); add(` / ${total}`);
       }
@@ -5410,9 +5410,12 @@
     // ================= 방문 통계 (Google Analytics 4) =================
     // GA4 태그는 <head>에서 로드합니다. 여기서는 게임 이벤트만 보냅니다.
     // 참가자 이름 등 개인정보는 보내지 않고 모드·맵·인원 수·경기 시간만 보냅니다.
+    // 명단을 어떻게 채웠는지만 보낸다: 예시, 직접 입력, 공유 링크, 다른 게임에서 이어 옴. 이름은 보내지 않는다
+    let sentRoster = '', sentBy = '';
+    const rosterType = () => { const v = String($('participantsInput')?.value || '').trim(); return !v ? 'sample' : v === sentRoster ? sentBy : 'typed'; };
     function track(name, params) {
       if (headlessMode || window['ga-disable-G-1NFV73M985']) return;
-      try { if (typeof window.gtag === 'function') window.gtag('event', name, { game: 'arena', ...(params || {}), ...(params?.game_mode==='rank' && lastOnly ? { game_mode: 'last' } : {}), page_location: typeof analyticsLocation === 'string' ? analyticsLocation : location.origin + location.pathname, page_referrer: typeof analyticsReferrer === 'string' ? analyticsReferrer : '' }); } catch (_) {}
+      try { if (typeof window.gtag === 'function') window.gtag('event', name, { game: 'arena', roster_type: rosterType(), ...(params || {}), ...(params?.game_mode==='rank' && lastOnly ? { game_mode: 'last' } : {}), page_location: typeof analyticsLocation === 'string' ? analyticsLocation : location.origin + location.pathname, page_referrer: typeof analyticsReferrer === 'string' ? analyticsReferrer : '' }); } catch (_) {}
     }
 
     // ================= 공유 링크 =================
@@ -5511,7 +5514,7 @@
       }
       if (['champion', 'team', 'rank'].includes(cfg.mode)) setGameMode(cfg.mode==='rank'&&cfg.last&&winCount===1?'last':cfg.mode);
       // A shared roster is loaded once; the address goes back to the plain page so a reload or restored tab starts from the sample like on PC.
-      if(cfg.fromUrl){try{const sp=new URLSearchParams(location.search);['n','m','map','r','rs','last','c','tm','ta','t'].forEach(k=>sp.delete(k));const qs=sp.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));}catch(_){}setTimeout(()=>showToast('친구가 보낸 명단을 불러왔어요'),400);}
+      if(cfg.fromUrl){sentRoster=String(ta?.value||'').trim();sentBy=cfg.mode?'link':'other_game';if(cfg.mode)track('open_shared',{game_mode:cfg.mode});try{const sp=new URLSearchParams(location.search);['n','m','map','r','rs','last','c','tm','ta','t'].forEach(k=>sp.delete(k));const qs=sp.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));}catch(_){}if(cfg.mode)setTimeout(()=>showToast('친구가 보낸 명단을 불러왔어요'),400);}
     }
 
     function clearParticipants() {
@@ -5554,7 +5557,7 @@
       if(recordSession?.final && recordState==='recording') stopRecording();
       const names = effectiveNames();
       if (names.length < 2) { setOpenSettingCards(['Roster']); setText('noticeMsg', '두 명 이상 적어 주세요.'); return; }
-      if (gameMode === 'rank' && normalizeRanks(selectedRanks,names.length,winCount).length !== winCount) { setOpenSettingCards(['Roster','Extra']); setText('noticeMsg','당첨 인원 수만큼 서로 다른 등수를 선택해 주세요.'); return; }
+      if (gameMode === 'rank' && normalizeRanks(selectedRanks,names.length,winCount).length !== winCount) { setOpenSettingCards(['Roster','Extra']); setText('noticeMsg','걸릴 인원 수만큼 서로 다른 등수를 골라 주세요.'); return; }
       if (gameMode === 'team') {
         const [ca, cb] = teamCounts(ensureTeamPreview(names));
         if (ca === 0 || cb === 0) { setOpenSettingCards(['Roster','Extra']); setText('noticeMsg', '두 팀 모두 한 명은 있어야 해요.'); return; }
@@ -5666,7 +5669,7 @@
         floatTexts.length = 0;
         clearStickyToast();
         if (gameMode === 'team') doAnnounce(`${TEAM_INFO[pr.teams.winner].name} 팀 승리`, '', pr.teams.winner === 'A' ? '#93c5fd' : '#fdba74', true);
-        else if (gameMode === 'rank') doAnnounce(pr.winners.length > 3 ? pr.winners.length + '명' : pr.winners.join(' · '), '당첨', '#ffffff', true);
+        else if (gameMode === 'rank') doAnnounce(pr.winners.length > 3 ? pr.winners.length + '명' : pr.winners.join(' · '), '걸렸다!', '#ffffff', true);
         else doAnnounce(pr.ranking[0] || '', '우승', '#ffffff', true);
         sfx('win');
       }
@@ -5801,7 +5804,7 @@
         const emblem=el('div','hero-emblem');emblem.appendChild(faceEl(list[0]));
         const crown=crownSvg(32);crown.classList.add('hero-crown');emblem.appendChild(crown);symbol.appendChild(emblem);
         
-        info.appendChild(el('div','hero-prize','오늘의 당첨자 · 끝까지 남은 1명'));info.appendChild(heroNameEl(list[0].name));
+        info.appendChild(el('div','hero-prize','오늘 걸린 사람 · 끝까지 남은 1명'));info.appendChild(heroNameEl(list[0].name));
         const champ=list[0], low=champ.minHp/champ.maxHp;
         const feat=low>0 && low<.10?'체력 '+Math.max(1,Math.round(low*100))+'%로 끝까지 버텼어요':champ.kills>=3 && champ.kills>=(list.length-1)/2?'혼자서 '+champ.kills+'명을 떨어뜨렸어요':'';
         if(feat)info.appendChild(el('div','hero-feat',feat));
@@ -5813,12 +5816,12 @@
           hero.classList.add('champion-hero');
           const at=indices[0]+1,last=at===list.length,symbol=el('div','hero-symbol'),info=el('div','hero-info'),emblem=el('div','hero-emblem'+(last?' is-sad':''));
           emblem.appendChild(faceEl(f,last));symbol.appendChild(emblem);
-          info.append(el('div','hero-prize','오늘의 당첨자 · '+(last?'먼저 떨어진 1명':at+'등')),heroNameEl(f.name));
+          info.append(el('div','hero-prize','오늘 걸린 사람 · '+(last?'먼저 떨어진 1명':at+'등')),heroNameEl(f.name));
           if(res.first&&outStory(f,list))info.append(el('div','hero-feat',outStory(f,list)));
           hero.append(symbol,info);return hero;
         }
         const title=el('div','hero-title',team?'팀 승리':prizeLabel(resultRanks(res),list.length));
-        const name=el('div','hero-name',team?TEAM_INFO[w].name+' 팀 승리':indices.length+'명 당첨');
+        const name=el('div','hero-name',team?TEAM_INFO[w].name+' 팀 승리':indices.length+'명 걸렸다!');
         if(team)title.style.color=name.style.color=w==='A'?'#93c5fd':'#fdba74';
         hero.appendChild(title);if(team)hero.append(name,el('div','hero-sub',`승리 팀원 ${indices.length}명 · 생존 ${indices.filter(i=>list[i]?.alive).length}/${indices.length}명`));
         const grid=el('div','winner-grid'+(team?' team-winners':''));
@@ -5839,7 +5842,7 @@
         if(identity!==row)row.appendChild(identity);
         // Why each player went out (attacker, hazard or ring-out), so the result can be checked at a glance.
         const cause=res.mode==='team'?'':outCauseText(f,list);
-        const note=res.mode==='team'?((TEAM_INFO[f.team]?.name||'')+(win?' · 승리':' · 패배')):win?'당첨':i===list.length-1&&!f.alive&&!cause?'첫 탈락':'';
+        const note=res.mode==='team'?((TEAM_INFO[f.team]?.name||'')+(win?' · 승리':' · 패배')):win?'걸림':i===list.length-1&&!f.alive&&!cause?'첫 탈락':'';
         const noteEl=el('span','rank-note',note);
         if(cause){if(note)noteEl.appendChild(document.createTextNode(' · '));noteEl.appendChild(el('span','out-cause',cause));noteEl.title=(note?note+' · ':'')+cause;}
         row.appendChild(noteEl);group.appendChild(row);
@@ -5908,10 +5911,10 @@
       }
       const v=res.score, list=v&&v.n>1?[...new Set(res.ranking.map(plainName))].map(k=>[k,v.w[k]||0]).filter(q=>q[1]).sort((a,b)=>b[1]-a[1]):[];
       if(!list.length)return null;
-      const box=el('div','result-tally');box.appendChild(el('em',null,'오늘 '+v.n+'판 당첨'));
+      const box=el('div','result-tally');box.appendChild(el('em',null,'오늘 '+v.n+'판, 걸린 횟수'));
       list.slice(0,5).forEach(([k,c],i)=>{const e=el('span',i===0&&(list.length<2||c>list[1][1])?'lead':null,clipText(k,7)+' ');e.appendChild(el('b',null,c+'번'));box.appendChild(e);});
       if(list.length>5)box.appendChild(el('span',null,'외 '+(list.length-5)+'명'));
-      const wipe=el('button',null,'지우기');wipe.type='button';wipe.title='오늘 당첨 기록 지우기';
+      const wipe=el('button',null,'지우기');wipe.type='button';wipe.title='오늘 기록 지우기';
       wipe.onclick=()=>{try{localStorage.removeItem(TODAY_KEY);}catch(_){}res.score=null;box.remove();};
       box.appendChild(wipe);return box;
     }
@@ -5941,7 +5944,7 @@
       const again = el('button', 'btn btn-start', '다시 하기');
       again.type = 'button';
       again.title = mapChoice === 'random' ? '같은 멤버, 랜덤 아레나로 다시' : '같은 멤버, 같은 아레나로 다시';
-      again.onclick = () => { resetMatch(); startMatch(); };
+      again.onclick = () => { resetMatch(); startMatch(); track('rematch', { game_mode: gameMode, map_name: currentMapKey }); };
       const copy = el('button', 'btn btn-sub', '결과 복사');
       copy.type = 'button';
       const status=el('div','result-copy-status');status.setAttribute('role','status');
@@ -6136,7 +6139,7 @@
       g.fillStyle = '#cbd5e1'; g.font = `600 34px ${FONT}`;
       g.fillText(fit((team ? '팀 대결 결과' : res.first ? '먼저 떨어진 1명' : res.mode === 'rank' ? '고른 등수' : '끝까지 남은 1명'), W - P * 2), W / 2, 160);
       g.fillStyle = accent; g.font = `800 30px ${FONT}`;
-      g.fillText(fit(team ? '승리 팀' : res.first ? '당첨' : res.mode === 'rank' ? prizeLabel(resultRanks(res),n) : '우승',W-P*2), W / 2, 214);
+      g.fillText(fit(team ? '승리 팀' : res.first ? '걸림' : res.mode === 'rank' ? prizeLabel(resultRanks(res),n) : '우승',W-P*2), W / 2, 214);
       g.fillStyle = '#f8fafc'; g.font = `800 66px ${FONT}`;
       const headline = team ? TEAM_INFO[w].name + ' 팀 승리' : indices.map((i) => list[i]?.name).filter(Boolean).join(' · ');
       g.fillText(fit(headline, W - P * 2), W / 2, 296);
@@ -6158,7 +6161,7 @@
         g.fillStyle = f.color || '#64748b'; g.beginPath(); g.arc(x + (cols === 2 ? 98 : 110) - inset, mid, cols === 2 ? 10 : 12, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#f1f5fb'; g.font = `650 ${cols === 2 ? 26 : 30}px ${FONT}`;
         const nameX = x + (cols === 2 ? 122 : 138) - inset;
-        const note = team ? (win ? '승리' : '패배') : win ? '당첨' : res.first ? '무사' : i === n - 1 && !f.alive ? '첫 탈락' : '';
+        const note = team ? (win ? '승리' : '패배') : win ? '걸림' : res.first ? '무사' : i === n - 1 && !f.alive ? '첫 탈락' : '';
         g.font = `600 ${cols === 2 ? 20 : 24}px ${FONT}`; const noteW = note ? g.measureText(note).width + 18 : 0;
         g.font = `650 ${cols === 2 ? 26 : 30}px ${FONT}`;
         g.fillText(fit(f.name, colW - (nameX - x) - noteW - 10), nameX, mid + 10);
@@ -9544,7 +9547,7 @@
         sfx('phase');
       }
       if (firstOut()) {
-        if (live && simTime >= countdownUntil && rankHotToast !== 'first') { rankHotToast = 'first'; showToast('먼저 떨어지면 당첨!', 2200); }
+        if (live && simTime >= countdownUntil && rankHotToast !== 'first') { rankHotToast = 'first'; showToast('먼저 떨어지면 걸려요!', 2200); }
       } else if (!hot) { rankHotToast = false; clearStickyToast(); }
     }
 
@@ -9701,7 +9704,7 @@
         const label=winners.slice(0,6).join(', ')+(winners.length>6?' 외 '+(winners.length-6)+'명':'');
         const ranks=finalResult.ranking||[],cols=Math.ceil(ranks.length/10),rows=Math.ceil(ranks.length/Math.max(1,cols));
         c.fillStyle='rgba(5,9,20,.96)';c.fillRect(w*.04,h*.12,w*.92,h*.80);
-        c.textAlign='center';c.fillStyle='#f6c453';c.font='800 '+Math.max(12,size*1.2)+'px Pretendard, sans-serif';c.fillText(finalResult.mode==='team'?'승리 팀':finalResult.mode==='rank'?'당첨 결과':'오늘의 당첨자',w/2,h*.18,w*.86);
+        c.textAlign='center';c.fillStyle='#f6c453';c.font='800 '+Math.max(12,size*1.2)+'px Pretendard, sans-serif';c.fillText(finalResult.mode==='team'?'승리 팀':finalResult.mode==='rank'?'걸린 사람':'오늘 걸린 사람',w/2,h*.18,w*.86);
         c.fillStyle='#f1f5fb';c.fillText(label,w/2,h*.25,w*.86);
         const cw=w*.86/Math.max(1,cols),rh=h*.58/Math.max(1,rows);
         c.font='600 '+Math.max(8,Math.min(size,rh*.7,cw*.12))+'px Pretendard, sans-serif';c.textAlign='left';
