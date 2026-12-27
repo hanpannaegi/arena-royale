@@ -46,7 +46,7 @@
     "@type": "WebApplication",
     "name": "아레나 배틀로얄",
     "url": "https://hanpannaegi.github.io/arena-royale/",
-    "description": "이름만 넣으면 배틀로얄로 당첨자를 뽑는 무료 내기·추첨 게임. 챔피언, 팀전, 등수 지정 방식을 지원해요.",
+    "description": "이름만 넣으면 배틀로얄로 당첨자를 뽑는 무료 내기·추첨 게임. 끝까지 남은 한 명, 팀전, 원하는 등수로 뽑을 수 있어요.",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
     "inLanguage": "ko",
@@ -60,7 +60,7 @@
   <meta property="og:title" content="아레나 배틀로얄 · 오늘 커피는 누가 살까?" />
   <meta property="og:description" content="오늘 커피 살 사람은 누구? 이름을 입력하고 무료 배틀로얄 한 판으로 정해 보세요. 랜덤 당첨자 뽑기와 팀 나누기도 할 수 있어요." />
   <meta property="og:url" content="https://hanpannaegi.github.io/arena-royale/" />
-  <meta property="og:image" content="https://hanpannaegi.github.io/arena-royale/og-image.png" />
+  <meta property="og:image" content="https://hanpannaegi.github.io/arena-royale/og-image.png?v=1228" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="ko_KR" />
@@ -68,7 +68,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="아레나 배틀로얄 · 오늘 커피는 누가 살까?" />
   <meta name="twitter:description" content="오늘 커피 살 사람은 누구? 이름을 입력하고 무료 배틀로얄 한 판으로 정해 보세요. 랜덤 당첨자 뽑기와 팀 나누기도 할 수 있어요." />
-  <meta name="twitter:image" content="https://hanpannaegi.github.io/arena-royale/og-image.png" />
+  <meta name="twitter:image" content="https://hanpannaegi.github.io/arena-royale/og-image.png?v=1228" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1122' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M32 12l6 14h-12z' fill='%23facc15'/%3E%3Crect x='17' y='33' width='13' height='13' rx='3' fill='%23f472b6'/%3E%3Ccircle cx='42' cy='40' r='7' fill='%2334d399'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" crossorigin="anonymous" media="print" onload="this.media='all'" />
   <style>
@@ -344,7 +344,7 @@
       animation: feedIn 0.25s ease-out, feedOut 0.6s ease-in 4.4s forwards;
     }
     .kill-item .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-    .kill-item .victim { text-decoration: line-through; color: #94a3b8; }
+    .kill-item .victim { font-weight: 700; color: #f1f5fb; }
     .kill-item .by { color: var(--text); }
     @keyframes feedIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
     @keyframes feedOut { to { opacity: 0; } }
@@ -682,9 +682,11 @@
     #modeChampion { --mode-color:var(--mode-champion); }
     #modeTeam { --mode-color:var(--mode-team); }
     #modeRank { --mode-color:var(--mode-rank); }
+    #modeLast { --mode-color:#7dd3fc; }
     .sidebar .seg button.active { border-color:var(--mode-color); }
     .sidebar .seg button small { font-weight:450; line-height:1.4; color:var(--ui-secondary); }
     .sidebar textarea::placeholder { color:var(--muted); opacity:.85; }
+    @media (max-width: 345px) {.sidebar textarea::placeholder { letter-spacing:-.5px; }}
     .sidebar textarea:focus::placeholder { opacity:0; }
     .names-meta,.sidebar .text-action { font-size:.78rem; }
     .map-picker-label strong { font-size:.95rem; font-weight:650; }
@@ -1319,10 +1321,10 @@
       .app-wrap:not(.touch-layout) .stage:not(.mobile-toolbar) .result-unified .result-body{flex:0 1 auto;min-height:0;align-content:start;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#465570 transparent;}
     }
     .result-detail[hidden],.record-mode[hidden],.record-save-actions [hidden]{display:none!important;}
-    .result-detail-toggle{display:flex;align-items:center;gap:8px;min-height:40px;padding:9px 12px;border:1px solid #344158;border-radius:9px;background:#172133;color:#f1f5fb;font-size:var(--ui-font);font-weight:650; width:100%;}
-    .result-detail-toggle svg{width:16px;height:16px;color:#93c5fd;flex:none;}
+    .result-detail-toggle{display:flex;align-items:center;gap:4px;min-height:36px;margin:-6px -6px -6px auto;padding:6px;border:0;background:none;color:#a9b8d2;font-size:var(--ui-small);font-weight:600;cursor:pointer;}
+    .result-detail-toggle:hover{color:#f1f5fb;}
+    .result-detail-toggle svg{width:15px;height:15px;flex:none;}
     /* Details open below the ranks when stacked (arrow down/up); beside them on wide pointer screens (arrow right/left). */
-    .result-detail-toggle .detail-arrow{margin-inline-start:auto;}
     .result-detail-toggle[aria-expanded="true"] .detail-arrow{transform:rotate(180deg);}
     .result-detail-heading{padding:10px 12px;font-size:var(--ui-font);font-weight:700;}
     @media (min-width: 861px) and (pointer: fine) {
@@ -1346,7 +1348,7 @@
       .result-unified.details-open :is(.r-actions,.result-copy-status){order:1;}
     }
     @media (max-width: 600px) {
-      .result-ranks:not(.team-ranks) .rank-note:has(.out-cause){white-space:normal;overflow-wrap:anywhere;line-height:1.35;}
+      .result-ranks:not(.team-ranks) .rank-note:has(.out-cause){white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;}
     }
     .rank-note .out-cause{color:#8b9ab0;font-weight:500;}
     .result-copy-status:empty{display:none;}
@@ -1476,7 +1478,7 @@
     @media (min-width: 861px) and (max-width: 1199px), (max-width: 350px) {
       .sidebar .team-col{--team-cols:3;}
     }
-    @media (pointer: coarse) {.sidebar .guide-links .guide-link{min-height:38px;}.sidebar .sidebar-main > .sidebar-footer-group{padding-top:2px;gap:2px;}.sidebar .sidebar-footer-group > .support-footer{padding-top:2px;}}
+    @media (pointer: coarse) {.sidebar .guide-links .guide-link{min-height:38px;display:inline-flex;align-items:center;}.sidebar .sidebar-main > .sidebar-footer-group{padding-top:2px;gap:2px;}.sidebar .sidebar-footer-group > .support-footer{padding-top:2px;}}
     @media (max-width: 380px) {
       .stage.mobile-toolbar .hud .hud-status-group .pill{padding-inline:4px;gap:3px;font-size:11px;}
       .stage.mobile-toolbar .hud .hud-status-group .pill:not([hidden]) ~ .pill:not([hidden])::before{margin-right:2px;}
@@ -1513,7 +1515,45 @@
     .shp-star6{clip-path:polygon(50.00% 1.00%,63.54% 26.54%,92.44% 25.50%,77.09% 50.00%,92.44% 74.50%,63.54% 73.46%,50.00% 99.00%,36.46% 73.46%,7.56% 74.50%,22.91% 50.00%,7.56% 25.50%,36.46% 26.54%);}
     .shp-clover{clip-path:polygon(98.15% 50.00%,96.36% 56.10%,91.51% 61.12%,84.92% 64.47%,78.25% 66.31%,72.88% 67.55%,69.41% 69.41%,67.55% 72.88%,66.31% 78.25%,64.47% 84.92%,61.12% 91.51%,56.10% 96.36%,50.00% 98.15%,43.90% 96.36%,38.88% 91.51%,35.53% 84.92%,33.69% 78.25%,32.45% 72.88%,30.59% 69.41%,27.12% 67.55%,21.75% 66.31%,15.08% 64.47%,8.49% 61.12%,3.64% 56.10%,1.85% 50.00%,3.64% 43.90%,8.49% 38.88%,15.08% 35.53%,21.75% 33.69%,27.12% 32.45%,30.59% 30.59%,32.45% 27.12%,33.69% 21.75%,35.53% 15.08%,38.88% 8.49%,43.90% 3.64%,50.00% 1.85%,56.10% 3.64%,61.12% 8.49%,64.47% 15.08%,66.31% 21.75%,67.55% 27.12%,69.41% 30.59%,72.88% 32.45%,78.25% 33.69%,84.92% 35.53%,91.51% 38.88%,96.36% 43.90%);}
 
-  </style>
+  
+    /* v2: 다섯 게임이 같은 순서와 말을 쓴다 */
+    .sidebar .settings-section .settings-step,.names-heading,#hudMapName,.hud .zone-pill,.names-meta:not(:has(:not(:empty))){display:none!important}
+    .sidebar .names-help-wrap{display:contents}
+    .sidebar #foldHeadRoster[aria-expanded="true"]{grid-template-columns:max-content minmax(0,1fr) 24px;grid-template-areas:'title summary chevron'}
+    .sidebar .seg{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sidebar .seg button{flex-direction:row;justify-content:center;gap:6px;min-height:46px;padding:8px 4px}
+    .recents{display:grid;gap:5px;margin-top:8px}.recents[hidden]{display:none}.recents p{margin:0 2px;font-size:12.5px;font-weight:600;color:#9fb0cf}.recents div{display:flex;min-width:0;border:1px solid rgba(96,165,250,.36);background:rgba(96,165,250,.09);border-radius:12px}.recents button{border:0;background:none;min-height:40px;color:#eaf2ff;font:inherit;cursor:pointer}.recents .pick{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 2px 6px 12px;font-size:14px;font-weight:650;text-align:left}.recents .pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.recents .pick small{flex:none;color:#7cc4ff;font-weight:700}.recents .drop{flex:none;width:38px;padding:0;color:#8b9ab8;font-size:18px}
+    .roster-actions[hidden],#rosterOpenCards[hidden]{display:none!important}
+    .hud .map-pill,.hud .hud-status-group:not(:has(.pill:not([hidden]))){display:none!important}
+    .stage.mobile-toolbar .hud .hud-status-group,.stage.narrow-hud .hud .hud-status-group,.stage.mobile-toolbar.tiny-hud .hud .hud-status-group{grid-column:1!important;grid-row:1!important;align-self:center;justify-self:start}
+    .hud .hud-map-group:not(:has(#btnShowSidebar:not([hidden]))){display:none!important}
+    .start-brief:empty{display:none!important}#feedbackLink{text-decoration:none}
+    .hero-emblem .avatar{position:relative;width:62%;height:62%}.hero-face{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hero-emblem.is-sad::before{background:radial-gradient(circle,#7dd3fc2e,transparent 72%);border-color:#7dd3fc66;box-shadow:none}.hero-emblem.is-sad::after{border-color:#7dd3fc4d}
+    @media(min-height:661px) and (min-width:861px),(min-height:700px){.r-card:not(.wide) .result-hero.champion-hero{grid-template-columns:minmax(0,1fr);gap:2px;justify-items:center}.r-card:not(.wide) .champion-hero .hero-emblem{--face:clamp(72px,calc(100dvh - 606px),132px);width:var(--face);height:var(--face)}}
+    @media(min-height:961px){.r-card.wide .result-hero.champion-hero{grid-template-columns:minmax(0,1fr);gap:2px;justify-items:center}.r-card.wide .champion-hero .hero-emblem{width:120px;height:120px}}
+    .stage:is(.narrow-hud,.mobile-toolbar) .result .result-ranks{max-height:none;overflow:visible}
+    .stage:is(.narrow-hud,.mobile-toolbar) .result .r-card:not(.details-open) .result-ranks:not(.team-ranks) .result-rank{padding-left:var(--rk-pad)}
+    .stage:is(.narrow-hud,.mobile-toolbar) .result .r-card:not(.details-open) .result-ranks:not(.team-ranks) .rank-note{margin-right:0}
+    .stage:is(.narrow-hud,.mobile-toolbar) .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .stage:is(.narrow-hud,.mobile-toolbar) .result .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)) .result-rank{grid-template-columns:27px 20px minmax(0,1fr);grid-template-rows:auto auto;gap:0 7px;min-height:48px;padding:5px 9px}
+    .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)) .result-rank :is(.place,.avatar){grid-row:1}
+    .stage:is(.narrow-hud,.mobile-toolbar) .result .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)) .rank-note{grid-column:2 / -1;grid-row:2;margin:0;text-align:left;font-size:11px;line-height:1.35}
+    .stage:is(.narrow-hud,.mobile-toolbar) .r-card:not(.details-open) .result-ranks:has(.result-rank:nth-child(5)) .player-name{-webkit-line-clamp:1}
+    @media(max-width:860px),(pointer:coarse){.r-card:not(.wide):has(.result-rank:nth-child(5)) .champion-hero .hero-emblem{--face:clamp(72px,calc(100dvh - 700px),132px)}}
+    @media(min-width:861px) and (min-height:540px) and (pointer:fine){
+      .stage:not(.narrow-hud):not(.mobile-toolbar) .result .r-card.result-unified{max-width:560px}
+      .stage:not(.narrow-hud):not(.mobile-toolbar) .result .r-card.result-unified.details-open{max-width:880px}
+      .stage:not(.narrow-hud):not(.mobile-toolbar) .result-ranks{max-height:none;overflow:visible}
+      .stage:not(.narrow-hud):not(.mobile-toolbar) .r-card:not(.details-open) .result-ranks:has(.result-rank:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
+      .stage:not(.narrow-hud):not(.mobile-toolbar) .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(4)) .result-rank{grid-template-columns:28px 21px minmax(2.6em,1fr) minmax(0,max-content)}
+      .stage:not(.narrow-hud):not(.mobile-toolbar) .result-ranks.team-ranks .rank-identity{--rank-start:0px}
+    }
+    .result-safe{margin:2px 4px 6px;font-size:15px;line-height:1.6;color:#d5e0f4;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+    .result-unified .champion-hero{text-align:center}.result-unified .champion-hero .hero-info{align-items:center;text-align:center;display:flex;flex-direction:column}.hero-prize{font-size:14px;font-weight:650;color:#b9c7e0}.result-unified .hero-feat{font-size:15px}
+    .r-actions{grid-template-columns:repeat(12,1fr)!important;gap:8px!important;display:grid!important}.r-actions>*{grid-column:span 12}.r-actions>.btn-start,.r-actions>.result-kakao{grid-column:span 6!important;min-height:50px}.r-actions>.result-mini{grid-column:span 4!important}.r-actions:has(>.result-mini:nth-of-type(5))>.result-mini{grid-column:span 3!important}.result-cross{display:contents!important}.result-cross>.result-mini{grid-column:span 4!important}.r-actions:has(>.result-mini:nth-of-type(5)) .result-cross>.result-mini{grid-column:span 3!important}
+    .r-actions .result-mini{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px!important;padding:7px 2px 6px!important;font-size:12px!important;font-weight:600!important;color:#c9d6ef!important;background:#ffffff0a!important;border:1px solid #ffffff14!important;border-radius:12px!important;text-decoration:none;white-space:nowrap;letter-spacing:-.03em;margin:0!important}.r-actions .result-mini svg{width:20px;height:20px}
+    @media(max-width:400px){.r-actions .result-mini{font-size:11px!important;letter-spacing:-.06em}}
+    @media(min-width:881px) and (min-height:531px){.app-wrap:not(.sidebar-collapsed):not(.touch-layout) #btnStageStart{display:none!important}}
+</style>
 </head>
 <body>
   <div class="app-wrap" id="gameLayout">
@@ -1533,33 +1573,35 @@
       </div>
 
       <div class="sidebar-main">
-      <div class="settings-section fold-card" id="foldCardMode">
-        <button type="button" class="fold-head" id="foldHeadMode" aria-expanded="true" aria-controls="foldBodyMode" onclick="toggleSettingCard('Mode')"><span class="fold-title"><span class="settings-step" id="foldStepMode" aria-hidden="true">01</span>당첨 방식</span><span class="fold-summary" id="foldSummaryMode" hidden>미선택</span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="fold-body" id="foldBodyMode">
-        <div class="seg">
-          <button type="button" id="modeChampion" aria-pressed="false" onclick="setGameMode('champion',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 4 5 5-7 5 7 4-5-2 13H5z"/></svg>챔피언<small>최후의 1인</small></button>
-          <button type="button" id="modeTeam" aria-pressed="false" onclick="setGameMode('team',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg>팀전<small>두 팀의 대결</small></button>
-          <button type="button" id="modeRank" aria-pressed="false" onclick="setGameMode('rank',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>등수 지정<small>원하는 등수</small></button>
-        </div>
-
-        </div>
-      </div>
-
       <div class="settings-section fold-card" id="foldCardRoster">
-        <button type="button" class="fold-head" id="foldHeadRoster" aria-expanded="false" aria-controls="foldBodyRoster" onclick="toggleSettingCard('Roster')"><span class="fold-title"><span class="settings-step" id="foldStepRoster" aria-hidden="true">02</span>참가자 명단</span><span class="fold-summary" id="foldSummaryRoster">샘플 4명</span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="fold-head" id="foldHeadRoster" aria-expanded="false" aria-controls="foldBodyRoster" onclick="toggleSettingCard('Roster')"><span class="fold-title"><span class="settings-step" id="foldStepRoster" aria-hidden="true">02</span>누가 하나요?</span><span class="fold-summary" id="foldSummaryRoster"></span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div id="rosterSummaryCards" hidden><div class="participant-chips" id="participantChips" role="list" aria-label="참가자별 캐릭터"></div></div>
         <div class="fold-body" id="foldBodyRoster" hidden>
-        <div class="names-help-wrap" id="rosterHelpWrap"><div class="names-heading"><div class="names-title"><label class="sec-label" for="participantsInput">명단 입력</label><button type="button" class="names-help" id="btnRosterHelp" aria-label="명단 입력 방법" aria-controls="rosterHelpText" aria-describedby="rosterHelpText" aria-expanded="false">ⓘ</button></div><button type="button" class="text-action" id="btnLoadNames" onclick="loadPreviousNames()" hidden>이전 명단 불러오기</button></div><p class="names-help-text" id="rosterHelpText" hidden>쉼표, 줄바꿈, 띄어쓰기로 나눠요. 이름에 띄어쓰기가 있으면 쉼표를 써 주세요. <b>민수*2</b>처럼 쓰면 민수가 두 번 나와요. 30명까지 할 수 있어요.</p></div>
-        <textarea id="participantsInput" rows="2" maxlength="2000" autocomplete="off" placeholder="예: 민수, 지우, 아영, 찬민" aria-describedby="countMeta" onbeforeinput="onNamesBeforeInput(event)" oninput="onNamesInput(event)" oncompositionend="onNamesInput()" onfocus="syncRosterCardVisibility(true)" onblur="syncRosterCardVisibility(false)"></textarea>
-        <div class="names-meta"><span id="noticeMsg" class="notice-msg" aria-live="polite"></span><span id="countMeta">샘플 4명</span></div>
+        <div class="names-help-wrap" id="rosterHelpWrap"><div class="names-heading"><div class="names-title"><label class="sec-label" for="participantsInput">명단 입력</label><button type="button" class="names-help" id="btnRosterHelp" aria-label="명단 입력 방법" aria-controls="rosterHelpText" aria-describedby="rosterHelpText" aria-expanded="false">ⓘ</button></div><button type="button" class="text-action" id="btnLoadNames" onclick="loadPreviousNames()" hidden>이전 명단 불러오기</button></div><p class="names-help-text" id="rosterHelpText" hidden>쉼표, 줄바꿈, 띄어쓰기로 나눠요. 이름에 띄어쓰기가 있으면 쉼표를 써 주세요. <b>상기*2</b>처럼 쓰면 상기가 두 번 나와요. 30명까지 할 수 있어요.</p></div>
+        <textarea id="participantsInput" rows="2" maxlength="2000" autocomplete="off" placeholder="EX) 상기, 윤재, 석진, 복음, 병화, 찬영" aria-label="참가자 이름" aria-describedby="countMeta" onbeforeinput="onNamesBeforeInput(event)" oninput="onNamesInput(event)" oncompositionend="onNamesInput()" onfocus="syncRosterCardVisibility(true)" onblur="syncRosterCardVisibility(false)"></textarea>
+        <div class="recents" id="recents" hidden></div>
+        <div class="names-meta"><span id="noticeMsg" class="notice-msg" aria-live="polite"></span><span id="countMeta"></span></div>
         <div id="rosterOpenCards"><div class="participant-chips" id="participantOpenChips" role="list" aria-label="참가자별 캐릭터"></div></div>
-        <div class="btn-row compact-actions roster-actions">
+        <div class="btn-row compact-actions roster-actions" id="rosterTools">
           <button type="button" id="btnShuffle" class="btn btn-sub" onclick="shuffleInput()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c4 0 8-12 12-12h3m-4-4 4 4-4 4"/></svg>섞기</button>
-          <button type="button" id="btnReset" class="btn btn-sub" title="현재 명단과 이전 저장 명단 초기화" onclick="clearParticipants()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5"/></svg>초기화</button>
+          <button type="button" id="btnReset" class="btn btn-sub" title="명단 지우기" onclick="clearParticipants()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5"/></svg>지우기</button>
           <button type="button" id="btnShare" class="btn btn-sub" onclick="copyShareLink()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/></svg>링크 복사</button>
         </div>
         </div>
       </div>
+      <div class="settings-section fold-card" id="foldCardMode">
+        <button type="button" class="fold-head" id="foldHeadMode" aria-expanded="true" aria-controls="foldBodyMode" onclick="toggleSettingCard('Mode')"><span class="fold-title"><span class="settings-step" id="foldStepMode" aria-hidden="true">01</span>누가 걸리나요?</span><span class="fold-summary" id="foldSummaryMode" hidden>미선택</span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="fold-body" id="foldBodyMode">
+        <div class="seg">
+          <button type="button" id="modeChampion" aria-pressed="false" onclick="setGameMode('champion',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 4 5 5-7 5 7 4-5-2 13H5z"/></svg>끝까지 남은 1명</button>
+          <button type="button" id="modeLast" aria-pressed="false" onclick="setGameMode('last',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m-5-5 5 5 5-5M4 20h16"/></svg>먼저 떨어진 1명</button>
+          <button type="button" id="modeTeam" aria-pressed="false" onclick="setGameMode('team',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg>팀전</button>
+          <button type="button" id="modeRank" aria-pressed="false" onclick="setGameMode('rank',true)"><svg class="mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>직접 고르기</button>
+        </div>
+
+        </div>
+      </div>
+
       <div class="settings-section fold-card" id="foldCardExtra" hidden>
         <button type="button" class="fold-head" id="foldHeadExtra" aria-expanded="false" aria-controls="foldBodyExtra" onclick="toggleSettingCard('Extra')"><span class="fold-title"><span class="settings-step" id="foldStepExtra" aria-hidden="true">03</span><span id="foldExtraTitle">팀 편성</span></span><span class="fold-summary" id="foldSummaryExtra">설정 확인</span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="team-cols" id="teamSummaryCards" hidden><div class="team-col a"><h4 id="teamSummaryAHead">블루</h4><div class="names" id="teamSummaryA" role="list" aria-label="블루팀 명단"></div></div><div class="team-col b"><h4 id="teamSummaryBHead">오렌지</h4><div class="names" id="teamSummaryB" role="list" aria-label="오렌지팀 명단"></div></div></div>
@@ -1596,7 +1638,7 @@
       </div>
 
       <div class="settings-section fold-card" id="foldCardMap">
-        <button type="button" class="fold-head" id="foldHeadMap" aria-expanded="false" aria-controls="foldBodyMap" onclick="toggleSettingCard('Map')"><span class="fold-title"><span class="settings-step" id="foldStepMap" aria-hidden="true">03</span>아레나 선택</span><span class="fold-summary" id="foldSummaryMap">네온 콜로세움</span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="fold-head" id="foldHeadMap" aria-expanded="false" aria-controls="foldBodyMap" onclick="toggleSettingCard('Map')"><span class="fold-title"><span class="settings-step" id="foldStepMap" aria-hidden="true">03</span>어디서 할까요?</span><span class="fold-summary" id="foldSummaryMap">네온 콜로세움</span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="fold-body" id="foldBodyMap" hidden>
         <button type="button" id="btnMapPicker" class="map-card map-picker" data-map="neon" aria-haspopup="dialog" aria-controls="mapDialog" aria-expanded="false" onclick="openMapPicker()">
           <span class="thumb" aria-hidden="true"></span><span class="map-picker-label"><strong id="mapPickerName">네온 콜로세움</strong><small id="mapPickerKeyword">레이저</small></span><svg class="picker-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -1614,11 +1656,10 @@
       <div class="guide-links">
         <button type="button" class="guide-link" onclick="openGuideSection('aboutTitle')">게임 설명 ↓</button>
         <span class="guide-separator" aria-hidden="true">|</span>
-        <button type="button" class="guide-link" onclick="openGuideSection('faqTitle')">자주 묻는 질문 ↓</button>
+        <a class="guide-link" id="feedbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSfdg3AcpKnWe7MtBjrOZ59-A9Wzc0SI8_DnK8wNIcIyzIrIew/viewform?usp=pp_url&amp;entry.285665836=%EC%95%84%EB%A0%88%EB%82%98%20%EB%B0%B0%ED%8B%80%EB%A1%9C%EC%96%84" target="_blank" rel="noopener noreferrer" onclick="track('feedback_click')">건의하기 ↗</a>
       </div>
       <div class="support-footer">
         <button class="support-btn" id="btnSupport" type="button" onclick="openSupport('sidebar')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6zM17 9h2a2.5 2.5 0 0 1 0 5h-2M3 21h17M8 3v2M12 3v2"/></svg><span>개발자 카페인 충전해주기</span><small class="ext-mark" aria-hidden="true">↗</small></button>
-        <div class="feedback-row"><span class="support-note">놀러 와 주셔서 고마워요.</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSfdg3AcpKnWe7MtBjrOZ59-A9Wzc0SI8_DnK8wNIcIyzIrIew/viewform?usp=pp_url&amp;entry.285665836=%EC%95%84%EB%A0%88%EB%82%98%20%EB%B0%B0%ED%8B%80%EB%A1%9C%EC%96%84" target="_blank" rel="noopener noreferrer" onclick="track('feedback_click')">건의하기 ↗</a></div>
       </div>
       </div>
       </div>
@@ -1634,8 +1675,8 @@
         <div class="hud-group hud-info">
           <div class="hud-map-group"><button type="button" id="btnShowSidebar" class="icon-btn" title="메뉴 펼치기" aria-label="메뉴 펼치기" aria-controls="gameSidebar" aria-expanded="false" onclick="setSidebarCollapsed(false)" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><div class="pill map-pill"><b id="hudMapName">네온 콜로세움</b></div></div>
           <div class="hud-status-group">
-            <div class="pill phase" id="hudPhasePill"><b id="hudPhase">대기 중</b></div>
-            <div class="pill" id="hudStatusPill">샘플 <b>4</b>명</div>
+            <div class="pill phase" id="hudPhasePill" hidden><b id="hudPhase"></b></div>
+            <div class="pill" id="hudStatusPill" hidden></div>
             <div class="pill zone-pill"><span>안전 구역</span><b id="hudZone">100%</b></div>
             <div class="pill target-pill" id="hudTarget" hidden></div>
           </div>
@@ -1721,7 +1762,7 @@
   <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
     <div class="record-heading"><h2 id="privacyTitle">개인정보 및 데이터 이용 안내</h2><button type="button" class="icon-btn" aria-label="닫기" onclick="document.getElementById('privacyDialog').close()">×</button></div>
     <p>2026년 12월 23일 · 아레나 배틀로얄 (한판내기)</p>
-    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단과 설정은 경기 실행 및 이전 명단 불러오기를 위해 브라우저에 저장되며(마지막 명단은 한판내기의 다른 게임과 함께 사용), 초기화 또는 브라우저 사이트 데이터 삭제로 지울 수 있습니다. 결과 창에 보여 주는 오늘 당첨 횟수도 이 브라우저에만 하루 동안 저장하며, 결과 창의 지우기로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
+    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단과 설정은 경기 실행을 위해 브라우저에 저장됩니다. 지난번 멤버를 바로 고를 수 있도록 최근에 경기한 명단을 세 개까지 저장해 한판내기의 다른 게임과 함께 쓰며, 지난번 멤버 옆의 × 버튼이나 브라우저 사이트 데이터 삭제로 지울 수 있습니다. 결과 창에 보여 주는 오늘 당첨 횟수도 이 브라우저에만 하루 동안 저장하며, 결과 창의 지우기로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
     <h3>방문 통계 및 외부 서비스</h3><p>Google Analytics 4로 방문 및 게임 이용 통계를 분석합니다. 쿠키·기기와 브라우저 정보·이용 기록 등이 Google에 의해 처리될 수 있습니다. 게임 이벤트에는 명단을 넣지 않습니다. 광고 개인 최적화와 Google Signals 수집은 이 페이지의 설정에서 비활성화합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 처리 안내</a>에서 자세한 정보를 확인할 수 있습니다. GitHub Pages 및 jsDelivr는 페이지·폰트 제공을 위한 연결 정보를 처리할 수 있습니다.</p>
     <p>카카오톡 공유 버튼을 누르면 그때 카카오 SDK를 불러와 결과 문구(참가자 이름 포함)와 링크를 카카오(카카오톡)로 전달합니다. 카카오의 정책이 적용됩니다.</p>
     <p>후원(LinkTo) 및 건의하기(Google Forms)는 외부 서비스로 이동합니다. 해당 서비스의 정책이 적용되며, 건의 내용에 이름·연락처·계좌번호 등 개인정보를 입력하지 마세요.</p>
@@ -1746,9 +1787,9 @@
 
       <h3>당첨 방식 3가지</h3>
       <div class="about-grid">
-        <article class="about-card about-mode-champion"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 4 5 5-7 5 7 4-5-2 13H5z"/></svg>챔피언</h4><p>끝까지 살아남은 한 명이 이겨요. 한턱 쏠 사람이나 1등 상품을 정할 때 좋아요.</p></article>
+        <article class="about-card about-mode-champion"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 4 5 5-7 5 7 4-5-2 13H5z"/></svg>끝까지 남은 1명</h4><p>마지막까지 살아남은 한 명이 당첨돼요. 먼저 떨어진 1명을 고르면 맨 처음 탈락한 사람이 당첨되고, 경기도 거기서 끝나요.</p></article>
         <article class="about-card about-mode-team"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg>팀전</h4><p>무작위로 나누거나 직접 골라서 두 팀을 만들어요. 사람이 적은 팀은 체력과 공격력이 조금 더 세요.</p></article>
-        <article class="about-card about-mode-rank"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>등수 지정</h4><p>맨 먼저 떨어진 사람을 뽑거나 1등, 3등, 5등처럼 여러 등수를 같이 골라도 돼요.</p></article>
+        <article class="about-card about-mode-rank"><h4><svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>직접 고르기</h4><p>맨 먼저 떨어진 사람을 뽑거나 1등, 3등, 5등처럼 여러 등수를 같이 골라도 돼요.</p></article>
       </div>
 
       <h3>8개의 개성 있는 아레나</h3>
@@ -1777,8 +1818,8 @@
 
       <h3 id="gameGuideTitle" tabindex="-1">사용 방법</h3>
       <ol class="about-grid about-steps">
-        <li class="about-card"><h4>참가자 입력</h4><p>이름은 쉼표나 줄바꿈으로 나눠 주세요. 둘 다 없으면 띄어쓰기로 나눠요. 비워 두고 시작하면 샘플 4명이 싸워요.</p></li>
-        <li class="about-card"><h4>게임 설정</h4><p>당첨 방식과 아레나를 골라 주세요. 등수 지정은 몇 명 뽑을지 먼저 정하고 등수를 고르면 돼요.</p></li>
+        <li class="about-card"><h4>참가자 입력</h4><p>이름은 쉼표나 줄바꿈으로 나눠 주세요. 둘 다 없으면 띄어쓰기로 나눠요. 비워 두면 예시 이름으로 시작해요.</p></li>
+        <li class="about-card"><h4>게임 설정</h4><p>누가 걸릴지, 어디서 할지 골라 주세요. 그대로 두면 끝까지 남은 한 명을 뽑고, 아레나는 매번 달라져요. 직접 고르기는 몇 명 뽑을지 먼저 정하고 등수를 고르면 돼요.</p></li>
         <li class="about-card"><h4>게임 시작</h4><p>게임 시작을 누르면 알아서 싸워요. 결과는 글이나 이미지로 보낼 수 있어요. PC에서는 Enter로 시작하고 Space로 멈추고, 결과 화면에서 R을 누르면 다시 해요.</p></li>
       </ol>
 
@@ -1786,7 +1827,7 @@
       <div class="about-faq">
         <details><summary>아이템은 언제 얻고, 효과는 어디서 보나요?</summary><p>나온다는 표시가 끝나면 먼저 닿은 캐릭터가 가져가요. 보통은 0.9초, 가운데에 여러 개가 떨어질 때는 1.3초 뒤부터 가져갈 수 있어요. <button type="button" class="catalog-link" onclick="openGuideSection('itemsTitle')">아이템 도감 보기 ↑</button></p></details>
         <details><summary>아레나 전용 아이템도 희귀 등급인가요?</summary><p>네. 희귀 아이템이 나올 때 셋 중 한 번은 그 아레나에서만 나오는 아이템이에요. 뭐가 나오는지는 아레나를 고를 때 볼 수 있어요.</p></details>
-        <details><summary>꼴찌가 커피를 사기로 했다면 어떻게 설정하나요?</summary><p><b>등수 지정 → 당첨 인원 1명 → 꼴찌(첫 탈락)</b>를 고르세요. 사람이 늘어도 꼴찌가 당첨돼요. 등수를 직접 누르면 그 등수로 정해져요.</p></details>
+        <details><summary>꼴찌가 커피를 사기로 했다면 어떻게 설정하나요?</summary><p><b>먼저 떨어진 1명</b>을 고르세요. 맨 처음 탈락한 사람이 당첨되고 바로 끝나요. 꼴찌를 두 명 넘게 뽑으려면 <b>직접 고르기</b>에서 당첨 인원을 늘리고 꼴찌부터를 누르세요.</p></details>
         <details><summary>당첨자가 정해지면 바로 확인할 수 있나요?</summary><p>고른 등수가 다 나오면 경기 중에도 <b>결과 바로 보기</b>로 당첨자를 보고 복사할 수 있어요. 경기는 계속되고 전체 순위는 끝난 뒤에 나와요.</p></details>
         <details><summary>내 캐릭터는 어떻게 찾나요?</summary><p>캐릭터나 이름, 왼쪽 위 현황표를 누르면 그 캐릭터가 눈에 띄게 보여요. 한 번 더 누르면 원래대로 돌아와요. 보기만 편해질 뿐 결과는 그대로예요.</p></details>
         <details id="comebackGuide"><summary>왕관은 누구에게 생기나요?</summary><p>팀전이 아닐 때 체력이 가장 많은 사람이 왕관을 써요. 다른 사람이 체력을 한참 앞서면 왕관이 옮겨 가요. 왕관을 쓰면 자기장까지 포함해서 맞을 때 <b>15%</b> 더 아파요. 체력이 35%보다 적으면 때리는 힘이 <b>1.35배</b>로 세져요.</p></details>
@@ -1794,7 +1835,7 @@
         <details><summary>배경음악과 효과음을 따로 조절할 수 있나요?</summary><p>PC에서는 스피커 옆 조절 버튼, 모바일에서는 더보기 메뉴의 <b>소리 설정</b>을 여세요. 음악과 효과음을 따로 줄일 수 있어요. 스피커 버튼을 누르면 둘 다 한 번에 꺼지고, 다시 누르면 켜져요.</p></details>
         <details><summary>동시에 탈락하면 순위는 어떻게 정하나요?</summary><p>같은 순간에 여러 명이 떨어지면 게임이 먼저 센 사람이 더 낮은 순위가 돼요. 결과 창에도 같이 떨어졌다고 나와요.</p></details>
         <details><summary>결과는 공정한가요?</summary><p>네. 모두 같은 체력과 힘으로 시작하고, 출발 자리와 아이템은 매번 무작위예요. 이름을 먼저 적었거나 캐릭터 모양이 다르다고 유리하지 않아요. 팀전에서는 사람이 적은 팀에 체력과 공격력을 조금 더 줘요.</p></details>
-        <details><summary>한 사람이 여러 번 참가할 수 있나요?</summary><p>이름 뒤에 *숫자를 붙이면 돼요. 다 합쳐서 30명까지 할 수 있어요. 예를 들어 <b>민수*2</b>라고 쓰면 민수가 두 번 나와요.</p></details>
+        <details><summary>한 사람이 여러 번 참가할 수 있나요?</summary><p>이름 뒤에 *숫자를 붙이면 돼요. 다 합쳐서 30명까지 할 수 있어요. 예를 들어 <b>상기*2</b>라고 쓰면 상기가 두 번 나와요.</p></details>
         <details><summary>같은 멤버로 다시 하려면 어떻게 보내나요?</summary><p><b>링크 복사</b>로 명단과 설정을 보내면 돼요. 링크를 열어 새로 하면 결과는 달라질 수 있어요. 링크를 받은 사람은 누구나 이름을 볼 수 있으니 아는 사람에게만 보내 주세요.</p></details>
         <details><summary>휴대폰에서도 되나요?</summary><p>네. 앱을 깔지 않아도 휴대폰 브라우저에서 바로 돼요.</p></details>
         <details><summary>최대 몇 명까지 참가할 수 있나요?</summary><p>2명부터 30명까지 할 수 있어요. 더 많이 붙여 넣으면 앞에서부터 30명만 들어가요. 줄 앞에 붙은 ‘1. ’, ‘2) ’ 같은 번호는 알아서 지워요.</p></details>
@@ -1819,6 +1860,9 @@
     let WORLD_R = ART_R;
     // Outer edge of the drawn platform, and how far a pentagon's visible middle sits above the origin.
     let platformExtent = 360, platformDrop = 0;
+    // 캐릭터를 그리는 크기. 부딪히는 크기는 그대로 두고 보이는 크기만 키운다. 남은 사람이 줄수록 조금 더 커진다
+    let bodyBig = 1.08;
+    const asBig = (draw, f, ...rest) => { const r = f.r; f.r = r * bodyBig; draw(f, ...rest); f.r = r; };
     const STEP = 1000 / 60;
     const PALETTE = ['#38bdf8', '#f472b6', '#facc15', '#34d399', '#a78bfa', '#fb923c', '#22d3ee', '#f87171', '#a3e635', '#e879f9', '#e6edf8', '#60a5fa'];
     const TEAM_INFO = {
@@ -2045,11 +2089,13 @@
 
     let viewW = 640, viewH = 560, dpr = 1, worldScale = 1, arenaCenterY = 280, labelTopPx = 0;
     let currentMapKey = 'neon';
-    let mapChoice = 'neon';
+    let mapChoice = 'random';
     let gameMode = '';
     let targetRank = 1;
     let winCount = 1;
-    let selectedRanks = [1], followLast=false;
+    let selectedRanks = [1], followLast=false, lastOnly=false;
+    // "먼저 떨어진 1명"은 첫 탈락이 나오는 순간 끝난다. 남은 사람의 등수는 가리지 않는다
+    const firstOut=()=>lastOnly && gameMode==='rank';
 
     let fighters = [], projectiles = [], particles = [], rings = [], floatTexts = [], fieldItems = [];
     let eliminatedOrder = [];
@@ -2059,7 +2105,7 @@
 
     let running = false;
     let paused = false;
-    const SAMPLE_NAMES = ['민수','지우','아영','찬민'];
+    const SAMPLE_NAMES = ['상기','윤재','석진','복음','병화','찬영'];
     let sampleOrder = SAMPLE_NAMES.slice();
     let currentPhase = 0;
     let suddenDeath = false;
@@ -2074,28 +2120,46 @@
     const calmMotion = () => Boolean(motionQuery && motionQuery.matches);
     // Match pacing: the 1:1 finale lasts a few seconds, a mid-match supply drop draws everyone in.
     const DUEL_FLOOR = 0.36, DUEL_KEEP = 0.42, DUEL_ENV = 0.55;
+    // 첫 탈락에서 끝나는 판은 짧으므로 조금 덜 아프게 해서, 여럿이 함께 위태로운 순간을 만든다
+    const FIRST_OUT_DAMAGE = 0.65;
     const DUEL_DAMAGE = 0.32, ITEM_PREVIEW_MS = 900, SUPPLY_PREVIEW_MS = 1300;
     // Keep the original team handicap and team fight timing. Faster maps need less opening pressure.
     function matchPace(n,map,team){
       const weight=team||n<3?0:n<=4 ? 1 : n<=6 ? .93 : n<=9 ? .62 : n<=15 ? .25 : 0;
       const pressure=weight*({ice:.32,space:.6,lava:.84,collapse:.9,compress:1.15}[map]||1);
-      return {pressure, supply:8000-1500*weight, phase:12-3*weight};
+      return {pressure, supply:8000-1500*weight, phase:12-3*weight, soft:1};
     }
     let pace=matchPace(2,'neon',false), duelStart=0;
     let duelScale = 1, supplyDone = false, comebackShown = 0, lastToastKey = '', lastPlayedMap = '';
     let cam = { x: 0, y: 0, z: 1 };
     let announce = null;
     let headlessMode = false;
-    let soundOn = true;
-    try { soundOn = localStorage.getItem('arenaRoyale.sound') !== 'off'; } catch (_) {}
-    function readVolume(key,defaultValue){
-      try {
-        const raw=localStorage.getItem('arenaRoyale.'+key);
-        if(raw!==null && /^\d{1,3}$/.test(raw) && Number(raw)<=100)return Number(raw);
-      }catch(_){}
-      return defaultValue;
+    // 소리 크기는 다섯 게임이 함께 쓴다(v0 배경음악, v1 효과음, before 끄기 전 크기). 한 게임에서 끄면 다른 게임에서도 꺼져 있다
+    const SOUND_KEY='hanpannaegi.sound.';
+    let soundOn = true, musicVolume = 40, fxVolume = 75;
+    const toVolume=(raw,fallback)=>raw!=null && /^\d{1,3}$/.test(raw) && Number(raw)<=100?Number(raw):fallback;
+    function volumesBefore(){
+      let raw=null;
+      try{raw=localStorage.getItem(SOUND_KEY+'before');}catch(_){}
+      const [music,fx]=String(raw||'').split(',');
+      const v=[toVolume(music,40),toVolume(fx,75)];
+      return v[0]||v[1]?v:[40,75];
     }
-    let musicVolume=readVolume('music',30), fxVolume=readVolume('fx',75);
+    try{
+      const get=k=>localStorage.getItem(k), old=get('arenaRoyale.music'), mine=get(SOUND_KEY+'v0')===null && get(SOUND_KEY+'v1')===null;
+      musicVolume=toVolume(get(SOUND_KEY+'v0'),old===null?40:Math.min(100,Math.round(toVolume(old,30)*4/3)));
+      fxVolume=toVolume(get(SOUND_KEY+'v1'),toVolume(get('arenaRoyale.fx'),75));
+      if(mine)soundOn=get('arenaRoyale.sound')!=='off';
+      else if(!musicVolume && !fxVolume){soundOn=false;[musicVolume,fxVolume]=volumesBefore();}
+    }catch(_){}
+    function keepSound(){
+      const loud=musicVolume || fxVolume, quiet=!soundOn || !loud;
+      try{
+        if(quiet && loud)localStorage.setItem(SOUND_KEY+'before',musicVolume+','+fxVolume);
+        localStorage.setItem(SOUND_KEY+'v0',String(quiet?0:musicVolume));
+        localStorage.setItem(SOUND_KEY+'v1',String(quiet?0:fxVolume));
+      }catch(_){}
+    }
     let demoFighters = null;
     let lastResult = null;
     let floorCache = null, floorDecor = { tears: [] };
@@ -2480,7 +2544,7 @@
       const field=ac.createGain(), sum=ac.createGain(), output=ac.createGain();
       field.connect(sum);
       const fx=ac.createGain(), music=ac.createGain();
-      fx.gain.value=fxVolume/75;music.gain.value=musicVolume/100;
+      fx.gain.value=fxVolume/75;music.gain.value=musicVolume*.0075;
       // Short stereo reflections shared by all cues. Dry attacks stay centered
       // on the impact while the tail spreads to the edges of the arena.
       if(ac.createConvolver){
@@ -2650,12 +2714,12 @@
       if(!Number.isFinite(value))return;
       value=Math.max(0,Math.min(100,Math.round(value)));
       if(key==='music')musicVolume=value;else fxVolume=value;
-      try{localStorage.setItem('arenaRoyale.'+key,String(value));}catch(_){}
-      if(value && !soundOn){soundOn=true;try{localStorage.setItem('arenaRoyale.sound','on');}catch(_){}}
+      if(value)soundOn=true;
+      keepSound();
       if(running && !paused && !pendingResult && soundOn && (musicVolume || fxVolume))prepareSound();
       if(soundMix){
         const {ac,music,fx}=soundMix;
-        music.gain.setTargetAtTime(musicVolume/100,ac.currentTime,.012);
+        music.gain.setTargetAtTime(musicVolume*.0075,ac.currentTime,.012);
         fx.gain.setTargetAtTime(fxVolume/75,ac.currentTime,.012);
       }
       if(!musicVolume)stopMusic(true);
@@ -2663,13 +2727,14 @@
     }
     function toggleSound() {
       if(!musicVolume && !fxVolume){
-        setVolume('music',30);setVolume('fx',75);
+        const [music,fx]=volumesBefore();
+        setVolume('music',music);setVolume('fx',fx);
         return;
       }
       soundOn=!soundOn;
       if(soundOn){if(running)prepareSound();}else silenceSound();
       updateSoundButton();
-      try { localStorage.setItem('arenaRoyale.sound', soundOn ? 'on' : 'off'); } catch (_) {}
+      keepSound();
     }
 
     // ================= 색상 유틸 =================
@@ -2777,7 +2842,7 @@
     let labelZoom = 1;
     const labelUnit = () => 1 / (Math.max(worldScale, 0.45) * labelZoom);
     function platformScale(w,h){
-      const safeY=w>=h*1.55&&h<530?8:Math.min(52,h*.095);
+      const safeY=w>=h*1.25?8:Math.min(52,h*.095);
       return Math.max(.01,Math.min(w/2-5,h/2-safeY)/platformExtent);
     }
     function mobileArenaGeometry(w,h,hudBottom){
@@ -3115,7 +3180,7 @@
     }
 
     // Both accordion views keep their own mounted grid so a hidden parent cannot hide the summary.
-    // Repeated entries (민수*2, or the same name typed twice) are shown as 민수①, 민수② so each one can be told apart.
+    // Repeated entries (상기*2, or the same name typed twice) are shown as 상기①, 상기② so each one can be told apart.
     // Only the displayed name changes; roster text, share links and team keys keep the plain names.
     function displayNames(list) {
       const total = new Map();
@@ -3211,22 +3276,22 @@
     let openSettingCards=new Set(['Mode']);
     function syncRosterCardVisibility(focused=document.activeElement===$('participantsInput')) {
       const cards=$('rosterOpenCards');
-      if(cards)cards.hidden=gameMode==='team'||(focused&&isSampleInput());
+      if(cards)cards.hidden=gameMode==='team'||isSampleInput();
     }
     function setOpenSettingCards(keys) {
       const nextCard=keys.length===1 && !openSettingCards.has(keys[0]) ? keys[0] : null;
       const wasRosterOpen=openSettingCards.has('Roster');
       const rosterScroll=$(wasRosterOpen?'participantOpenChips':'participantChips')?.scrollTop||0;
-      openSettingCards=new Set(keys.filter(k=>k!=='Extra'||gameMode==='team'||gameMode==='rank'));
+      openSettingCards=new Set(keys.filter(k=>k!=='Extra'||gameMode==='team'||gameMode==='rank'&&!lastOnly));
       FOLD_KEYS.forEach(k=>{
         const head=$('foldHead'+k),body=$('foldBody'+k),summary=$('foldSummary'+k),open=openSettingCards.has(k);
         if(head)head.setAttribute('aria-expanded',String(open));
         if(body)body.hidden=!open;
-        if(summary)summary.hidden=open;
+        if(summary)summary.hidden=open&&k!=='Roster';
       });
       const rosterOpen=openSettingCards.has('Roster'),rosterSummary=$('rosterSummaryCards'),teamSummary=$('teamSummaryCards');
       const teamMode=gameMode==='team';
-      if(rosterSummary)rosterSummary.hidden=rosterOpen||teamMode||!gameMode;
+      if(rosterSummary)rosterSummary.hidden=rosterOpen||teamMode||!gameMode||isSampleInput();
       syncRosterCardVisibility();
       if(teamSummary)teamSummary.hidden=gameMode!=='team'||openSettingCards.has('Extra');
       if(wasRosterOpen!==rosterOpen){const grid=$(rosterOpen?'participantOpenChips':'participantChips');if(grid)grid.scrollTop=rosterScroll;}
@@ -3259,27 +3324,28 @@
     function completeSettingCard() {
       if(running||pendingResult)return;
       const names=effectiveNames();
-      if(names.length<2){setOpenSettingCards(['Roster']);setText('noticeMsg','2명 이상 입력하거나 빈칸으로 샘플 대결을 시작하세요.');return;}
+      if(names.length<2){setOpenSettingCards(['Roster']);setText('noticeMsg','두 명 이상 적어 주세요.');return;}
       if(gameMode==='team'){
         const [a,b]=teamCounts(ensureTeamPreview(names));
         if(!a||!b){setOpenSettingCards(['Roster','Extra']);setText('noticeMsg','두 팀 모두 한 명은 있어야 해요.');return;}
       }else if(gameMode==='rank'&&normalizeRanks(selectedRanks,names.length,winCount).length!==winCount)return;
-      setOpenSettingCards(['Extra','Map']);
-      revealSettingHead('Map');
+      setOpenSettingCards([]);
+      revealSettingHead('Extra');
     }
 
     function syncSettingCards() {
       if(!$('foldHeadMode'))return;
-      const names=effectiveNames(),n=names.length,extra=gameMode==='team'||gameMode==='rank',locked=running||Boolean(pendingResult);
+      const names=effectiveNames(),n=names.length,extra=gameMode==='team'||gameMode==='rank'&&!lastOnly,locked=running||Boolean(pendingResult);
       const card=$('foldCardExtra');if(card)card.hidden=!extra;
       if(!extra)openSettingCards.delete('Extra');
       setText('foldStepMap',extra?'04':'03');
-      setText('foldSummaryMode',({champion:'챔피언',team:'팀전',rank:'등수 지정'})[gameMode]||'미선택');
+      setText('foldSummaryMode',lastOnly?'먼저 떨어진 1명':({champion:'끝까지 남은 1명',team:'팀전',rank:'직접 고르기'})[gameMode]||'미선택');
       $('foldSummaryMode').dataset.mode=gameMode||'none';
       $('foldSummaryMode').dataset.incomplete=String(!gameMode);
-      setText('foldSummaryRoster',isSampleInput()?'샘플 4명':`총 ${n}명`);
+      setText('foldSummaryRoster',isSampleInput()?'':`${n}명`);
       $('foldSummaryRoster').dataset.incomplete=String(n<2);
       renderParticipantChips(names);
+      {const empty=isSampleInput();for(const id of ['rosterOpenCards','rosterTools'])if($(id))$(id).hidden=empty;if(empty&&$('rosterSummaryCards'))$('rosterSummaryCards').hidden=true;renderRecents();}
       setText('foldExtraTitle',gameMode==='rank'?'당첨 순위':'팀 편성');
       let validExtra=true;
       if(gameMode==='team'){
@@ -3289,11 +3355,11 @@
       }else if(gameMode==='rank'){
         const ranks=normalizeRanks(selectedRanks,n,winCount);
         validExtra=ranks.length===winCount&&n>=2;
-        setText('foldSummaryExtra',validExtra?rankLabelText(ranks)+' · '+winCount+'명':(ranks.length?rankLabelText(ranks)+' · ':'')+`${ranks.length} / ${winCount}명 선택`);
+        setText('foldSummaryExtra',validExtra?(ranks.length===1&&ranks[0]===n?'꼴찌':rankLabelText(ranks))+' · '+winCount+'명':(ranks.length?rankLabelText(ranks)+' · ':'')+`${ranks.length} / ${winCount}명 선택`);
       }
       $('foldSummaryExtra').dataset.incomplete=String(!validExtra);
       $('foldSummaryExtra').dataset.mode=gameMode;
-      setText('foldSummaryMap',mapChoice==='random'?(locked||lastResult?'랜덤 · '+MAP_CONFIGS[currentMapKey].name:'랜덤 아레나'):MAP_CONFIGS[mapChoice].name);
+      setText('foldSummaryMap',mapChoice==='random'?(locked||lastResult?MAP_CONFIGS[currentMapKey].name:'매번 다르게'):MAP_CONFIGS[mapChoice].name);
       const mapSummary=$('foldSummaryMap');
       const summaryRing=mapChoice==='random'&&!(locked||lastResult)?'#94a3b8':MAP_CONFIGS[mapChoice==='random'?currentMapKey:mapChoice].ring;
       mapSummary.style.setProperty('--map-summary-dark',summaryRing);
@@ -3311,7 +3377,7 @@
       ['btnStart','btnStageStart'].forEach((id) => { const b = $(id); if (b) b.disabled = locked || !gameMode || count < 2 || !validRanks || invalidCount(); });
       const shuffle = $('btnShuffle');
       if (shuffle) shuffle.disabled = locked || count < 2;
-      for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'당첨 방식을 골라 주세요':isSampleInput()?'샘플 게임 시작':'게임 시작'; } }
+      for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'당첨 방식을 골라 주세요':'게임 시작'; } }
       updateStartBrief(count, validRanks);
       syncMatchControls();
       updatePreviousNamesButton();
@@ -3328,19 +3394,10 @@
       if (invalidCount()) { box.dataset.blocked='true'; box.textContent='이름 뒤 횟수는 1부터 30까지 쓸 수 있어요.'; return; }
       if (count < 2) { box.dataset.blocked = 'true'; box.textContent = `${2 - count}명만 더 적으면 시작할 수 있어요`; return; }
       if (!validRanks) { box.dataset.blocked = 'true'; box.textContent = `당첨될 등수를 ${Math.max(1, winCount - selectedRanks.length)}개만 더 골라 주세요`; return; }
-      let goal;
-      if (gameMode === 'team') { const [a, b] = teamCounts(ensureTeamPreview(effectiveNames())); goal = `블루 ${a} : 오렌지 ${b} 팀 대결`; }
-      else if (gameMode === 'rank') {
-        const ranks = selectedRanks.map((r) => r === count ? `${r}등(첫 탈락)` : r + '등');
-        goal = (winCount === 1 && selectedRanks[0] === count ? '꼴찌(첫 탈락) 1명' : ranks.join(', ')) + ' 당첨';
-      } else goal = '챔피언';
-      const mapName = mapChoice === 'random' ? '랜덤 아레나' : MAP_CONFIGS[mapChoice].name;
-      box.appendChild(el('b', null, (isSampleInput() ? '샘플 ' : '') + count + '명'));
-      box.appendChild(document.createTextNode(` · ${goal} · ${mapName}`));
     }
 
     function updateNamesMeta(count) {
-      setText('countMeta', isSampleInput() ? '샘플 4명' : `총 ${Math.min(count,MAX_PLAYERS)}명`);
+      setText('countMeta', '');
       setText('noticeMsg', count >= MAX_PLAYERS ? ROSTER_LIMIT_MESSAGE : '');
     }
 
@@ -3381,7 +3438,7 @@
 
     // ================= UI 컨트롤 =================
     function setControlsLocked(locked) {
-      ['modeChampion', 'modeTeam', 'modeRank', 'participantsInput', 'btnStart', 'btnShuffle', 'btnReset', 'btnRebalanceTeam'].forEach((id) => {
+      ['modeChampion', 'modeLast', 'modeTeam', 'modeRank', 'participantsInput', 'btnStart', 'btnShuffle', 'btnReset', 'btnRebalanceTeam'].forEach((id) => {
         const el = $(id); if (el) el.disabled = locked;
       });
       stageArea.classList.toggle('locked', locked);
@@ -3412,17 +3469,20 @@
     }
 
     function setGameMode(mode, advance=false) {
+      // "먼저 떨어진 1명"은 등수를 따로 고르지 않아도 되는 꼴찌 뽑기다. 인원이 바뀌어도 늘 꼴찌를 따라간다
+      const only=mode==='last';if(only)mode='rank';
       if (running || pendingResult || !['champion','team','rank'].includes(mode)) return;
-      const changed=gameMode!==mode;
-      gameMode = mode;
-      ['Champion', 'Team', 'Rank'].forEach((k) => {
-        const on = mode === k.toLowerCase();
+      const changed=gameMode!==mode||lastOnly!==only;
+      gameMode = mode;lastOnly=only;
+      if(only){winCount=1;followLast=true;if($('winCountInput'))$('winCountInput').value='1';}
+      ['Champion', 'Last', 'Team', 'Rank'].forEach((k) => {
+        const on = k==='Last'?only:!only&&mode === k.toLowerCase();
         const button=$('mode'+k);button?.classList.toggle('active',on);button?.setAttribute('aria-pressed',String(on));
         $('opt' + k)?.classList.toggle('show', on);
       });
       if(changed)refreshSetupPreview();
       else if(!lastResult)layoutPreviewFighters();
-      if(advance){setOpenSettingCards(['Roster']);revealSettingHead('Roster');}
+      if(advance){const next=gameMode==='team'||gameMode==='rank'&&!lastOnly?'Extra':isSampleInput()?'Roster':'';setOpenSettingCards(next?[next]:[]);revealSettingHead(next||'Mode');}
     }
 
     function reshuffleTeamsPreview() {
@@ -3490,7 +3550,7 @@
           b.type='button';
           b.dataset.rank=String(r);
           b.setAttribute('aria-pressed',String(picked));
-          b.title=r===n?'첫 탈락자':r===1?'최후 생존자':r+'등';
+          b.title=r===n?'가장 먼저 탈락':r===1?'끝까지 남음':r+'등';
           // With a single winner any rank stays tappable: a tap moves the pick instead of requiring a deselect first.
           b.disabled = running || Boolean(pendingResult) || (!picked && selectedRanks.length >= winCount && winCount !== 1);
           b.addEventListener('click',()=>toggleWinningRank(r));
@@ -3651,10 +3711,10 @@
     function renderMapTiles(showDrops=false) {
       const picker = $('btnMapPicker');
       if (picker) picker.dataset.map = mapChoice;
-      setText('mapPickerName', mapChoice === 'random' ? '랜덤 아레나' : MAP_CONFIGS[mapChoice].name);
+      setText('mapPickerName', mapChoice === 'random' ? '매번 다르게' : MAP_CONFIGS[mapChoice].name);
       const shape=mapChoice==='random'?'': ' · '+({circle:'원형',pentagon:'오각형',square:'사각형'}[MAP_CONFIGS[mapChoice].shape]);
       setText('mapPickerKeyword', MAP_KEYWORDS[mapChoice]+shape);
-      setText('mapMechanicTitle', MAP_CARD_DETAILS[mapChoice].headline||'랜덤 아레나');
+      setText('mapMechanicTitle', MAP_CARD_DETAILS[mapChoice].headline||'매번 다르게');
       setText('mapMechanicDetail', MAP_CARD_DETAILS[mapChoice].detail);
       syncSettingCards();
       const box = $('mapTiles');
@@ -3666,11 +3726,11 @@
         b.className = 'map-card' + (k === mapChoice ? ' active' : '');
         b.dataset.map = k;
         b.disabled = running || Boolean(pendingResult);
-        b.title = k === 'random' ? '랜덤 아레나' : MAP_CONFIGS[k].name;
+        b.title = k === 'random' ? '매번 다르게' : MAP_CONFIGS[k].name;
         b.setAttribute('aria-pressed', String(k === mapChoice));
         b.appendChild(mapPreview(k));
         const line = el('span', 'map-choice-text');
-        if(k==='random') { const title=el('span','random-map-title'); title.appendChild(mapMechanicIcon(k)); title.appendChild(el('strong',null,'랜덤 아레나')); line.appendChild(title); }
+        if(k==='random') { const title=el('span','random-map-title'); title.appendChild(mapMechanicIcon(k)); title.appendChild(el('strong',null,'매번 다르게')); line.appendChild(title); }
         else line.appendChild(el('strong',null,MAP_CONFIGS[k].name));
         if (k === mapChoice) {
           const check = el('span', 'map-check', '✓');
@@ -3747,7 +3807,7 @@
       if (running || pendingResult || (key !== 'random' && !Object.prototype.hasOwnProperty.call(MAP_CONFIGS, key))) return;
       mapChoice = key;
       if (key !== 'random') applyMap(key);
-      setHudMap(key === 'random' ? '🎲 랜덤 아레나' : MAP_CONFIGS[key].name, key);
+      setHudMap(key === 'random' ? '매번 다르게' : MAP_CONFIGS[key].name, key);
       renderMapTiles();
       refreshSetupPreview();
     }
@@ -3791,12 +3851,10 @@
       if (!box || headlessMode || !box.appendChild) return;
       const item = document.createElement('div');
       item.className = 'kill-item';
-      const d1 = document.createElement('span'); d1.className = 'dot'; d1.style.background = byColor || '#94a3b8';
-      const by = document.createElement('span'); by.className = 'by'; by.textContent = byName;
-      const arrow = document.createElement('span'); arrow.textContent = '✕';
-      const d2 = document.createElement('span'); d2.className = 'dot'; d2.style.background = victim.color;
+      const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = victim.color;
       const v = document.createElement('span'); v.className = 'victim'; v.textContent = victim.name;
-      [d1, by, arrow, d2, v].forEach((n) => item.appendChild(n));
+      const by = document.createElement('span'); by.className = 'by'; by.style.color = mix(byColor || '#94a3b8', 'w', 0.45); by.textContent = outCauseText(victim, fighters) || byName;
+      [dot, v, by].forEach((n) => item.appendChild(n));
       if(victim.sameTick){
         item.appendChild(el('small',null,'같이 탈락'));
         const prior=box.firstElementChild;
@@ -3831,13 +3889,14 @@
       const pill = $('hudStatusPill');
       if (!pill || headlessMode) return;
       // The safe-zone figure means nothing before the first match starts.
-      const zonePill = document.querySelector('.hud .zone-pill'); if (zonePill) zonePill.hidden = !running && !pendingResult && !lastResult;
+      const zonePill = document.querySelector('.hud .zone-pill'); if (zonePill) zonePill.hidden = true;
+      pill.hidden = !running && !pendingResult;
       const total = !running && !pendingResult && !lastResult ? effectiveNames().length : fighters.length;
       const alive = fighters.filter((f) => f.alive).length;
       $('quickPrize')?.classList.toggle('show',prizesReady() && alive>1);
       const target = $('hudTarget');
       if (target) {
-        target.hidden = gameMode !== 'rank' || total < 2 || !selectedRanks.length;
+        target.hidden = gameMode !== 'rank' || lastOnly || total < 2 || !selectedRanks.length;
         // Keep confirmed winners visible until the end so a missed toast does not lose the result.
         const live = (running || pendingResult) && fighters.length;
         const done = live ? selectedRanks.filter(r => r <= total && (r > alive || (r === 1 && alive === 1))) : [];
@@ -3846,8 +3905,8 @@
         target.textContent = done.length ? '✓' + done.map(r => r + '등 ' + nameOf(r)).join(', ') + (left.length ? ' · ' + rankLabelText(left) + ' ⏳' : '') : '목표 ' + (selectedRanks.length===1 && selectedRanks[0]===total?'꼴찌':rankLabelText(selectedRanks));
         const shortHud = stageArea.classList.contains('short-combat');
         if ((gameMode === 'champion' || gameMode === 'team' && !shortHud) && (running || pendingResult)) {
-          target.hidden = false;
-          target.textContent = gameMode === 'team' ? '이긴 팀 당첨' : '최후 1인 당첨';
+          target.hidden = gameMode !== 'team';
+          target.textContent = '이긴 팀 당첨';
           // Tight HUDs trade the zone figure for the rule: the ring already shows the zone.
           if (zonePill && (viewW <= 760 || shortHud)) zonePill.hidden = true;
         }
@@ -3865,7 +3924,7 @@
         const a = fighters.filter((f) => f.alive && f.team === 'A').length;
         const b = fighters.filter((f) => f.alive && f.team === 'B').length;
         add('블루 '); add(String(a), true, '#93c5fd'); add(' : '); add(String(b), true, '#fdba74'); add(' 오렌지');
-      } else if (gameMode === 'rank') {
+      } else if (gameMode === 'rank' && !lastOnly) {
         const confirmed = selectedRanks.filter(r=>r>alive || (r===1 && alive===1)).length;
         add(viewW<=380?'당첨':'당첨 확정'); add(confirmed+'/'+winCount+'명', true);
       } else {
@@ -4220,7 +4279,7 @@
       const mult = (gameMode !== 'team' && crown.id === f.id) ? 1.15 : 1;
       const armor = label === '자기장' && now < f.steelUntil ? 0.45 : 1;
       const before=f.hp;
-      f.hp -= amount * mult * duelScale * armor * (duelStart && gameMode!=='team' ? (currentMapKey==='ice' ? DUEL_ENV*.5 : DUEL_ENV) : 1);
+      f.hp -= amount * mult * duelScale * pace.soft * armor * (duelStart && gameMode!=='team' ? (currentMapKey==='ice' ? DUEL_ENV*.5 : DUEL_ENV) : 1);
       if(f.hp<before && f.hp>0)markEnvironmentHit(f,now,label);
       if (f.hp < f.minHp) f.minHp = f.hp;
       if (f.hp <= 0) {
@@ -4251,7 +4310,7 @@
       }
       if (!reflected) {
         if (gameMode !== 'team' && crown.id === target.id) dmg *= 1.15;
-        dmg *= duelScale;
+        dmg *= duelScale * pace.soft;
       }
       const chasing = !headlessMode && attacker?.alive && !reflected &&
         fighters.length - eliminatedOrder.length === 2 && attacker.hp < attacker.maxHp * 0.35 &&
@@ -4342,11 +4401,11 @@
         pushKillFeed(byName, byColor, f);
       }
       const remaining = fighters.filter((x) => x.alive).length;
-      if (gameMode === 'rank' && selectedRanks.includes(remaining + 1) && !headlessMode) {
+      if (gameMode === 'rank' && !lastOnly && selectedRanks.includes(remaining + 1) && !headlessMode) {
         if(!calmMotion())prizeSpotlightUntil=now+360;
         showToast(`✓ ${prizeLabel([remaining+1],fighters.length)} · ${f.name}`, 2500);
       }
-      sfx(remaining === 1 || (gameMode === 'team' && !fighters.some(o => o.alive && o.team === f.team)) ? 'finish' : 'out',f.x);
+      sfx(remaining === 1 || firstOut() || (gameMode === 'team' && !fighters.some(o => o.alive && o.team === f.team)) ? 'finish' : 'out',f.x);
 
       const alive = fighters.filter((x) => x.alive);
       syncHud();
@@ -4354,7 +4413,7 @@
         const a = alive.filter((x) => x.team === 'A').length;
         const b = alive.filter((x) => x.team === 'B').length;
         if (a === 0 || b === 0) scheduleFinish(now);
-      } else if (alive.length <= 1) {
+      } else if (alive.length <= 1 || firstOut()) {
         scheduleFinish(now);
       }
     }
@@ -4602,6 +4661,11 @@
           ctx.beginPath(); ctx.arc(0,0,55+240*easeOut(p),0,0.44);ctx.stroke();
         }
         ctx.restore();
+      }
+      if (pendingResult.first) {
+        const f=pendingResult.rankingFighters.at(-1);
+        ctx.save();ctx.translate(f.x,fighterScreenY(f,now));ctx.globalAlpha=reveal;
+        lightAt(0,0,(f.r+34)*4.4,(f.r+34)*4.4,'#8cc8ff',.66);ctx.restore();
       }
       // A rank selection can exclude the survivor. Celebrate the result without
       // awarding the last survivor an incorrect winner's halo.
@@ -5316,7 +5380,7 @@
       paused=false; acc=0; lastReal=0; drawAnnounce._last=null;
       silenceSound();
       savedBeat=0;
-      pace=matchPace(names.length,currentMapKey,gameMode==='team');duelStart=0;
+      pace=matchPace(names.length,currentMapKey,gameMode==='team');pace.soft=firstOut()?FIRST_OUT_DAMAGE:1;duelStart=0;
       zoneRatio = 1; zoneR = WORLD_R;
       crown = { id: null, since: 0 };
       currentPhase = 0; suddenDeath = false;
@@ -5355,7 +5419,7 @@
     // 참가자 이름 등 개인정보는 보내지 않고 모드·맵·인원 수·경기 시간만 보냅니다.
     function track(name, params) {
       if (headlessMode || window['ga-disable-G-1NFV73M985']) return;
-      try { if (typeof window.gtag === 'function') window.gtag('event', name, { game: 'arena', ...(params || {}), page_location: typeof analyticsLocation === 'string' ? analyticsLocation : location.origin + location.pathname, page_referrer: typeof analyticsReferrer === 'string' ? analyticsReferrer : '' }); } catch (_) {}
+      try { if (typeof window.gtag === 'function') window.gtag('event', name, { game: 'arena', ...(params || {}), ...(params?.game_mode==='rank' && lastOnly ? { game_mode: 'last' } : {}), page_location: typeof analyticsLocation === 'string' ? analyticsLocation : location.origin + location.pathname, page_referrer: typeof analyticsReferrer === 'string' ? analyticsReferrer : '' }); } catch (_) {}
     }
 
     // ================= 공유 링크·최근 명단 =================
@@ -5429,7 +5493,7 @@
           ta = names.map((_, i) => i).filter((i) => map.get(i) === 'A').join('.');
         }
         const rosterText = String($('participantsInput')?.value || '').trim().slice(0, 2000);
-        if (rosterText) localStorage.setItem(SHARED_ROSTER_KEY, JSON.stringify({ names: rosterText, at: Date.now() }));
+        if (rosterText) { const same = (a, b) => parsePlayers(a).sort().join() === parsePlayers(b).sort().join(); storeRosters([rosterText, ...savedRosters().filter((q) => !same(q, rosterText))]); }
         localStorage.setItem(STORE_KEY, JSON.stringify({ names: $('participantsInput')?.value || '', mode: gameMode, map: mapChoice, rank: targetRank, ranks: selectedRanks.slice(), count: winCount, tm: teamPickMode, ta }));
       } catch (_) {}
     }
@@ -5467,11 +5531,33 @@
         teamPickMode = 'manual';
         setTeamPick('manual');
       }
-      if (['champion', 'team', 'rank'].includes(cfg.mode)) setGameMode(cfg.mode);
+      if (['champion', 'team', 'rank'].includes(cfg.mode)) setGameMode(cfg.mode==='rank'&&cfg.last&&winCount===1?'last':cfg.mode);
       // A shared roster is loaded once; the address goes back to the plain page so a reload or restored tab starts from the sample like on PC.
       if(cfg.fromUrl){try{const sp=new URLSearchParams(location.search);['n','m','map','r','rs','last','c','tm','ta','t'].forEach(k=>sp.delete(k));const qs=sp.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));}catch(_){}setTimeout(()=>showToast('친구가 보낸 명단을 불러왔어요'),400);}
     }
 
+    // 지난번 멤버: 최근 세 묶음까지. 다섯 게임이 같은 저장 칸을 쓴다
+    function savedRosters() {
+      try { const v = JSON.parse(localStorage.getItem(SHARED_ROSTER_KEY) || 'null'); return [v?.names, ...(Array.isArray(v?.more) ? v.more : [])].filter((q) => typeof q === 'string' && q.trim()).map((q) => q.trim().slice(0, 2000)).slice(0, 3); } catch (_) { return []; }
+    }
+    function storeRosters(list) {
+      try { if (list.length) localStorage.setItem(SHARED_ROSTER_KEY, JSON.stringify({ names: list[0], more: list.slice(1, 3), at: Date.now() })); else localStorage.removeItem(SHARED_ROSTER_KEY); } catch (_) {}
+    }
+    function renderRecents() {
+      const box = $('recents'); if (!box || headlessMode) return;
+      const list = isSampleInput() ? savedRosters() : [];
+      box.hidden = !list.length;
+      const key = list.join('\n'); if (box.dataset.key === key) return; box.dataset.key = key; box.textContent = '';
+      if (list.length) box.appendChild(el('p', null, '지난번 멤버'));
+      for (const q of list) {
+        const who = parsePlayers(q), row = el('div'), pick = el('button', 'pick'), drop = el('button', 'drop', '×');
+        pick.type = drop.type = 'button'; pick.title = '지난번 멤버 불러오기'; drop.title = '이 명단 지우기'; drop.setAttribute('aria-label', who.slice(0, 3).join(', ') + ' 명단 지우기');
+        pick.append(el('span', null, who.join(', ')), el('small', null, who.length + '명'));
+        pick.onclick = () => { if (running || pendingResult) return; const { text, dropped } = truncateRoster(q); $('participantsInput').value = text && dropped ? text : q; onNamesInput(); if (dropped) setText('noticeMsg', rosterTrimMessage(dropped)); track('load_previous_names'); };
+        drop.onclick = () => { storeRosters(savedRosters().filter((v) => v !== q)); renderRecents(); };
+        row.append(pick, drop); box.appendChild(row);
+      }
+    }
     function getPreviousNames() {
       try {
         const shared = JSON.parse(localStorage.getItem(SHARED_ROSTER_KEY) || 'null');
@@ -5486,7 +5572,7 @@
     function updatePreviousNamesButton() {
       const b = $('btnLoadNames');
       if (!b) return;
-      b.hidden = !getPreviousNames().trim();
+      b.hidden = true;
       b.disabled = running || Boolean(pendingResult);
     }
 
@@ -5513,7 +5599,7 @@
       acceptedRosterInput='';
       sampleOrder=SAMPLE_NAMES.slice();
       teamPreview = null;
-      try{localStorage.removeItem(STORE_KEY);localStorage.removeItem(SHARED_ROSTER_KEY);if(location.hash||new URLSearchParams(location.search).has('n'))history.replaceState(null,'',location.pathname);}catch(_){}
+      try{localStorage.removeItem(STORE_KEY);if(location.hash||new URLSearchParams(location.search).has('n'))history.replaceState(null,'',location.pathname);}catch(_){}
       resetMatch();
       if (!undo.value.trim() && !undo.stored && !undo.shared) return;
       const msg = $('noticeMsg');
@@ -5545,7 +5631,7 @@
       if(invalidCount()){setOpenSettingCards(['Roster']);return;}
       if(recordSession?.final && recordState==='recording') stopRecording();
       const names = effectiveNames();
-      if (names.length < 2) { setOpenSettingCards(['Roster']); setText('noticeMsg', '2명 이상 입력하거나 빈칸으로 샘플 대결을 시작하세요.'); return; }
+      if (names.length < 2) { setOpenSettingCards(['Roster']); setText('noticeMsg', '두 명 이상 적어 주세요.'); return; }
       if (gameMode === 'rank' && normalizeRanks(selectedRanks,names.length,winCount).length !== winCount) { setOpenSettingCards(['Roster','Extra']); setText('noticeMsg','당첨 인원 수만큼 서로 다른 등수를 선택해 주세요.'); return; }
       if (gameMode === 'team') {
         const [ca, cb] = teamCounts(ensureTeamPreview(names));
@@ -5578,7 +5664,7 @@
       running = false;
       paused=false; acc=0; lastReal=0;
       clearTimeout(showToast._t); showToast._sticky = false; showToast._until = 0; $('toastBanner')?.classList.remove('show');
-      setHudMap(mapChoice==='random'?'랜덤 아레나':MAP_CONFIGS[mapChoice].name, mapChoice);
+      setHudMap(mapChoice==='random'?'매번 다르게':MAP_CONFIGS[mapChoice].name, mapChoice);
       pendingResult = null;
       lastResult = null;
       eliminatedOrder = [];
@@ -5591,7 +5677,7 @@
       currentPhase = 0; slowMoScale = 1; announce = null; cam = { x: 0, y: 0, z: 1 };
       crown = { id: null, since: 0 };
       resetHazards();
-      setPhaseHud('대기 중');
+      setPhaseHud('');
       setText('hudZone', '100%');
       stageArea.classList.remove('hot');
       if(stageArea.classList.contains('mobile-combat'))updateHudSpacing();
@@ -5607,9 +5693,11 @@
 
     function computeFinalResult() {
       const alive = fighters.filter((f) => f.alive).sort((a, b) => b.hp / b.maxHp - a.hp / a.maxHp);
+      const first = firstOut();
+      if(first)alive.sort((a,b)=>a.origIdx-b.origIdx);
       const rankingFighters = [...alive, ...eliminatedOrder.slice().reverse()];
       const ranking = rankingFighters.map((f) => f.name);
-      const res = { mode: gameMode, ranking, rankingFighters, winners: [], teams: undefined, target: targetRank, duration: (simTime - matchStartSim) / 1000 };
+      const res = { mode: gameMode, ranking, rankingFighters, winners: [], teams: undefined, target: targetRank, first, duration: (simTime - matchStartSim) / 1000 };
       if (gameMode === 'team') {
         const a = alive.filter((f) => f.team === 'A').length;
         const b = alive.filter((f) => f.team === 'B').length;
@@ -5646,6 +5734,11 @@
       if (!headlessMode) {
         finishMusic();
         const pr = pendingResult;
+        if(pr.first){
+          const f=pr.rankingFighters.at(-1),d=Math.hypot(f.x,f.y),m=WORLD_R*.62;
+          if(d>m){f.x*=m/d;f.y*=m/d;}
+          f.vx=f.vy=f.lx=f.ly=f.z=f.spin=f.flash=f.squash=0;
+        }
         if(lastBreak){
           lastBreak.final=true;lastBreak.life=880;
           vfxKick(lastBreak.x,lastBreak.y,lastBreak.angle,now,1.42,true);
@@ -5732,6 +5825,17 @@
       a.appendChild(i);
       return a;
     }
+    // 결과창 얼굴: 경기장에서 보던 그 얼굴이 웃거나, 먼저 떨어졌으면 운다
+    function faceEl(f, sad) {
+      const [dy, k] = FACE[f.shape] || [0, 1], eye = (x) => sad
+        ? `<ellipse cx="${x}" cy="0" rx=".25" ry=".31" fill="#fff" stroke="#10091a" stroke-width=".055"/><ellipse cx="${x}" cy=".09" rx=".12" ry=".14" fill="#160d20"/><circle cx="${x + .05}" cy=".03" r=".045" fill="#fff"/><path d="M${x - Math.sign(x) * .22}-.47L${x + Math.sign(x) * .22}-.27" stroke="#160d20" stroke-width=".11" fill="none"/>`
+        : `<path d="M${x - .2} .02A.215.215 0 0 1 ${x + .2} .02" stroke="#120b1c" stroke-width=".13" fill="none"/>`;
+      const a = avatarEl(f);
+      a.insertAdjacentHTML('beforeend', `<svg class="hero-face" viewBox="-1 -1 2 2" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(0 ${dy - .06 * k}) scale(${k})">${eye(-.36)}${eye(.36)}${sad
+        ? '<path d="M-.17 .53Q0 .33 .17 .53" stroke="#160d20" stroke-width=".09" fill="none"/><ellipse cx=".62" cy=".2" rx=".09" ry=".15" fill="#8fe4ff"/>'
+        : '<path d="M-.24 .34Q0 .80 .24 .34Z" fill="#7a1530" stroke="#160d20" stroke-width=".09"/>'}</g></svg>`);
+      return a;
+    }
     function crownSvg(w) {
       const ns = 'http://www.w3.org/2000/svg';
       const s = document.createElementNS(ns, 'svg');
@@ -5768,27 +5872,30 @@
       if(res.mode==='rank')return resultRanks(res).map(r=>r-1);
       return res.rankingFighters.length?[0]:[];
     }
+    const heroNameEl=n=>{const e=el('div','hero-name',n);e.style.fontSize=Math.round(Math.max(24,Math.min(40,220/[...n].length)))+'px';return e;};
     function unifiedResultHero(res,indices){
       const hero=el('div','result-hero'),list=res.rankingFighters;
       if(res.mode==='champion'){
         hero.classList.add('champion-hero');
         const symbol=el('div','hero-symbol'),info=el('div','hero-info');
-        const emblem=el('div','hero-emblem');emblem.appendChild(avatarEl(list[0]));
+        const emblem=el('div','hero-emblem');emblem.appendChild(faceEl(list[0]));
         const crown=crownSvg(32);crown.classList.add('hero-crown');emblem.appendChild(crown);symbol.appendChild(emblem);
-        symbol.appendChild(el('div','hero-title','최후의 1인'));
-        const winName=el('div','hero-name',list[0].name);winName.style.fontSize=Math.round(Math.max(22,Math.min(36,200/[...list[0].name].length)))+'px';info.appendChild(winName);
+        
+        info.appendChild(el('div','hero-prize','오늘의 당첨자 · 끝까지 남은 1명'));info.appendChild(heroNameEl(list[0].name));
         const champ=list[0], low=champ.minHp/champ.maxHp;
-        const feat=low>0 && low<.10?'최저 체력 '+Math.max(1,Math.round(low*100))+'%에서 우승':champ.kills>=3 && champ.kills>=(list.length-1)/2?champ.kills+'명 직접 탈락':'';
+        const feat=low>0 && low<.10?'체력 '+Math.max(1,Math.round(low*100))+'%로 끝까지 버텼어요':champ.kills>=3 && champ.kills>=(list.length-1)/2?'혼자서 '+champ.kills+'명을 떨어뜨렸어요':'';
         if(feat)info.appendChild(el('div','hero-feat',feat));
-        info.appendChild(resultHead(res));hero.appendChild(symbol);hero.appendChild(info);return hero;
+        hero.appendChild(symbol);hero.appendChild(info);return hero;
       }else{
         const team=res.mode==='team',w=team?res.teams.winner:null;
         if(!team && indices.length===1){
           const f=list[indices[0]];
-          hero.classList.add('solo-prize');
-          hero.append(avatarEl(f),el('div','hero-name',f.name),
-            el('div','hero-title',prizeLabel(resultRanks(res),list.length)),resultHead(res));
-          return hero;
+          hero.classList.add('champion-hero');
+          const at=indices[0]+1,last=at===list.length,symbol=el('div','hero-symbol'),info=el('div','hero-info'),emblem=el('div','hero-emblem'+(last?' is-sad':''));
+          emblem.appendChild(faceEl(f,last));symbol.appendChild(emblem);
+          info.append(el('div','hero-prize','오늘의 당첨자 · '+(last?'먼저 떨어진 1명':at+'등')),heroNameEl(f.name));
+          if(res.first&&outStory(f,list))info.append(el('div','hero-feat',outStory(f,list)));
+          hero.append(symbol,info);return hero;
         }
         const title=el('div','hero-title',team?'팀 승리':prizeLabel(resultRanks(res),list.length));
         const name=el('div','hero-name',team?TEAM_INFO[w].name+' 팀 승리':indices.length+'명 당첨');
@@ -5810,10 +5917,10 @@
         identity.lastElementChild.title=f.name;
         if(f.sameTick)row.classList.add('same-tick');
         if(identity!==row)row.appendChild(identity);
-        const note=res.mode==='team'?((TEAM_INFO[f.team]?.name||'')+(win?' · 승리':' · 패배')):win?(res.mode==='champion'?'챔피언':'당첨'):i===list.length-1&&!f.alive?'첫 탈락':'';
-        const noteEl=el('span','rank-note',note);
         // Why each player went out (attacker, hazard or ring-out), so the result can be checked at a glance.
         const cause=res.mode==='team'?'':outCauseText(f,list);
+        const note=res.mode==='team'?((TEAM_INFO[f.team]?.name||'')+(win?' · 승리':' · 패배')):win?'당첨':i===list.length-1&&!f.alive&&!cause?'첫 탈락':'';
+        const noteEl=el('span','rank-note',note);
         if(cause){if(note)noteEl.appendChild(document.createTextNode(' · '));noteEl.appendChild(el('span','out-cause',cause));noteEl.title=(note?note+' · ':'')+cause;}
         row.appendChild(noteEl);group.appendChild(row);
       });return group;
@@ -5822,10 +5929,19 @@
       if(!f||f.alive||!f.outBy)return '';
       const by=String(f.outBy),isName=n=>list.some(x=>x.name===n);
       const ring=by.match(/^(.*)·장외$/);
-      if(ring)return ring[1]+'에게 밀려남';
-      if(isName(by))return by+'에게 탈락';
-      return by==='자기장'?'자기장 밖':by;
+      if(ring)return isName(ring[1])?clipText(ring[1],8)+'에게 밀려남':({'분화':'화산','코어':'화산','전기 감옥':'전기','압축벽':'벽'}[ring[1]]||ring[1])+'에 밀려남';
+      if(isName(by))return clipText(by,8)+'에게 탈락';
+      return OUT_CAUSE[by]||by;
     }
+    // 첫 탈락 결과에 한 줄로 붙는 까닭
+    function outStory(f,list){
+      if(!f?.outBy)return '';
+      const by=String(f.outBy),isName=n=>list.some(x=>x.name===n),ring=by.match(/^(.*)·장외$/);
+      if(ring)return isName(ring[1])?clipText(ring[1],8)+'한테 밀려 떨어졌어요':({'분화':'화산','코어':'화산','전기 감옥':'전기','압축벽':'벽'}[ring[1]]||ring[1])+'에 밀려 떨어졌어요';
+      if(isName(by))return clipText(by,8)+'한테 졌어요';
+      return {'자기장':'자기장을 못 버텼어요','전기 감옥':'전기에 감전됐어요','블랙홀':'블랙홀에 빨려 들어갔어요','붕괴':'꺼진 바닥으로 떨어졌어요','용암':'용암에 빠졌어요','압축벽':'벽에 눌렸어요','레이저':'레이저에 맞았어요','분화':'화산에 맞았어요','코어':'화산에 닿았어요','범퍼':'범퍼에 맞았어요','시한폭탄':'폭탄이 터졌어요'}[by]||'';
+    }
+    const OUT_CAUSE={'자기장':'자기장에 탈락','전기 감옥':'전기에 감전','블랙홀':'블랙홀에 빨려 감','붕괴':'바닥이 꺼져 추락','용암':'용암에 빠짐','압축벽':'벽에 눌림','레이저':'레이저에 맞음','분화':'화산에 맞음','코어':'화산에 닿음','범퍼':'범퍼에 맞음','시한폭탄':'폭탄이 터짐'};
     function matchHighlights(res){
       const list=res.rankingFighters;
       const best=(candidates,compare)=>candidates.slice().sort(compare)[0];
@@ -5886,20 +6002,21 @@
       closeMobileMenu();
       card.textContent='';card.classList.remove('details-open');card.classList.add('result-unified');card.classList.toggle('wide',res.rankingFighters.length>8);card.classList.toggle('rankmode',res.mode==='rank');
       const closeBtn=el('button','r-close','✕');closeBtn.type='button';closeBtn.setAttribute('aria-label','결과 창 닫기');closeBtn.onclick=returnToSettings;card.appendChild(closeBtn);
-      $('btnReopen')?.classList.remove('show');const title=el('div','result-title','경기 결과');
+      $('btnReopen')?.classList.remove('show');const title=el('div','result-title','게임 결과');
       title.tabIndex=-1;card.appendChild(title);
       clearTimeout(showToast._t);showToast._sticky=false;showToast._until=0;
       $('toastBanner')?.classList.remove('show');
       const indices=resultWinnerIndices(res);card.appendChild(unifiedResultHero(res,indices));
       const body=el('div','result-body'),rank=el('div','result-rank-section'),heading=el('div','result-list-head');
-      heading.appendChild(el('span',null,'최종 순위'));
+      heading.appendChild(el('span',null,'순위'));
+      if(res.first){rank.appendChild(el('p','result-safe',res.rankingFighters.slice(0,-1).map(f=>f.name).join(', ')+(res.rankingFighters.length>2?' 모두 무사해요':' 무사해요')));}else{
       if(res.rankingFighters.some(f=>f.sameTick))heading.appendChild(el('small',null,'같이 떨어지면 먼저 센 사람이 아래예요'));
-      rank.appendChild(heading);rank.appendChild(unifiedResultRanks(res,indices));
-      const detail=unifiedResultDetails(res);body.appendChild(rank);body.appendChild(detail);card.appendChild(body);
+      rank.appendChild(heading);rank.appendChild(unifiedResultRanks(res,indices));}
+      const detail=unifiedResultDetails(res);body.appendChild(rank);if(!res.first)body.appendChild(detail);card.appendChild(body);
       const detailBtn=el('button','result-detail-toggle');detailBtn.type='button';detailBtn.setAttribute('aria-controls','resultDetailsPanel');detailBtn.setAttribute('aria-expanded','false');
-      detailBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg><span>상세정보 보기</span><svg class="detail-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-      detailBtn.onclick=()=>{const open=detail.hidden;detail.hidden=!open;card.classList.toggle('details-open',open);detailBtn.setAttribute('aria-expanded',String(open));detailBtn.querySelector('span').textContent=open?'상세정보 접기':'상세정보 보기';};
-      rank.appendChild(detailBtn);
+      detailBtn.innerHTML='<span>기록 자세히</span><svg class="detail-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      detailBtn.onclick=()=>{const open=detail.hidden;detail.hidden=!open;card.classList.toggle('details-open',open);detailBtn.setAttribute('aria-expanded',String(open));detailBtn.querySelector('span').textContent=open?'기록 접기':'기록 자세히';};
+      heading.appendChild(detailBtn);
       const actions = el('div', 'r-actions');
       const again = el('button', 'btn btn-start', '다시 하기');
       again.type = 'button';
@@ -5908,10 +6025,10 @@
       const copy = el('button', 'btn btn-sub', '결과 복사');
       copy.type = 'button';
       const status=el('div','result-copy-status');status.setAttribute('role','status');
-      copy.onclick=async()=>{copy.disabled=true;status.textContent='';status.dataset.tone='';const ok=await copyResult(res);copy.textContent=ok?'✓ 복사됨':'다시 복사';
+      copy.onclick=async()=>{copy.disabled=true;status.textContent='';status.dataset.tone='';const ok=await copyResult(res);copy.lastElementChild.textContent=ok?'복사했어요':'다시 복사';
         if(!ok)status.textContent='복사가 안 됐어요. 한 번 더 눌러 주세요.';
         else if(!res.sample){status.dataset.tone='info';status.textContent='복사한 링크를 열면 이름이 보여요.';}
-        copy.disabled=false;setTimeout(()=>{copy.textContent='결과 복사';},1600);};
+        copy.disabled=false;setTimeout(()=>{copy.lastElementChild.textContent='결과 복사';},1600);};
       const image = el('button', 'btn btn-sub', canShareImage() ? '이미지 공유' : '이미지 저장');
       image.type = 'button';
       image.onclick = async () => { image.disabled = true; status.textContent = ''; status.dataset.tone = ''; const ok = await saveResultImage(res); if (!ok) status.textContent = '이미지를 만들지 못했어요. 한 번 더 눌러 주세요.'; image.disabled = false; };
@@ -5934,13 +6051,15 @@
         else if (!res.sample) { status.dataset.tone = 'info'; status.textContent = '보낸 링크를 열면 이름이 보여요.'; }
         kakao.disabled = false;
       };
-      actions.appendChild(again); actions.appendChild(kakao); actions.appendChild(copy); actions.appendChild(image); actions.appendChild(remap);
+      const icon = (b, path) => { b.className = 'btn result-mini'; const t = b.textContent; b.textContent = ''; b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="' + path + '"/></svg>'); b.appendChild(el('span', null, t)); };
+      icon(copy, 'M8 8H20V21H8ZM4 16V3H15'); icon(image, 'M12 3V16M6 10L12 16 18 10M4 17V21H20V17');
+      actions.appendChild(again); actions.appendChild(kakao); actions.appendChild(copy); actions.appendChild(image); if (mapChoice !== 'random') { remap.textContent = '다른 아레나에서'; icon(remap, 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5'); actions.appendChild(remap); }
       const score=todayTally(res);if(score)actions.prepend(score);
       card.appendChild(actions);card.appendChild(status);
       const cross = el('nav', 'result-cross');
       cross.setAttribute('aria-label', '다른 게임 하기');
       const crossNames = isSampleInput() ? '' : String($('participantsInput')?.value || '').trim().slice(0, 2000);
-      const crossLink = el('a', null, '다른 게임 하기');
+      const crossLink = el('a', 'btn result-mini');crossLink.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>';crossLink.appendChild(el('span',null,'다른 게임 하기'));
       crossLink.href = '/' + (crossNames ? '#' + new URLSearchParams({ n: crossNames }) : '');
       crossLink.onclick = () => track('cross_game', { to_game: 'list' });
       cross.appendChild(crossLink);
@@ -5956,7 +6075,7 @@
       modal.classList.add('show');
       modal.scrollTop=0;
       if(res.mode==='rank'){
-        const ranks=rank.querySelector('.result-ranks'),row=ranks.querySelector('.is-winner');
+        const ranks=rank.querySelector('.result-ranks'),row=ranks?.querySelector('.is-winner');
         if(row && ranks.scrollHeight>ranks.clientHeight)
           ranks.scrollTop=Math.max(0,row.getBoundingClientRect().bottom-ranks.getBoundingClientRect().bottom);
       }
@@ -6020,7 +6139,11 @@
       try { const u = new URL(url || SITE_URL, SITE_URL); if (u.origin !== new URL(SITE_URL).origin) return kakaoLink(SITE_URL); u.searchParams.set('utm_source', 'kakaotalk'); u.searchParams.set('utm_medium', 'share'); const v = u.toString(); return { webUrl: v, mobileWebUrl: v }; }
       catch (_) { return { webUrl: SITE_URL, mobileWebUrl: SITE_URL }; }
     }
-    function clipText(text, max) { const a = Array.from(String(text)); return a.length > max ? a.slice(0, max - 1).join('') + '…' : a.join(''); }
+    // 이모지 하나가 반으로 잘리지 않게 글자 단위로 나눈다
+    const letters = typeof Intl !== 'undefined' && Intl.Segmenter ? (seg => t => Array.from(seg.segment(t), q => q.segment))(new Intl.Segmenter('ko')) : t => Array.from(t);
+    function clipText(text, max) { const a = letters(String(text)); return a.length > max ? a.slice(0, max - 1).join('') + '…' : a.join(''); }
+    // 경기장 위 이름표: 긴 이름은 눌러 쓰지 않고 줄여 쓴다
+    const tagName = f => f._tagOf === f.name ? f._tag : (f._tagOf = f.name, f._tag = clipText(f.name, 9));
     // Returns 'kakao' when the KakaoTalk share opened, 'copied' when it fell back to copying, or false.
     async function shareKakao(res) {
       let headline;
@@ -6028,13 +6151,13 @@
       else if (res.mode === 'rank') headline = `${res.winners.slice(0,3).join(', ')}${res.winners.length>3?` 등 ${res.winners.length}명`:''} 걸렸다! 다음 판은 누구?`;
       else headline = `${res.winners[0]} 우승! 다음 판은 누가 이길까?`;
       const title = clipText(headline, 60);
-      const description = clipText(`순위: ${res.ranking.join(' → ')}`, 90);
+      const description = clipText(res.first ? `무사한 사람: ${res.ranking.slice(0,-1).join(', ')}` : `순위: ${res.ranking.join(' → ')}`, 90);
       if (kakaoShareSupported()) {
         try {
           const Kakao = await loadKakaoSdk();
           Kakao.Share.sendDefault({
             objectType: 'feed',
-            content: { title, description, imageUrl: SITE_URL + 'og-image.png', imageWidth: 1200, imageHeight: 630, link: kakaoLink(res.shareUrl) },
+            content: { title, description, imageUrl: SITE_URL + 'og-image.png?v=1228', imageWidth: 1200, imageHeight: 630, link: kakaoLink(res.shareUrl) },
             buttons: [
               { title: '같은 멤버로 다시 하기', link: kakaoLink(res.shareUrl) },
               { title: '새로 하기', link: kakaoLink(SITE_URL) }
@@ -6052,6 +6175,8 @@
       if (res.mode === 'team') {
         const w = res.teams.winner, l = w === 'A' ? 'B' : 'A';
         text = `[한판내기] 아레나 배틀로얄\n${TEAM_INFO[w].name} 팀 승리\n승리: ${res.teams[w].join(', ')}\n패배: ${res.teams[l].join(', ')}`;
+      } else if (res.first) {
+        text = `[한판내기] 아레나 배틀로얄\n먼저 떨어진 1명: ${res.winners[0]}\n무사한 사람: ${res.ranking.slice(0,-1).join(', ')}`;
       } else if (res.mode === 'rank') {
         text = `[한판내기] 아레나 배틀로얄\n${prizeLabel(resultRanks(res),res.ranking.length)}: ${res.winners.join(', ')}\n순위: ${res.ranking.map((n, i) => `${i + 1}.${n}`).join(' ')}`;
       } else {
@@ -6073,14 +6198,14 @@
     async function drawResultImage(res) {
       const FONT = "'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
       try { await document.fonts?.load?.(`700 40px Pretendard`); } catch (_) {}
-      const list = res.rankingFighters, n = list.length, cols = n > 12 ? 2 : 1, rows = Math.ceil(n / cols);
+      const list = res.first ? [res.rankingFighters.at(-1), ...res.rankingFighters.slice(0,-1)] : res.rankingFighters, n = list.length, cols = n > 12 ? 2 : 1, rows = Math.ceil(n / cols);
       const W = 1080, P = 64, rowH = cols === 2 ? 50 : 60, top = 430, H = top + rows * rowH + 150;
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const g = c.getContext('2d');
       const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0f1b33'); bg.addColorStop(1, '#070b16');
       g.fillStyle = bg; g.fillRect(0, 0, W, H);
       const fit = (text, max) => { let s = String(text); if (g.measureText(s).width <= max) return s; while (s.length > 1 && g.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; };
-      const indices = resultWinnerIndices(res), team = res.mode === 'team', w = team ? res.teams.winner : null;
+      const indices = res.first ? [0] : resultWinnerIndices(res), team = res.mode === 'team', w = team ? res.teams.winner : null;
       const gold = '#fde047', accent = team ? (w === 'A' ? '#93c5fd' : '#fdba74') : gold;
       g.textBaseline = 'alphabetic'; g.textAlign = 'left';
       g.fillStyle = '#7dd3fc'; g.font = `700 30px ${FONT}`; g.fillText('⚔ 아레나 배틀로얄', P, P + 26);
@@ -6089,9 +6214,9 @@
       g.fillText(`${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`, W - P, P + 26);
       g.textAlign = 'center';
       g.fillStyle = '#cbd5e1'; g.font = `600 34px ${FONT}`;
-      g.fillText(fit((team ? '팀 대결 결과' : res.mode === 'rank' ? '등수 지정' : '최후의 1인'), W - P * 2), W / 2, 160);
+      g.fillText(fit((team ? '팀 대결 결과' : res.first ? '먼저 떨어진 1명' : res.mode === 'rank' ? '고른 등수' : '끝까지 남은 1명'), W - P * 2), W / 2, 160);
       g.fillStyle = accent; g.font = `800 30px ${FONT}`;
-      g.fillText(fit(team ? '승리 팀' : res.mode === 'rank' ? prizeLabel(resultRanks(res),n) : '우승',W-P*2), W / 2, 214);
+      g.fillText(fit(team ? '승리 팀' : res.first ? '당첨' : res.mode === 'rank' ? prizeLabel(resultRanks(res),n) : '우승',W-P*2), W / 2, 214);
       g.fillStyle = '#f8fafc'; g.font = `800 66px ${FONT}`;
       const headline = team ? TEAM_INFO[w].name + ' 팀 승리' : indices.map((i) => list[i]?.name).filter(Boolean).join(' · ');
       g.fillText(fit(headline, W - P * 2), W / 2, 296);
@@ -6108,11 +6233,12 @@
         if (win) { g.strokeStyle = team ? (w === 'A' ? '#3b82f6' : '#f97316') : '#a16207'; g.lineWidth = 2; roundRectPath(g, x, y, colW, h, 12); g.stroke(); }
         const mid = y + h / 2;
         g.textAlign = 'left'; g.font = `700 ${cols === 2 ? 24 : 28}px ${FONT}`; g.fillStyle = win ? accent : '#94a3b8';
-        g.fillText((i + 1) + '등', x + 18, mid + 9);
-        g.fillStyle = f.color || '#64748b'; g.beginPath(); g.arc(x + (cols === 2 ? 98 : 110), mid, cols === 2 ? 10 : 12, 0, Math.PI * 2); g.fill();
+        const inset = res.first ? (cols === 2 ? 68 : 78) : 0;
+        if (!res.first) g.fillText((i + 1) + '등', x + 18, mid + 9);
+        g.fillStyle = f.color || '#64748b'; g.beginPath(); g.arc(x + (cols === 2 ? 98 : 110) - inset, mid, cols === 2 ? 10 : 12, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#f1f5fb'; g.font = `650 ${cols === 2 ? 26 : 30}px ${FONT}`;
-        const nameX = x + (cols === 2 ? 122 : 138);
-        const note = team ? (win ? '승리' : '패배') : win ? (res.mode === 'champion' ? '챔피언' : '당첨') : i === n - 1 && !f.alive ? '첫 탈락' : '';
+        const nameX = x + (cols === 2 ? 122 : 138) - inset;
+        const note = team ? (win ? '승리' : '패배') : win ? '당첨' : res.first ? '무사' : i === n - 1 && !f.alive ? '첫 탈락' : '';
         g.font = `600 ${cols === 2 ? 20 : 24}px ${FONT}`; const noteW = note ? g.measureText(note).width + 18 : 0;
         g.font = `650 ${cols === 2 ? 26 : 30}px ${FONT}`;
         g.fillText(fit(f.name, colW - (nameX - x) - noteW - 10), nameX, mid + 10);
@@ -6161,6 +6287,14 @@
           for (const f of fighters) {
             f.flash = Math.max(0, f.flash - 0.08);
             f.squash = Math.max(0, f.squash - 0.07);
+          }
+          if (pendingResult.first) {
+            // 당첨자 얼굴과 이름을 가리지 않게 바로 옆 사람이 살짝 비켜선다
+            const q = pendingResult.rankingFighters.at(-1);
+            for (const f of fighters) if (f.alive) {
+              const dx = f.x - q.x, dy = f.y - q.y, d = Math.hypot(dx, dy) || 1, gap = q.r * 1.7 + f.r + 40;
+              if (d < gap) { f.x += dx / d * (gap - d) * 0.09; f.y += dy / d * (gap - d) * 0.09; }
+            }
           }
         }
         return;
@@ -7170,6 +7304,43 @@
           const strip = auroraStrip(k === 1 ? '167,139,250' : '103,232,249'), wave = Math.PI * 2 / 0.006;
           if (strip) ctx.drawImage(strip.c, -(((t * (0.4 + k * 0.2) + k) / 0.006) % wave), viewH * (0.08 + k * 0.05) - strip.h / 2, strip.w, strip.h);
         }
+      }
+    }
+
+    // 구경꾼: 경기장 둘레에 둘러선 인형들. 누가 떨어지면 폴짝 뛰며 환호한다. 그림은 미리 뽑아 둔 한 장(assets/fans.webp)
+    const FAN_W=112, FAN_H=132, FAN_KINDS=10;
+    let fanImage=null, fanDark=null, fans=null, fanKey='', fanSeen=0, fanHurrah=-1e9;
+    function fanSheet(){
+      if(typeof Image==='undefined')return null;
+      if(!fanImage){fanImage=new Image();fanImage.decoding='async';fanImage.src='assets/fans.webp';}
+      if(!fanImage.complete||!fanImage.naturalWidth)return null;
+      if(!fanDark)fanDark=[.60,.72].map(a=>{const c=document.createElement('canvas');c.width=fanImage.naturalWidth;c.height=fanImage.naturalHeight;const g=c.getContext('2d');g.drawImage(fanImage,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(7,10,30,'+a+')';g.fillRect(0,0,c.width,c.height);return c;});
+      return fanDark;
+    }
+    function seatFans(){
+      fans=[];let q=11;const r=()=>(q=q*16807%2147483647)/2147483647;let last=-1;
+      for(const [row,gap,n] of [[0,58,30]])for(let i=0;i<n;i++){
+        const a=(i+.5*row)/n*Math.PI*2+(r()-.5)*.05,u=Math.cos(a),v=Math.sin(a),edge=WORLD_R/arenaDistance(u*WORLD_R,v*WORLD_R)*WORLD_R*1.09+gap+(r()-.5)*10;
+        let k;do k=r()*FAN_KINDS|0;while(k===last);last=k;
+        fans.push({x:u*edge,y:v*edge+(v>0?20:12),k,row,front:v>.12,flip:u>0,ph:r(),size:.50*(.94+r()*.12),at:-1e9});
+      }
+      fans.sort((a,b)=>a.y-b.y);
+    }
+    function drawFans(now,near){
+      const sheet=fanSheet();if(!sheet)return;
+      if(!fans||fanKey!==currentMapKey){seatFans();fanKey=currentMapKey;}
+      if(!near){
+        const out=eliminatedOrder.length;
+        if(out>fanSeen||pendingResult&&now-fanHurrah>1300){fanHurrah=now;for(const f of fans)if(f.ph<(pendingResult?.9:.75)&&now-f.at>900)f.at=now+f.ph*320;}
+        fanSeen=out;
+      }
+      const s=shot.s||1,still=calmMotion(),x0=-shot.x/s-60,x1=(viewW-shot.x)/s+60,y0=-shot.y/s-10,y1=(viewH-shot.y)/s+90;
+      for(const f of fans){
+        if((f.y>0)!==near||f.x<x0||f.x>x1||f.y<y0||f.y>y1)continue;
+        const a=(now-f.at)/1000,e=!still&&a>=0&&a<1.7?1-Math.max(0,a-.9)/.8:0,hop=Math.abs(Math.sin(a*8.6))*e*13,up=e>.25,br=still?0:Math.sin(now/480+f.ph*6.3)*.012;
+        const w=FAN_W*f.size,h=FAN_H*f.size*(1+br-(e?.05*Math.cos(a*17.2)*e:0));
+        ctx.save();ctx.translate(f.x,f.y-hop);if(f.flip)ctx.scale(-1,1);
+        ctx.drawImage(sheet[e>.1?0:1],f.k*FAN_W,((f.front?2:0)+(up?1:0))*FAN_H,FAN_W,FAN_H,-w/2,-h*.90,w,h);ctx.restore();
       }
     }
 
@@ -8472,13 +8643,13 @@
       if(!watched || !mobileArenaBounds || pendingResult || viewH-arenaCenterY-WORLD_R*worldScale<185)return;
       const f=watched, y=viewH-35, x=viewW/2;
       ctx.save();ctx.font='700 14px Pretendard, "Malgun Gothic", sans-serif';
-      const nameWidth=Math.min(112,ctx.measureText(f.name).width);
+      const nameWidth=Math.min(112,ctx.measureText(tagName(f)).width);
       const w=140+nameWidth;
       roundRect(x-w/2,y-17,w,34,17);ctx.fillStyle='#061224ed';ctx.fill();
       ctx.lineWidth=1;ctx.strokeStyle=rgba(f.color,0.7);ctx.stroke();
       ctx.translate(x-w/2+18,y);shapePath(f.shape,7);ctx.fillStyle=f.color;ctx.fill();
       ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#f5fbff';
-      ctx.fillText(f.name,14,0.5,nameWidth);
+      ctx.fillText(tagName(f),14,0.5,nameWidth);
       const ratio=Math.max(0,Math.min(1,f.hp/f.maxHp));
       roundRect(25+nameWidth,-3,82,6,3);ctx.fillStyle='#2a3a51';ctx.fill();
       if(ratio>0){
@@ -8501,7 +8672,7 @@
       const order=list.slice().sort((a,b)=>priority(b)-priority(a)||a.id-b.id);
       const rows=order.map(f=>{
         const key=f.name+'|'+fontKey;
-        if(f._lwKey!==key){f._lw=ctx.measureText(f.name).width;f._lwKey=key;}
+        if(f._lwKey!==key){f._lw=ctx.measureText(tagName(f)).width;f._lwKey=key;}
         const r=f.r,w=Math.max(r*2.3,(small?34:28)*lab,Math.min(108*lab,f._lw))+4*lab;
         const y=fighterScreenY(f,now),x=Math.max(left+w/2,Math.min(right-w/2,f.x));
         return {f,r,w,x,y};
@@ -8691,6 +8862,7 @@
         ctx.strokeStyle='#ffcf65';ctx.lineWidth=1.8;ctx.stroke();
       }
       drawHeat(f,now);
+      ctx.rotate(-f.spin);drawFace(f,r,now);ctx.rotate(f.spin);
       // 피격 번쩍임
       if (f.flash > 0) {
         ctx.fillStyle = `rgba(255,255,255,${f.flash * (calmMotion() ? 0.18 : 0.58)})`;
@@ -8727,6 +8899,41 @@
         ctx.restore();
       }
       if (running && !pendingResult) drawItemStatus(f, x, y, now);
+    }
+
+    // 얼굴: 몸이 돌아도 똑바로 있고, 가는 쪽을 본다. 맞으면 질끈 감고, 체력이 바닥나면 울상이 되고, 이기면 웃는다
+    const FACE={triangle:[.20,.78],star4:[0,.70],star5:[.04,.76],star6:[0,.80],cross:[0,.86],diamond:[.02,.88],clover:[0,.92]};
+    function drawFace(f,r,now){
+      if(headlessMode)return;
+      const [dy,k]=FACE[f.shape]||[0,1],q=r*k,v=Math.hypot(f.vx||0,f.vy||0),m=Math.min(1,v/2.4)/(v||1),win=pendingResult&&f.alive;
+      if(f.flash>.3)f.ouch=now;
+      const ouch=!win&&now-(f.ouch??-1e9)<230,low=!win&&running&&f.hp<f.maxHp*.28,mad=now<f.rageUntil,blink=(now+(f.bob||0)*900)%2900<120;
+      f.lx=(f.lx||0)+((f.vx||0)*m-(f.lx||0))*.18;f.ly=(f.ly||0)+((f.vy||0)*m-(f.ly||0))*.18;
+      const lx=calmMotion()?0:f.lx,ly=calmMotion()?0:f.ly,x=lx*q*.16,y=dy*r+ly*q*.12-q*.06,e=q*.36,w=q*.25,h=q*.31;
+      ctx.save();ctx.translate(x,y);ctx.lineCap='round';ctx.lineJoin='round';
+      for(const s of [-1,1]){
+        const X=s*e;
+        if(win||ouch||blink){
+          ctx.strokeStyle='#120b1c';ctx.lineWidth=Math.max(1.5,q*.13);ctx.beginPath();
+          if(win){ctx.arc(X,q*.08,w*.86,Math.PI*1.12,Math.PI*1.88);}
+          else if(ouch){ctx.moveTo(X-s*w*.8,-h*.62);ctx.lineTo(X+s*w*.25*-1,0);ctx.lineTo(X-s*w*.8,h*.62);}
+          else{ctx.moveTo(X-w*.8,0);ctx.lineTo(X+w*.8,0);}
+          ctx.stroke();continue;
+        }
+        ctx.fillStyle='#fff';ctx.strokeStyle='rgba(16,9,26,.85)';ctx.lineWidth=Math.max(.8,q*.055);
+        ctx.beginPath();ctx.ellipse(X,0,w,h,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#160d20';ctx.beginPath();ctx.ellipse(X+lx*w*.36,ly*h*.34,w*(low?.46:.60),h*(low?.44:.60),0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X+lx*w*.36+w*.20,ly*h*.34-h*.22,w*.18,0,Math.PI*2);ctx.fill();
+        if(low||mad){ctx.strokeStyle='#160d20';ctx.lineWidth=Math.max(1.2,q*.11);ctx.beginPath();const t=mad?-1:1;ctx.moveTo(X-s*w*.9,-h*1.12-t*q*.10);ctx.lineTo(X+s*w*.9,-h*1.12+t*q*.10);ctx.stroke();}
+      }
+      // 입
+      ctx.strokeStyle='#160d20';ctx.lineWidth=Math.max(1.1,q*.09);ctx.beginPath();const Y=h*1.42;
+      if(win){ctx.fillStyle='#7a1530';ctx.moveTo(-q*.24,Y-q*.10);ctx.quadraticCurveTo(0,Y+q*.36,q*.24,Y-q*.10);ctx.closePath();ctx.fill();ctx.stroke();}
+      else if(ouch){ctx.ellipse(0,Y,q*.10,q*.13,0,0,Math.PI*2);ctx.fillStyle='#4a1024';ctx.fill();}
+      else if(low){ctx.moveTo(-q*.17,Y+q*.08);ctx.quadraticCurveTo(0,Y-q*.12,q*.17,Y+q*.08);ctx.stroke();}
+      else{ctx.moveTo(-q*.13,Y-q*.05);ctx.quadraticCurveTo(0,Y+q*.09,q*.13,Y-q*.05);ctx.stroke();}
+      if(low&&!ouch&&!calmMotion()){const u=(now%1100)/1100;ctx.globalAlpha=1-u;ctx.fillStyle='#8fe4ff';ctx.beginPath();ctx.ellipse(q*.86,-q*.50+u*q*.7,q*.09,q*.14,0,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
     }
 
     function fighterScreenY(f, now) {
@@ -8828,9 +9035,9 @@
         if(selected){ctx.strokeStyle='#9ffaff';ctx.lineWidth=1.15*lab;ctx.stroke();}
       }
       ctx.strokeStyle='rgba(3,6,14,0.94)';ctx.lineWidth=3.5*lab;
-      ctx.strokeText(f.name,x,ny,108*lab);
+      ctx.strokeText(tagName(f),x,ny,108*lab);
       ctx.fillStyle=selected?'#afffff':'#f8fafc';
-      ctx.fillText(f.name,x,ny,108*lab);
+      ctx.fillText(tagName(f),x,ny,108*lab);
       ctx.restore();
 
       if (crown.id === f.id && running && !pendingResult) {
@@ -9162,9 +9369,9 @@
         // 우승 자막은 세 게임이 같은 모양을 쓴다
         const tall=viewH>viewW, size=Math.max(30,Math.min(60,viewW*(tall?.105:.05))), font=(w,z)=>`${w} ${z}px 'Pretendard', 'Apple SD Gothic Neo', sans-serif`;
         ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,k));ctx.font=font(900,size);const w=Math.min(viewW*.92,Math.max(ctx.measureText(text).width+60,170)),lab=sub?20:0;
-        const top=labelTopPx+12+size*.5+lab+14,solo=pendingResult&&gameMode!=='team'&&pendingResult.winners?.length===1&&pendingResult.winners[0]===pendingResult.ranking?.[0],champ=gameMode==='champion'||solo?pendingResult?.rankingFighters[0]:null;
+        const top=labelTopPx+12+size*.5+lab+14,solo=pendingResult&&gameMode!=='team'&&pendingResult.winners?.length===1&&pendingResult.winners[0]===pendingResult.ranking?.[0],champ=pendingResult?.first?pendingResult.rankingFighters.at(-1):gameMode==='champion'||solo?pendingResult?.rankingFighters[0]:null;
         // 우승자 왕관 바로 위에 둔다. 위쪽에 자리가 없을 때만 화면 위에 붙인다
-        const cx=champ?Math.max(w/2+10,Math.min(viewW-w/2-10,shot.x+champ.x*shot.s)):viewW/2,over=champ?shot.y+champ.y*shot.s-(gameMode==='champion'?champ.r*shot.s*2.7+16:champ.r*shot.s+42)-size*.5-18:top;
+        const cx=champ?Math.max(w/2+10,Math.min(viewW-w/2-10,shot.x+champ.x*shot.s)):viewW/2,over=champ?shot.y+champ.y*shot.s-(gameMode==='champion'?champ.r*shot.s*2.7+16:pendingResult?.first?champ.r*shot.s*1.7+20:champ.r*shot.s+42)-size*.5-18:top;
         ctx.translate(cx,Math.max(top,over));ctx.scale(big,big);
         ctx.fillStyle='rgba(6,12,28,.92)';roundRect(-w/2,-size*.5-lab-14,w,size+lab+32,24);ctx.fill();ctx.strokeStyle='#ffd35c';ctx.lineWidth=2;ctx.stroke();
         ctx.textAlign='center';ctx.textBaseline='middle';if(sub){ctx.font=font(700,16);ctx.fillStyle='#ffd35c';ctx.fillText(sub,0,-size*.5-lab+6);}
@@ -9217,9 +9424,9 @@
       let tz = 1, tx = 0, ty = 0;
       const alive = fighters.filter((f) => f.alive);
       const finish = pendingResult ? Math.max(0, now - finishAtSim + 1700) : 0;
-      const winner = pendingResult && gameMode === 'champion' ? pendingResult.rankingFighters[0] : null;
+      const winner = !pendingResult ? null : gameMode === 'champion' ? pendingResult.rankingFighters[0] : pendingResult.first ? pendingResult.rankingFighters.at(-1) : null;
       // Portrait phones may crop the rim during the last duel and the winning shot.
-      const closeUp = Boolean(mobileArenaBounds) && viewH > viewW && !calmMotion() && (running || Boolean(pendingResult)) && (Boolean(winner) || alive.length === 2);
+      const closeUp = Boolean(mobileArenaBounds) && viewH > viewW && !calmMotion() && Boolean(winner);
       // Keep both contestants in frame until the winning hit has landed.
       if (winner && !calmMotion()) {
         const reveal = easeOut((finish - 120) / 530);
@@ -9227,18 +9434,8 @@
         tx = winner.x + (impact.x - winner.x) * (1 - reveal) * 0.46;
         ty = winner.y + (impact.y - winner.y) * (1 - reveal) * 0.46;
         tz = 1.06 + 0.42 * reveal;
-      } else if (!pendingResult && running && now >= countdownUntil && alive.length === 2 && !calmMotion()) {
-        const [a,b] = alive;
-        const separation = Math.hypot(a.x-b.x, a.y-b.y);
-        tz = 1 + Math.min(0.15, Math.max(0, (475 - separation) / 1850));
-        tx = (a.x + b.x) * 0.42; ty = (a.y + b.y) * 0.42;
-        if (closeUp) {
-          // Fill the phone with the shrinking safe zone. Its center stays put and both fighters always fit.
-          const need = Math.max(zoneR + 26, ...alive.map(f => Math.max(Math.abs(f.x), Math.abs(f.y) * .8) + f.r + 26));
-          tz = Math.max(1, Math.min(1.5, (viewW / 2 - 4) / (need * worldScale)));
-          tx = ty = 0;
-        }
       }
+      {const few=fighters.length>2?1-(alive.length-2)/(fighters.length-2):1,want=(mobileArenaBounds&&viewH>viewW?1.20:1.08)+(running?.16*Math.max(0,few):0);bodyBig+=(want-bodyBig)*(running?.03:1);}
       const blend = calmMotion() ? 1 : winner ? 0.10 : closeUp && tz < cam.z ? 0.16 : 0.045;
       cam.z += (tz - cam.z) * blend; cam.x += (tx - cam.x) * blend; cam.y += (ty - cam.y) * blend;
 
@@ -9258,7 +9455,9 @@
 
       const hopTop=((mobileArenaBounds?.top ?? labelTopPx)-centerY)/s+48/Math.max(worldScale,.45);
       for(const f of alive)updateHop(f,now,hopTop);
+      drawFans(now, false);
       drawZone(now);
+      drawFans(now, true);
       drawFinalLighting(alive, now);
       if (!pendingResult) {
         drawMapAtmosphere(now);
@@ -9279,7 +9478,10 @@
       if(duel)drawParticles();
       // The heat glow goes underneath: added on top it would bleach the red out of the body.
       for(const f of list)drawEnvironmentCue(f,now);
-      list.forEach((f) => drawFighter(f, now));
+      list.forEach((f) => asBig(drawFighter, f, now));
+      if(pendingResult?.first && finish>240){
+        const r=winner.r;winner.r=r*bodyBig*(.6+.8*easeOut((finish-240)/420));drawFighter(winner,now);winner.r=r;
+      }
       watchTargets.length=0;
       // Example pieces are render-only: never part of fighters, rankings or matches.
       if (!running && !pendingResult && !fighters.length && isSampleInput() && document.activeElement !== $('participantsInput')) {
@@ -9287,7 +9489,7 @@
         ctx.save();
         demoFighters.forEach((f) => {
           ctx.save(); ctx.globalAlpha = 0.58;
-          drawFighter(f, now); drawFighterLabel(f, now);
+          asBig(drawFighter,f,now); asBig(drawFighterLabel,f,now);
           ctx.restore();
         });
         ctx.restore();
@@ -9299,8 +9501,8 @@
       if(!pendingResult)drawItemLabels(tags);
 
       if(duel || watched)list.forEach(f=>drawFocus(f,now,duel));
-      for(const f of list)if(f!==watched)drawFighterLabel(f,now);
-      if(watched)drawFighterLabel(watched,now);
+      for(const f of list)if(f!==watched)asBig(drawFighterLabel,f,now);
+      if(watched)asBig(drawFighterLabel,watched,now);
       drawHealthTags(now);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -9309,7 +9511,7 @@
       vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(${Math.round(60 * vignettePulse)},0,${Math.round(10 * vignettePulse)},${0.55 + 0.25 * vignettePulse})`);
       ctx.fillStyle = vg; ctx.fillRect(0, 0, viewW, viewH);
       vignettePulse *= 0.94;
-      if (winner && winner.alive) {
+      if (winner && (winner.alive || pendingResult.first)) {
         // Spotlight: dim everything except the winner.
         const wx = centerX + winner.x * s, wy = centerY + winner.y * s, rr = Math.max(70, winner.r * s * 4.2);
         const spot = ctx.createRadialGradient(wx, wy, rr * 0.8, wx, wy, rr * 2.9);
@@ -9364,7 +9566,7 @@
       standBox={x,y:y+4,w,h};standRows=order;
       order.forEach((f,i)=>{
         const to=i*h, from=standY.get(f.origIdx), q=from===undefined||calmMotion()||Math.abs(to-from)<.3?to:from+(to-from)*.2, v=y+4+q+h/2;
-        const rank=placed||!f.alive?i+1:0, hit=rank&&(won?won.has(i):gameMode==='rank'&&selectedRanks.includes(rank)), done=!placed&&!f.alive||placed&&!hit, hot=f===risk;
+        const rank=pendingResult?.first?(f.alive?0:n):placed||!f.alive?i+1:0, hit=rank&&(won?won.has(i):gameMode==='rank'&&selectedRanks.includes(rank)), done=!placed&&!f.alive||placed&&!hit, hot=f===risk;
         standY.set(f.origIdx,q);
         if(hit||hot||f===watched){
           roundRect(x+3,v-h/2+.5,w-6,h-1,6);ctx.fillStyle=hit?'rgba(255,210,74,.25)':hot?'rgba(255,77,94,.35)':'rgba(255,255,255,.12)';ctx.fill();
@@ -9403,14 +9605,16 @@
       }
       // 등수 지정: 다음 탈락자가 당첨일 때 화면 테두리 강조
       const aliveN = fighters.filter((f) => f.alive).length;
-      const hot = live && !pendingResult && gameMode === 'rank' && aliveN >= 2 && selectedRanks.includes(aliveN) && simTime >= countdownUntil;
+      const hot = live && !pendingResult && gameMode === 'rank' && !lastOnly && aliveN >= 2 && selectedRanks.includes(aliveN) && simTime >= countdownUntil;
       stageArea.classList.toggle('hot', hot);
       if (hot && rankHotToast !== aliveN && performance.now() >= (showToast._until || 0)) {
         rankHotToast = aliveN;
         showToast('다음에 떨어지면 ' + prizeLabel([aliveN],fighters.length) + '!', 0, true);
         sfx('phase');
       }
-      if (!hot) { rankHotToast = false; clearStickyToast(); }
+      if (firstOut()) {
+        if (live && simTime >= countdownUntil && rankHotToast !== 'first') { rankHotToast = 'first'; showToast('먼저 떨어지면 당첨!', 2200); }
+      } else if (!hot) { rankHotToast = false; clearStickyToast(); }
     }
 
     // ================= 루프 =================
@@ -9566,7 +9770,7 @@
         const label=winners.slice(0,6).join(', ')+(winners.length>6?' 외 '+(winners.length-6)+'명':'');
         const ranks=finalResult.ranking||[],cols=Math.ceil(ranks.length/10),rows=Math.ceil(ranks.length/Math.max(1,cols));
         c.fillStyle='rgba(5,9,20,.96)';c.fillRect(w*.04,h*.12,w*.92,h*.80);
-        c.textAlign='center';c.fillStyle='#f6c453';c.font='800 '+Math.max(12,size*1.2)+'px Pretendard, sans-serif';c.fillText(finalResult.mode==='team'?'승리 팀':finalResult.mode==='rank'?'당첨 결과':'챔피언',w/2,h*.18,w*.86);
+        c.textAlign='center';c.fillStyle='#f6c453';c.font='800 '+Math.max(12,size*1.2)+'px Pretendard, sans-serif';c.fillText(finalResult.mode==='team'?'승리 팀':finalResult.mode==='rank'?'당첨 결과':'오늘의 당첨자',w/2,h*.18,w*.86);
         c.fillStyle='#f1f5fb';c.fillText(label,w/2,h*.25,w*.86);
         const cw=w*.86/Math.max(1,cols),rh=h*.58/Math.max(1,rows);
         c.font='600 '+Math.max(8,Math.min(size,rh*.7,cw*.12))+'px Pretendard, sans-serif';c.textAlign='left';
@@ -9822,7 +10026,7 @@
       const cur = typeof now === 'number' ? now : performance.now();
       const delta=Math.min(Math.max(0,cur-(lastReal||cur)),250);
       lastReal=cur;
-      if (!paused) {
+      if (!paused && !(document.hidden && running && recordState!=='recording')) {
         // Only slow presentation. Each fixed simulation step keeps its normal duration.
         acc+=delta*(running && !pendingResult && simTime<prizeSpotlightUntil ? .6 : 1);
         while (acc>=STEP) {
@@ -9841,6 +10045,7 @@
     window.ArenaTest = {
       start(opts = {}) {
         headlessMode = Boolean(opts.headless);
+        if (opts.mode) lastOnly = opts.mode === 'rank' && Boolean(opts.last);
         const list = Array.isArray(opts.names) && opts.names.length >= 2 ? opts.names.slice(0, MAX_PLAYERS) : ['A', 'B', 'C', 'D'];
         beginMatchInternal(list, opts);
       },
@@ -9858,7 +10063,8 @@
         if(!soundMix && !running)prepareSound();
       },{once:true,passive:true});
       document.addEventListener('visibilitychange',()=>{
-        if(document.hidden)silenceSound();else if(running)prepareSound();
+        // 다른 앱에 다녀오는 동안 경기를 놓치지 않게 멈춰 두고, 돌아와서 직접 이어 보게 한다
+        if(document.hidden){silenceSound();if(running&&!pendingResult&&!paused&&recordState!=='recording')setPaused(true);}else if(running)prepareSound();
       });
       bindRosterHelp();
       window.visualViewport?.addEventListener('resize',fitSheet);
@@ -9925,7 +10131,7 @@
     renderAboutMaps();
     renderItemGuide();
     restoreSettings();
-    setHudMap(mapChoice==='random'?'🎲 랜덤 아레나':MAP_CONFIGS[mapChoice].name, mapChoice);
+    setHudMap(mapChoice==='random'?'매번 다르게':MAP_CONFIGS[mapChoice].name, mapChoice);
     // A fresh visit starts in champion mode with the roster open, so names can go in and the match can start right away.
     const freshVisit=!gameMode;
     if(freshVisit)setGameMode('champion');
