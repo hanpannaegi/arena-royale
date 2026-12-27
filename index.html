@@ -5904,12 +5904,13 @@
         res.counted=true;
         const d=new Date().toLocaleDateString('sv');let v=null;
         try{v=JSON.parse(localStorage.getItem(TODAY_KEY)||'null');}catch(_){}
-        if(!v||v.d!==d)v={d,n:0,w:{}};
-        v.n++;for(const name of res.winners){const k=plainName(name);v.w[k]=(v.w[k]||0)+1;}
+        if(!v||v.d!==d||!(v.n>0))v={d,n:0};
+        v.w=Object.assign(Object.create(null),v.w);
+        v.n++;for(const name of res.winners){const k=plainName(name);v.w[k]=(Number(v.w[k])||0)+1;}
         try{localStorage.setItem(TODAY_KEY,JSON.stringify(v));}catch(_){}
         res.score=v;
       }
-      const v=res.score, list=v&&v.n>1?[...new Set(res.ranking.map(plainName))].map(k=>[k,v.w[k]||0]).filter(q=>q[1]).sort((a,b)=>b[1]-a[1]):[];
+      const v=res.score, list=v&&v.n>1?[...new Set(res.ranking.map(plainName))].map(k=>[k,Number(v.w[k])||0]).filter(q=>q[1]).sort((a,b)=>b[1]-a[1]):[];
       if(!list.length)return null;
       const box=el('div','result-tally');box.appendChild(el('em',null,'오늘 '+v.n+'판, 걸린 횟수'));
       list.slice(0,5).forEach(([k,c],i)=>{const e=el('span',i===0&&(list.length<2||c>list[1][1])?'lead':null,clipText(k,7)+' ');e.appendChild(el('b',null,c+'번'));box.appendChild(e);});
