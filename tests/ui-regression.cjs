@@ -611,6 +611,13 @@ async function checkQuickPrize(browser,url) {
     await opened.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
     await opened.goto(early.link.replace(/^https?:\/\/[^#?]*/,url));
     assert.deepEqual(await opened.evaluate(()=>[gameMode,lastOnly,$('foldSummaryMode').textContent]),['rank',true,'먼저 떨어진 1명'],'the shared link keeps the mode');
+    // Names never outlive the page: old saved rosters are dropped and nothing new is stored.
+    await opened.evaluate(()=>{localStorage.setItem('arenaRoyale.last','{"names":"A, B"}');localStorage.setItem('hanpannaegi.roster','{"names":"A, B"}');});
+    await opened.goto('about:blank');await opened.goto(url);
+    const kept=()=>opened.evaluate(()=>[$('participantsInput').value,Object.keys(localStorage).filter(k=>/last$|roster$/.test(k)).join()]);
+    assert.deepEqual(await kept(),['','']);
+    await opened.evaluate(()=>{$('participantsInput').value='A,B,C';onNamesInput();startMatch();});
+    assert.deepEqual(await kept(),['A,B,C','']);
     await opened.close();
     await page.evaluate(()=>{resetMatch();setGameMode('rank');ArenaTest.start({names:['A','B','C','D','E'],mode:'rank',ranks:[4,5]});simTime=countdownUntil+200;for(const i of [0,1])eliminateFighter(fighters[i],'장외','#fff',null,simTime);});
     assert.deepEqual(errors,[]);
