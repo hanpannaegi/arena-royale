@@ -551,12 +551,10 @@
     textarea { font-size: .9rem; line-height: 1.55; overflow-y: auto; max-height: 150px; }
     textarea::placeholder { color: var(--muted); opacity: .8; font-weight: 400; }
     textarea:focus::placeholder { color: transparent; }
-    .names-meta { flex-wrap: nowrap; align-items: flex-start; gap: 6px; font-size: .75rem; }
+    .names-meta { flex-wrap: nowrap; align-items: flex-start; gap: 6px; font-size:.78rem; }
     .names-meta #noticeMsg { min-width: 0; overflow-wrap: anywhere; }
     .names-meta #countMeta { margin-left: auto; flex: none; white-space: nowrap; }
     .names-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
-    .text-action { border: 0; background: transparent; color: var(--accent); font-size: .76rem; font-weight: 550; padding: 4px 0; }
-    .text-action[hidden] { display: none; }
     .btn { font-weight: 650; border-radius: 10px; min-height: 40px; }
     .btn-start { background: #2871c9; box-shadow: 0 3px 12px rgba(40,113,201,.18); font-weight: 700; }
     .sidebar .btn-start { flex: 2; }
@@ -688,7 +686,6 @@
     .sidebar textarea::placeholder { color:var(--muted); opacity:.85; }
     @media (max-width: 345px) {.sidebar textarea::placeholder { letter-spacing:-.5px; }}
     .sidebar textarea:focus::placeholder { opacity:0; }
-    .names-meta,.sidebar .text-action { font-size:.78rem; }
     .map-picker-label strong { font-size:.95rem; font-weight:650; }
     .map-picker-label small { font-size:.8rem; color:var(--ui-secondary); }
 
@@ -1006,7 +1003,7 @@
     .sidebar .opt-box{font-size:var(--ui-small);padding:var(--ui-gap);line-height:1.55;overflow-wrap:anywhere;}
     .sidebar .opt-box .row,.sidebar .names-heading{flex-wrap:wrap;}
     .sidebar textarea{font-size:var(--ui-font);min-height:54px;padding:9px;line-height:1.5;}
-    .sidebar .names-meta,.sidebar .text-action{font-size:var(--ui-small);}
+    .sidebar .names-meta{font-size:var(--ui-small);}
     .sidebar .map-picker{min-height:calc(var(--ui-control) + 8px);padding:7px var(--ui-gap);gap:var(--ui-gap);}
     .sidebar .map-picker .thumb{width:calc(var(--ui-icon) + 7px);height:calc(var(--ui-icon) + 7px);flex:none;}
     .sidebar .map-picker-label strong{font-size:var(--ui-font);}
@@ -1420,7 +1417,6 @@
 
     .sidebar .settings-section .sec-label{color:var(--text);}
     .sidebar .settings-section .names-heading{gap:3px;}
-    .sidebar .settings-section .text-action{font-size:11px;}
     .sidebar .settings-section .seg{margin-top:3px;}
     .sidebar .settings-section .opt-box{background:var(--panel);}
     .sidebar .settings-section #optTeam,.sidebar .settings-section #optRank{border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0 0;margin-top:9px;background:transparent;}
@@ -1508,7 +1504,7 @@
     @media (min-width: 861px) and (min-height: 1001px) {.sidebar:not([data-mode="team"]):not([data-mode="rank"]) .sidebar-main{gap:14px;}.sidebar:not([data-mode="team"]):not([data-mode="rank"]) .settings-section{padding:13px;}.sidebar:not([data-mode="team"]):not([data-mode="rank"]) .seg button{padding-top:14px;padding-bottom:14px;}}
     @media (min-width: 861px) and (max-height: 850px) {.sidebar:is([data-mode="team"],[data-mode="rank"]) .sidebar-main{gap:8px;}.sidebar:is([data-mode="team"],[data-mode="rank"]) .settings-section{padding:8px;}.sidebar:is([data-mode="team"],[data-mode="rank"]) .map-mechanic-summary{padding:5px 7px;}}
     @media (min-width: 861px) and (max-height: 760px) {.sidebar .sidebar-main{gap:7px;}.sidebar .settings-section{padding:7px;}.sidebar .map-mechanic-summary{padding:5px 7px;}}
-    @media (min-width: 861px) and (max-width: 1199px) {.sidebar .settings-section{padding:7px;}.sidebar .team-col{padding:5px;}.sidebar .team-col .names .team-member{padding:4px 3px;gap:3px;font-size:12px;}.sidebar .settings-section .text-action{font-size:10px;}}
+    @media (min-width: 861px) and (max-width: 1199px) {.sidebar .settings-section{padding:7px;}.sidebar .team-col{padding:5px;}.sidebar .team-col .names .team-member{padding:4px 3px;gap:3px;font-size:12px;}}
     @media (max-width: 380px) {.sidebar .settings-section{padding:8px;}.sidebar .team-col .names .team-member{padding:4px 3px;font-size:12px;}}
     .shp-octagon{clip-path:polygon(95.27% 31.25%,95.27% 68.75%,68.75% 95.27%,31.25% 95.27%,4.73% 68.75%,4.73% 31.25%,31.25% 4.73%,68.75% 4.73%);}
     .shp-cross{clip-path:polygon(32% 0,68% 0,68% 32%,100% 32%,100% 68%,68% 68%,68% 100%,32% 100%,32% 68%,0 68%,0 32%,32% 32%);}
@@ -1521,7 +1517,6 @@
     .sidebar .names-help-wrap{display:contents}
     .sidebar #foldHeadRoster[aria-expanded="true"]{grid-template-columns:max-content minmax(0,1fr) 24px;grid-template-areas:'title summary chevron'}
     .sidebar .seg{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sidebar .seg button{flex-direction:row;justify-content:center;gap:6px;min-height:46px;padding:8px 4px}
-    .recents{display:grid;gap:5px;margin-top:8px}.recents[hidden]{display:none}.recents p{margin:0 2px;font-size:12.5px;font-weight:600;color:#9fb0cf}.recents div{display:flex;min-width:0;border:1px solid rgba(96,165,250,.36);background:rgba(96,165,250,.09);border-radius:12px}.recents button{border:0;background:none;min-height:40px;color:#eaf2ff;font:inherit;cursor:pointer}.recents .pick{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 2px 6px 12px;font-size:14px;font-weight:650;text-align:left}.recents .pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.recents .pick small{flex:none;color:#7cc4ff;font-weight:700}.recents .drop{flex:none;width:38px;padding:0;color:#8b9ab8;font-size:18px}
     .roster-actions[hidden],#rosterOpenCards[hidden]{display:none!important}
     .hud .map-pill,.hud .hud-status-group:not(:has(.pill:not([hidden]))){display:none!important}
     .stage.mobile-toolbar .hud .hud-status-group,.stage.narrow-hud .hud .hud-status-group,.stage.mobile-toolbar.tiny-hud .hud .hud-status-group{grid-column:1!important;grid-row:1!important;align-self:center;justify-self:start}
@@ -1533,7 +1528,7 @@
     .stage:is(.narrow-hud,.mobile-toolbar) .result .result-ranks{max-height:none;overflow:visible}
     .stage:is(.narrow-hud,.mobile-toolbar) .result .r-card:not(.details-open) .result-ranks:not(.team-ranks) .result-rank{padding-left:var(--rk-pad)}
     .stage:is(.narrow-hud,.mobile-toolbar) .result .r-card:not(.details-open) .result-ranks:not(.team-ranks) .rank-note{margin-right:0}
-    .stage:is(.narrow-hud,.mobile-toolbar) .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .stage:is(.narrow-hud,.mobile-toolbar) .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)){grid-auto-flow:column;grid-template:repeat(var(--r2),auto)/repeat(2,minmax(0,1fr));gap:6px}
     .stage:is(.narrow-hud,.mobile-toolbar) .result .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)) .result-rank{grid-template-columns:27px 20px minmax(0,1fr);grid-template-rows:auto auto;gap:0 7px;min-height:48px;padding:5px 9px}
     .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)) .result-rank :is(.place,.avatar){grid-row:1}
     .stage:is(.narrow-hud,.mobile-toolbar) .result .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(5)) .rank-note{grid-column:2 / -1;grid-row:2;margin:0;text-align:left;font-size:11px;line-height:1.35}
@@ -1543,7 +1538,7 @@
       .stage:not(.narrow-hud):not(.mobile-toolbar) .result .r-card.result-unified{max-width:560px}
       .stage:not(.narrow-hud):not(.mobile-toolbar) .result .r-card.result-unified.details-open{max-width:880px}
       .stage:not(.narrow-hud):not(.mobile-toolbar) .result-ranks{max-height:none;overflow:visible}
-      .stage:not(.narrow-hud):not(.mobile-toolbar) .r-card:not(.details-open) .result-ranks:has(.result-rank:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
+      .stage:not(.narrow-hud):not(.mobile-toolbar) .r-card:not(.details-open) .result-ranks:has(.result-rank:nth-child(4)){grid-auto-flow:column;grid-template:repeat(var(--r2),auto)/repeat(2,minmax(0,1fr));gap:6px 8px}
       .stage:not(.narrow-hud):not(.mobile-toolbar) .r-card:not(.details-open) .result-ranks:not(.team-ranks):has(.result-rank:nth-child(4)) .result-rank{grid-template-columns:28px 21px minmax(2.6em,1fr) minmax(0,max-content)}
       .stage:not(.narrow-hud):not(.mobile-toolbar) .result-ranks.team-ranks .rank-identity{--rank-start:0px}
     }
@@ -1577,9 +1572,8 @@
         <button type="button" class="fold-head" id="foldHeadRoster" aria-expanded="false" aria-controls="foldBodyRoster" onclick="toggleSettingCard('Roster')"><span class="fold-title"><span class="settings-step" id="foldStepRoster" aria-hidden="true">02</span>누가 하나요?</span><span class="fold-summary" id="foldSummaryRoster"></span><svg class="fold-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div id="rosterSummaryCards" hidden><div class="participant-chips" id="participantChips" role="list" aria-label="참가자별 캐릭터"></div></div>
         <div class="fold-body" id="foldBodyRoster" hidden>
-        <div class="names-help-wrap" id="rosterHelpWrap"><div class="names-heading"><div class="names-title"><label class="sec-label" for="participantsInput">명단 입력</label><button type="button" class="names-help" id="btnRosterHelp" aria-label="명단 입력 방법" aria-controls="rosterHelpText" aria-describedby="rosterHelpText" aria-expanded="false">ⓘ</button></div><button type="button" class="text-action" id="btnLoadNames" onclick="loadPreviousNames()" hidden>이전 명단 불러오기</button></div><p class="names-help-text" id="rosterHelpText" hidden>쉼표, 줄바꿈, 띄어쓰기로 나눠요. 이름에 띄어쓰기가 있으면 쉼표를 써 주세요. <b>상기*2</b>처럼 쓰면 상기가 두 번 나와요. 30명까지 할 수 있어요.</p></div>
+        <div class="names-help-wrap" id="rosterHelpWrap"><div class="names-heading"><div class="names-title"><label class="sec-label" for="participantsInput">명단 입력</label><button type="button" class="names-help" id="btnRosterHelp" aria-label="명단 입력 방법" aria-controls="rosterHelpText" aria-describedby="rosterHelpText" aria-expanded="false">ⓘ</button></div></div><p class="names-help-text" id="rosterHelpText" hidden>쉼표, 줄바꿈, 띄어쓰기로 나눠요. 이름에 띄어쓰기가 있으면 쉼표를 써 주세요. <b>상기*2</b>처럼 쓰면 상기가 두 번 나와요. 30명까지 할 수 있어요.</p></div>
         <textarea id="participantsInput" rows="2" maxlength="2000" autocomplete="off" placeholder="EX) 상기, 윤재, 석진, 복음, 병화, 찬영" aria-label="참가자 이름" aria-describedby="countMeta" onbeforeinput="onNamesBeforeInput(event)" oninput="onNamesInput(event)" oncompositionend="onNamesInput()" onfocus="syncRosterCardVisibility(true)" onblur="syncRosterCardVisibility(false)"></textarea>
-        <div class="recents" id="recents" hidden></div>
         <div class="names-meta"><span id="noticeMsg" class="notice-msg" aria-live="polite"></span><span id="countMeta"></span></div>
         <div id="rosterOpenCards"><div class="participant-chips" id="participantOpenChips" role="list" aria-label="참가자별 캐릭터"></div></div>
         <div class="btn-row compact-actions roster-actions" id="rosterTools">
@@ -1762,7 +1756,7 @@
   <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
     <div class="record-heading"><h2 id="privacyTitle">개인정보 및 데이터 이용 안내</h2><button type="button" class="icon-btn" aria-label="닫기" onclick="document.getElementById('privacyDialog').close()">×</button></div>
     <p>2026년 12월 23일 · 아레나 배틀로얄 (한판내기)</p>
-    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단과 설정은 경기 실행을 위해 브라우저에 저장됩니다. 지난번 멤버를 바로 고를 수 있도록 최근에 경기한 명단을 세 개까지 저장해 한판내기의 다른 게임과 함께 쓰며, 지난번 멤버 옆의 × 버튼이나 브라우저 사이트 데이터 삭제로 지울 수 있습니다. 결과 창에 보여 주는 오늘 당첨 횟수도 이 브라우저에만 하루 동안 저장하며, 결과 창의 지우기로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
+    <h3>참가자 명단과 녹화</h3><p>닉네임 사용을 권장합니다. 명단은 따로 저장하지 않아 페이지를 새로 열면 사라집니다. 결과 창에 보여 주는 오늘 당첨 횟수만 이름과 함께 이 브라우저에 하루 동안 저장하며, 결과 창의 지우기로 지울 수 있습니다. 게임 전용 서버로 명단이나 녹화 파일을 업로드하지 않습니다. 공유 링크와 결과에는 명단이 포함될 수 있으므로 공유 대상에 주의하세요. 예전에 만든 공유 링크는 주소에 이름이 그대로 들어 있어 페이지를 열 때 접속 기록에 남을 수 있습니다.</p>
     <h3>방문 통계 및 외부 서비스</h3><p>Google Analytics 4로 방문 및 게임 이용 통계를 분석합니다. 쿠키·기기와 브라우저 정보·이용 기록 등이 Google에 의해 처리될 수 있습니다. 게임 이벤트에는 명단을 넣지 않습니다. 광고 개인 최적화와 Google Signals 수집은 이 페이지의 설정에서 비활성화합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 처리 안내</a>에서 자세한 정보를 확인할 수 있습니다. GitHub Pages 및 jsDelivr는 페이지·폰트 제공을 위한 연결 정보를 처리할 수 있습니다.</p>
     <p>카카오톡 공유 버튼을 누르면 그때 카카오 SDK를 불러와 결과 문구(참가자 이름 포함)와 링크를 카카오(카카오톡)로 전달합니다. 카카오의 정책이 적용됩니다.</p>
     <p>후원(LinkTo) 및 건의하기(Google Forms)는 외부 서비스로 이동합니다. 해당 서비스의 정책이 적용되며, 건의 내용에 이름·연락처·계좌번호 등 개인정보를 입력하지 마세요.</p>
@@ -1841,7 +1835,7 @@
         <details><summary>최대 몇 명까지 참가할 수 있나요?</summary><p>2명부터 30명까지 할 수 있어요. 더 많이 붙여 넣으면 앞에서부터 30명만 들어가요. 줄 앞에 붙은 ‘1. ’, ‘2) ’ 같은 번호는 알아서 지워요.</p></details>
         <details><summary>캐릭터 색상이나 도형에 따라 유리한가요?</summary><p>아니요. 모양과 색은 서로 알아보기 쉽게 하려고 다르게 한 거예요. 힘은 모두 같아요.</p></details>
         <details><summary>대결 영상을 저장할 수 있나요?</summary><p>네. 녹화 버튼을 누르면 영상을 파일로 저장할 수 있어요. 브라우저에 따라 안 되는 곳도 있고 파일 형식도 달라요.</p></details>
-        <details><summary>참가자 명단은 서버에 저장되나요?</summary><p>아니요. 이름을 서버로 보내지 않아요. 이 브라우저에 저장되고 공유 링크에도 들어가니 별명을 쓰는 게 좋아요.</p></details>
+        <details><summary>참가자 명단은 서버에 저장되나요?</summary><p>아니요. 이름을 서버로 보내지 않아요. 공유 링크에는 들어가니 별명을 쓰는 게 좋아요.</p></details>
       </div>
 
       <div class="about-cta">
@@ -2811,7 +2805,7 @@
       closeMobileMenu();
       if(action==='settings'){setMobileSettings(true);return;}
       if(action==='record'){if(!recordingSupported()&&lastRecording)openRecordingSaveDialog();else toggleRecording();return;}
-      if(action==='reset'){if(!running&&!pendingResult&&window.confirm('현재 명단과 이전에 저장한 명단을 초기화할까요?'))clearParticipants();return;}
+      if(action==='reset'){if(!running&&!pendingResult&&window.confirm('명단을 지울까요?'))clearParticipants();return;}
       if(action==='sound'){openSoundDialog();return;}
       if(action==='focus'){
         const layout=$('gameLayout');
@@ -3345,7 +3339,7 @@
       setText('foldSummaryRoster',isSampleInput()?'':`${n}명`);
       $('foldSummaryRoster').dataset.incomplete=String(n<2);
       renderParticipantChips(names);
-      {const empty=isSampleInput();for(const id of ['rosterOpenCards','rosterTools'])if($(id))$(id).hidden=empty;if(empty&&$('rosterSummaryCards'))$('rosterSummaryCards').hidden=true;renderRecents();}
+      {const empty=isSampleInput();for(const id of ['rosterOpenCards','rosterTools'])if($(id))$(id).hidden=empty;if(empty&&$('rosterSummaryCards'))$('rosterSummaryCards').hidden=true;}
       setText('foldExtraTitle',gameMode==='rank'?'당첨 순위':'팀 편성');
       let validExtra=true;
       if(gameMode==='team'){
@@ -3380,7 +3374,6 @@
       for (const id of ['btnStart','btnStageStart']) { const b=$(id); if(b) { const label=b.querySelector('.start-label'); if(label) label.textContent=!gameMode?'당첨 방식을 골라 주세요':'게임 시작'; } }
       updateStartBrief(count, validRanks);
       syncMatchControls();
-      updatePreviousNamesButton();
       syncSettingCards();
     }
 
@@ -5422,11 +5415,10 @@
       try { if (typeof window.gtag === 'function') window.gtag('event', name, { game: 'arena', ...(params || {}), ...(params?.game_mode==='rank' && lastOnly ? { game_mode: 'last' } : {}), page_location: typeof analyticsLocation === 'string' ? analyticsLocation : location.origin + location.pathname, page_referrer: typeof analyticsReferrer === 'string' ? analyticsReferrer : '' }); } catch (_) {}
     }
 
-    // ================= 공유 링크·최근 명단 =================
+    // ================= 공유 링크 =================
     const SITE_URL = 'https://hanpannaegi.github.io/arena-royale/';
-    const STORE_KEY = 'arenaRoyale.last';
-    // Last real roster shared with the coin and treadmill games (this browser only).
-    const SHARED_ROSTER_KEY = 'hanpannaegi.roster';
+    // 명단과 설정은 저장하지 않는다. 예전 버전이 남긴 것은 지운다
+    try { for (const k of ['arenaRoyale.last', 'hanpannaegi.roster']) localStorage.removeItem(k); } catch (_) {}
     let matchShareUrl=SITE_URL;
     // Optional bet description ("오늘 커피 살 사람"): shown on the result, copied text and image. Never sent to analytics.
     let matchSample=true;
@@ -5484,20 +5476,6 @@
       if(await copyText(valid?buildShareUrl():SITE_URL,'게임 링크를 복사했어요.'))track('copy_link',{game_mode:gameMode,map_name:mapChoice});
     }
 
-    function saveSettings() {
-      try {
-        let ta = null;
-        if (teamPickMode === 'manual') {
-          const names = parsePlayers().slice(0, MAX_PLAYERS);
-          const map = ensureTeamPreview(names);
-          ta = names.map((_, i) => i).filter((i) => map.get(i) === 'A').join('.');
-        }
-        const rosterText = String($('participantsInput')?.value || '').trim().slice(0, 2000);
-        if (rosterText) { const same = (a, b) => parsePlayers(a).sort().join() === parsePlayers(b).sort().join(); storeRosters([rosterText, ...savedRosters().filter((q) => !same(q, rosterText))]); }
-        localStorage.setItem(STORE_KEY, JSON.stringify({ names: $('participantsInput')?.value || '', mode: gameMode, map: mapChoice, rank: targetRank, ranks: selectedRanks.slice(), count: winCount, tm: teamPickMode, ta }));
-      } catch (_) {}
-    }
-
     function restoreSettings() {
       let cfg = null;
       try {
@@ -5536,72 +5514,18 @@
       if(cfg.fromUrl){try{const sp=new URLSearchParams(location.search);['n','m','map','r','rs','last','c','tm','ta','t'].forEach(k=>sp.delete(k));const qs=sp.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));}catch(_){}setTimeout(()=>showToast('친구가 보낸 명단을 불러왔어요'),400);}
     }
 
-    // 지난번 멤버: 최근 세 묶음까지. 다섯 게임이 같은 저장 칸을 쓴다
-    function savedRosters() {
-      try { const v = JSON.parse(localStorage.getItem(SHARED_ROSTER_KEY) || 'null'); return [v?.names, ...(Array.isArray(v?.more) ? v.more : [])].filter((q) => typeof q === 'string' && q.trim()).map((q) => q.trim().slice(0, 2000)).slice(0, 3); } catch (_) { return []; }
-    }
-    function storeRosters(list) {
-      try { if (list.length) localStorage.setItem(SHARED_ROSTER_KEY, JSON.stringify({ names: list[0], more: list.slice(1, 3), at: Date.now() })); else localStorage.removeItem(SHARED_ROSTER_KEY); } catch (_) {}
-    }
-    function renderRecents() {
-      const box = $('recents'); if (!box || headlessMode) return;
-      const list = isSampleInput() ? savedRosters() : [];
-      box.hidden = !list.length;
-      const key = list.join('\n'); if (box.dataset.key === key) return; box.dataset.key = key; box.textContent = '';
-      if (list.length) box.appendChild(el('p', null, '지난번 멤버'));
-      for (const q of list) {
-        const who = parsePlayers(q), row = el('div'), pick = el('button', 'pick'), drop = el('button', 'drop', '×');
-        pick.type = drop.type = 'button'; pick.title = '지난번 멤버 불러오기'; drop.title = '이 명단 지우기'; drop.setAttribute('aria-label', who.slice(0, 3).join(', ') + ' 명단 지우기');
-        pick.append(el('span', null, who.join(', ')), el('small', null, who.length + '명'));
-        pick.onclick = () => { if (running || pendingResult) return; const { text, dropped } = truncateRoster(q); $('participantsInput').value = text && dropped ? text : q; onNamesInput(); if (dropped) setText('noticeMsg', rosterTrimMessage(dropped)); track('load_previous_names'); };
-        drop.onclick = () => { storeRosters(savedRosters().filter((v) => v !== q)); renderRecents(); };
-        row.append(pick, drop); box.appendChild(row);
-      }
-    }
-    function getPreviousNames() {
-      try {
-        const shared = JSON.parse(localStorage.getItem(SHARED_ROSTER_KEY) || 'null');
-        if (typeof shared?.names === 'string' && shared.names.trim()) return shared.names.slice(0, 2000);
-      } catch (_) {}
-      try {
-        const cfg = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-        return typeof cfg?.names === 'string' ? cfg.names.slice(0, 2000) : '';
-      } catch (_) { return ''; }
-    }
-
-    function updatePreviousNamesButton() {
-      const b = $('btnLoadNames');
-      if (!b) return;
-      b.hidden = true;
-      b.disabled = running || Boolean(pendingResult);
-    }
-
-    function loadPreviousNames() {
-      if (running || pendingResult) return;
-      const ta = $('participantsInput');
-      if (!ta) return;
-      const previous = getPreviousNames();
-      if (!previous) return;
-      if (ta.value.trim() && !window.confirm('현재 입력한 명단을 이전 명단으로 바꿀까요?')) return;
-      const {text,dropped}=truncateRoster(previous);
-      ta.value = text && dropped ? text : previous.slice(0,2000);
-      onNamesInput();
-      if(dropped)setText('noticeMsg',rosterTrimMessage(dropped));
-    }
-
     function clearParticipants() {
       if (running || pendingResult) return;
       const ta = $('participantsInput');
       // Keep what was cleared for a few seconds so an accidental tap can be undone.
-      let stored = null, shared = null; try { stored = localStorage.getItem(STORE_KEY); shared = localStorage.getItem(SHARED_ROSTER_KEY); } catch (_) {}
-      const undo = { value: ta ? ta.value : '', stored, shared };
+      const before = ta ? ta.value : '';
       if (ta) ta.value = '';
       acceptedRosterInput='';
       sampleOrder=SAMPLE_NAMES.slice();
       teamPreview = null;
-      try{localStorage.removeItem(STORE_KEY);if(location.hash||new URLSearchParams(location.search).has('n'))history.replaceState(null,'',location.pathname);}catch(_){}
+      try{if(location.hash||new URLSearchParams(location.search).has('n'))history.replaceState(null,'',location.pathname);}catch(_){}
       resetMatch();
-      if (!undo.value.trim() && !undo.stored && !undo.shared) return;
+      if (!before.trim()) return;
       const msg = $('noticeMsg');
       if (!msg) return;
       msg.textContent = '';
@@ -5610,9 +5534,7 @@
       back.type = 'button';
       back.onclick = () => {
         if (running || pendingResult) return;
-        try { if (undo.stored) localStorage.setItem(STORE_KEY, undo.stored); if (undo.shared) localStorage.setItem(SHARED_ROSTER_KEY, undo.shared); } catch (_) {}
-        if (ta) { ta.value = undo.value; onNamesInput(); }
-        else refreshSetupPreview();
+        ta.value = before; onNamesInput();
       };
       msg.appendChild(back);
       clearTimeout(clearParticipants._t);
@@ -5638,8 +5560,6 @@
         if (ca === 0 || cb === 0) { setOpenSettingCards(['Roster','Extra']); setText('noticeMsg', '두 팀 모두 한 명은 있어야 해요.'); return; }
       }
       headlessMode = false;
-      // A sample round must not overwrite the user's previous real participant list.
-      if (!isSampleInput()) saveSettings();
       matchShareUrl=buildShareUrl();
       matchSample=isSampleInput();
       if (mapChoice === 'random') {
@@ -5909,7 +5829,7 @@
     }
     function unifiedResultRanks(res,indices){
       const list=res.rankingFighters,winSet=new Set(indices),group=el('div','result-ranks'+(res.mode==='team'?' team-ranks':''));
-      group.setAttribute('role','list');group.setAttribute('aria-label','최종 순위');group.tabIndex=0;
+      group.setAttribute('role','list');group.setAttribute('aria-label','최종 순위');group.tabIndex=0;group.style.setProperty('--r2',Math.ceil(list.length/2));
       list.forEach((f,i)=>{const win=winSet.has(i),row=el('div','result-rank'+(win?' is-winner':''));
         if(res.mode==='team'){const blue=f.team==='A';row.style.setProperty('--team-note',blue?'#93c5fd':'#fdba74');row.style.setProperty('--team-border',blue?'#385a80':'#805637');row.style.setProperty('--team-bg',blue?'#192b41':'#38271d');}
         row.setAttribute('role','listitem');const identity=res.mode==='team'?el('div','rank-identity'):row;
@@ -9348,8 +9268,7 @@
       if (running && now < countdownUntil) {
         const left = countdownUntil - now;
         const n = Math.ceil(left / 900);
-        const frac = (left % 900) / 900;
-        text = String(n); color = '#ffffff'; k = 1; big = 1 + frac * 0.6;
+        text = String(n); k = 1;
         if (drawAnnounce._last !== n) { drawAnnounce._last = n; sfx(n===1?'ready':'count',0,1.18-n*0.09); }
       } else if (running && drawAnnounce._last !== 0 && countdownUntil > 0 && !pendingResult) {
         drawAnnounce._last = 0;
@@ -9377,17 +9296,29 @@
         ctx.textAlign='center';ctx.textBaseline='middle';if(sub){ctx.font=font(700,16);ctx.fillStyle='#ffd35c';ctx.fillText(sub,0,-size*.5-lab+6);}
         ctx.font=font(900,size);ctx.fillStyle=color;ctx.fillText(text,0,size*.08+4,w-32);ctx.restore();return;
       }
-      const base = Math.min(viewW, viewH) * (countdown ? 0.11 : 0.075);
+      if (countdown) {
+        // 다른 네 게임의 3, 2, 1과 같은 모양: 숫자가 크게 떨어지며 박히고 고리가 퍼진다
+        const calm=calmMotion(), f=1-((countdownUntil-now)%900)/900, z=Math.max(104,Math.min(270,Math.min(viewW,viewH)*.3)), k3=(1-Math.min(1,f/.24))**3, tone='#60a5fa';
+        ctx.save();ctx.translate(viewW/2,arenaCenterY);
+        const shade=ctx.createRadialGradient(0,0,z*.1,0,0,z*.95);shade.addColorStop(0,'rgba(5,10,24,.65)');shade.addColorStop(1,'rgba(5,10,24,0)');
+        ctx.globalAlpha=Math.min(1,f*8,(1-f)*5);ctx.fillStyle=shade;ctx.fillRect(-z,-z,z*2,z*2);
+        if(!calm){const e=1-(1-Math.min(1,f*1.5))**3;ctx.globalAlpha=(1-e)*.9;ctx.strokeStyle=tone;ctx.lineWidth=z*.075*(1-e)+1;ctx.beginPath();ctx.arc(0,0,z*(.42+.5*e),0,Math.PI*2);ctx.stroke();}
+        const grow=calm?1:1+1.15*k3-.1*Math.max(0,(f-.8)/.2);ctx.scale(grow,grow);ctx.globalAlpha=Math.min(1,f*9,(1-f)*6);
+        ctx.font=`900 ${z}px 'Pretendard', 'Apple SD Gothic Neo', sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+        ctx.shadowColor=tone;ctx.shadowBlur=stageArea.classList.contains('visual-lite')?0:z*.2;ctx.strokeStyle=tone;ctx.lineWidth=z*.07;ctx.strokeText(text,0,z*.04);
+        ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.fillText(text,0,z*.04);ctx.restore();return;
+      }
+      const base = Math.min(viewW, viewH) * 0.075;
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, k));
       const hudBottom = parseFloat(getComputedStyle(stageArea).getPropertyValue('--hud-bottom')) || 54;
-      ctx.translate(viewW / 2, countdown ? arenaCenterY : Math.max(hudBottom + 110, viewH * 0.22));
+      ctx.translate(viewW / 2, Math.max(hudBottom + 110, viewH * 0.22));
       ctx.scale(big, big);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = `800 ${base}px 'Pretendard', 'Apple SD Gothic Neo', sans-serif`;
       ctx.lineJoin = 'round';
-      if(hero && !countdown){
+      if(hero){
         const w=Math.min(viewW*.76,ctx.measureText(text).width)+base*.85;
         ctx.fillStyle='rgba(3,7,19,.79)';
         roundRect(-w/2,-base*.78,w,base*(sub?1.98:1.56),base*.32);ctx.fill();
@@ -9553,7 +9484,7 @@
       const font=(w,z)=>`${w} ${z}px 'Pretendard', 'Apple SD Gothic Neo', sans-serif`;
       const team=gameMode==='team', alive=fighters.filter(f=>f.alive).sort((a,b)=>team&&a.team!==b.team?(a.team<b.team?-1:1):a.origIdx-b.origIdx);
       const placed=pendingResult?.rankingFighters, order=placed||[...alive,...eliminatedOrder.slice().reverse()];
-      const won=placed?new Set(resultWinnerIndices(pendingResult)):null, out=placed||n>alive.length;
+      const won=placed?new Set(resultWinnerIndices(pendingResult)):null, out=!firstOut()&&(placed||n>alive.length);
       // 체력이 가장 적은 한 명만 붉게 짚는다
       const weak=placed||now<countdownUntil?null:alive.reduce((a,b)=>!a||b.hp/b.maxHp<a.hp/a.maxHp?b:a,null), risk=weak&&weak.hp<weak.maxHp*.3?weak:null;
       const z=n>12?narrow?10.5:13:narrow?n>8?12:13:n>8?15:17, x=narrow?12:16, y=labelTopPx+(narrow?4:12)+(team?18:0);
@@ -9573,7 +9504,7 @@
           if(f===watched){ctx.strokeStyle='rgba(255,255,255,.82)';ctx.lineWidth=1.3;ctx.stroke();}
         }
         ctx.globalAlpha=(done?.5:1)*(to-q>h*.15?.3:1);
-        if(rank){ctx.textAlign='right';ctx.font=font(800,z);ctx.fillStyle=hit?'#ffd24a':'#aebbe0';ctx.fillText(rank,x+3+nw,v+.5);}
+        if(rank&&out){ctx.textAlign='right';ctx.font=font(800,z);ctx.fillStyle=hit?'#ffd24a':'#aebbe0';ctx.fillText(rank,x+3+nw,v+.5);}
         ctx.save();ctx.translate(x+7+nw+z*.5,v);shapePath(f.shape,z*.44);ctx.fillStyle=f.color;ctx.fill();ctx.restore();
         ctx.textAlign='left';ctx.font=font(700,z);ctx.fillStyle=hit?'#ffe9a8':'#fff';ctx.fillText(names[i],x+7+nw+z*1.18,v+.5);
         ctx.globalAlpha=1;
