@@ -592,7 +592,7 @@ async function checkQuickPrize(browser,url) {
       openSoundDialog();
       return [first,second,visible,names===expected,prizeLabel([5],5),paused,running,!!lastResult];
     });
-    assert.deepEqual(outcome,[false,true,true,true,'꼴찌(5등) 당첨',true,true,false]);
+    assert.deepEqual(outcome,[false,true,true,true,'꼴찌(5등) 걸림',true,true,false]);
     await page.evaluate(()=>$('soundDialog').close());
     await page.waitForFunction(()=>!paused);
     // "먼저 떨어진 1명" ends on the first elimination and never ranks the survivors.
