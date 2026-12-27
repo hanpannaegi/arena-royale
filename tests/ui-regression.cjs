@@ -350,7 +350,7 @@ async function checkLayout(browser, url, label, options) {
     await page.keyboard.insertText(',추가');
     assert.equal(await input.inputValue(), full);
     assert.equal(await page.locator('#countMeta').textContent(), '총 30명');
-    assert.equal(await page.locator('#noticeMsg').textContent(), '30명까지만 참가 가능합니다.');
+    assert.equal(await page.locator('#noticeMsg').textContent(), '30명까지만 할 수 있어요.');
     // A pasted list past 30 keeps the first 30 entries and says how many were left out.
     await input.fill('가,나');
     await input.evaluate(e => {
@@ -360,7 +360,7 @@ async function checkLayout(browser, url, label, options) {
     });
     assert.equal(await page.locator('#countMeta').textContent(), '총 30명');
     assert.equal(await page.evaluate(() => parsePlayers().slice(-1)[0]), 'p28');
-    assert.equal(await page.locator('#noticeMsg').textContent(), '30명까지만 참가할 수 있어 7명은 제외했어요.');
+    assert.equal(await page.locator('#noticeMsg').textContent(), '30명까지라 뒤에 7명은 빠졌어요.');
     const roster = await page.evaluate(()=>{
       const pasted=truncateRoster(Array.from({length:31},(_,i)=>'김 민수'+i).join('\n'));
       return [parsePlayers(pasted.text).length,pasted.dropped,parsePlayers('민수*30').length,
@@ -376,7 +376,7 @@ async function checkLayout(browser, url, label, options) {
     assert.equal(await page.locator('#countMeta').textContent(), '총 2명');
     await input.fill('철수');
     assert.equal(await page.locator('#btnStart').isDisabled(), true);
-    assert.equal(await page.locator('#startBrief').textContent(), '1명 더 입력하면 시작할 수 있어요');
+    assert.equal(await page.locator('#startBrief').textContent(), '1명만 더 적으면 시작할 수 있어요');
     await input.fill('민수,지우,아영,찬민');
     assert.equal(await page.locator('#participantOpenChips .name-chip').count(), 4);
 
@@ -420,7 +420,7 @@ async function checkLayout(browser, url, label, options) {
       await card.waitFor({ state: 'visible' });
       assert.equal(await card.locator('.result-rank').count(), 4);
       if (await page.evaluate(() => mapChoice !== 'random')) {
-        assert.match(await card.locator('.result-remap').textContent(), /같은 참가자/);
+        assert.match(await card.locator('.result-remap').textContent(), /같은 멤버/);
       }
       assert.equal(await card.locator('.result-damage-note').count(), 0);
       if (mode === 'champion') {
@@ -594,7 +594,7 @@ async function checkQuickPrize(browser,url) {
       const rows=Array.from(document.querySelectorAll('.result-rank'));
       return [lastResult.ranking.slice(-2).join(),[fighters[1].name,fighters[0].name].join(),
         rows.slice(-2).every(r=>r.classList.contains('same-tick')),
-        document.querySelector('.result-list-head').textContent.includes('처리 순서')];
+        document.querySelector('.result-list-head').textContent.includes('먼저 센')];
     });
     assert.equal(finish[0],finish[1]);
     assert.deepEqual(finish.slice(2),[true,true]);
