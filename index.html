@@ -1547,7 +1547,8 @@
     .r-actions{grid-template-columns:repeat(12,1fr)!important;gap:8px!important;display:grid!important}.r-actions>*{grid-column:span 12}.r-actions>.btn-start,.r-actions>.result-kakao{grid-column:span 6!important;min-height:50px}.r-actions>.result-mini{grid-column:span 4!important}.r-actions:has(>.result-mini:nth-of-type(5))>.result-mini{grid-column:span 3!important}.result-cross{display:contents!important}.result-cross>.result-mini{grid-column:span 4!important}.r-actions:has(>.result-mini:nth-of-type(5)) .result-cross>.result-mini{grid-column:span 3!important}
     .r-actions .result-mini{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px!important;padding:7px 2px 6px!important;font-size:12px!important;font-weight:600!important;color:#c9d6ef!important;background:#ffffff0a!important;border:1px solid #ffffff14!important;border-radius:12px!important;text-decoration:none;white-space:nowrap;letter-spacing:-.03em;margin:0!important}.r-actions .result-mini svg{width:20px;height:20px}
     @media(max-width:400px){.r-actions .result-mini{font-size:11px!important;letter-spacing:-.06em}}
-    @media(min-width:881px) and (min-height:531px){.app-wrap:not(.sidebar-collapsed):not(.touch-layout) #btnStageStart{display:none!important}}
+    @media(min-width:881px) and (min-height:531px){.combat-announcement strong{font-size:20px}.combat-announcement small{font-size:15px}.combat-announcement{padding:9px 20px}}
+    @media(max-width:480px){.hud .alive-word{display:none}}
 </style>
 </head>
 <body>
@@ -1977,6 +1978,15 @@
       overload:'5초 동안 상대가 전기 벽에 닿으면 더 아파요.',
       steel:'체력을 7 채워요. 6초 동안 자기장과 벽에 55% 덜 다치고 덜 밀려나요.'
     };
+    // 경기 중 위쪽 가운데에 두 줄로 띄우는 짧은 설명
+    const ITEM_TIP={shield:'잠깐 맞아도 안 아파요!',rage:'더 세게 때려요!',bomb:'주변을 밀어내요!',frost:'주변이 느려져요!',chain:'번개가 두 명을 때려요!',drain:'때린 만큼 체력을 얻어요!',mirror:'맞으면 되돌려줘요!',dash:'상대에게 돌진해요!',magnet:'아이템이 끌려와요!',ghost:'때려도 안 맞아요!',blink:'상대와 자리를 바꿔요!',swap:'상대와 체력을 바꿔요!',clone:'분신 둘이 같이 싸워요!',giant:'몸이 커지고 세져요!',vortex:'끌어모았다가 날려요!',fuse:'떠넘기지 못하면 터져요!',rewind:'3초 전으로 돌아가요!',meteor:'운석이 떨어져요!',prism:'빛줄기를 세 번 쏴요!',phoenix:'지나간 자리에 불이 나요!',blizzard:'밀어내고 느리게 해요!',nova:'모두를 날려 보내요!',echo:'포털에서 분신이 나와요!',levitate:'무너진 바닥도 괜찮아요!',overload:'전기 벽이 더 아파져요!',steel:'덜 다치고 덜 밀려나요!'};
+    const MAP_TIP={neon:'빨간 선이 뜨면 레이저가 와요!',lava:'땅이 터지고 용암이 남아요!',ice:'미끄럽고 범퍼에 튕겨요!',space:'블랙홀이 빨아들여요!',rift:'포털로 들어가면 반대편이에요!',collapse:'금이 간 바닥은 무너져요!',prison:'벽에 전기가 켜져요!',compress:'벽이 점점 좁아져요!'};
+    // 여럿이 잇달아 주우면 읽을 틈이 없으니, 앞의 안내가 웬만큼 보인 뒤에만 바꾼다
+    let itemTipAt=-1e9;
+    function itemTip(f,it){
+      if(headlessMode||!ITEM_TIP[it.type]||simTime-itemTipAt<2300)return;
+      itemTipAt=simTime;doAnnounce(`${clipText(f.name,6)} · ${it.label}`,ITEM_TIP[it.type],it.color,false,2300);
+    }
     // 설명을 쉬운 말로 써도 '회복'으로 찾을 수 있게 한다
     const HEALS=['shield','drain','blink','fuse','rewind','steel'];
     function renderItemGuide(){
@@ -2083,7 +2093,8 @@
 
     let viewW = 640, viewH = 560, dpr = 1, worldScale = 1, arenaCenterY = 280, labelTopPx = 0;
     let currentMapKey = 'neon';
-    let mapChoice = 'random';
+    // 처음에는 규칙이 가장 쉽고 역전이 자주 나오는 네온 콜로세움으로 시작한다
+    let mapChoice = 'neon', mapPicked = false;
     let gameMode = '';
     let targetRank = 1;
     let winCount = 1;
@@ -2123,7 +2134,7 @@
       const pressure=weight*({ice:.32,space:.6,lava:.84,collapse:.9,compress:1.15}[map]||1);
       return {pressure, supply:8000-1500*weight, phase:12-3*weight, soft:1};
     }
-    let pace=matchPace(2,'neon',false), duelStart=0;
+    let pace=matchPace(2,'neon',false), duelStart=0, lastOutSim=-1e9;
     let duelScale = 1, supplyDone = false, comebackShown = 0, lastToastKey = '', lastPlayedMap = '';
     let cam = { x: 0, y: 0, z: 1 };
     let announce = null;
@@ -3797,7 +3808,7 @@
 
     function selectMap(key) {
       if (running || pendingResult || (key !== 'random' && !Object.prototype.hasOwnProperty.call(MAP_CONFIGS, key))) return;
-      mapChoice = key;
+      mapChoice = key; mapPicked = true;
       if (key !== 'random') applyMap(key);
       setHudMap(key === 'random' ? '매번 다르게' : MAP_CONFIGS[key].name, key);
       renderMapTiles();
@@ -3920,11 +3931,11 @@
         const confirmed = selectedRanks.filter(r=>r>alive || (r===1 && alive===1)).length;
         add(viewW<=380?'걸림':'걸린 사람'); add(confirmed+'/'+winCount+'명', true);
       } else {
-        add('생존 '); add(String(alive), true); add(` / ${total}`);
+        pill.append(el('span','alive-word','생존 ')); add(String(alive), true); add(` / ${total}`);
       }
     }
 
-    // 경기 중에는 비워서 숨긴다(대기 중·경기 종료만 보인다)
+    // 단계가 오를수록 안전 구역이 빨리 좁아지고 장치가 자주 나온다
     function setPhaseHud(label) {
       const pill = $('hudPhasePill');
       if (pill) pill.hidden = !label;
@@ -4362,7 +4373,7 @@
       f.outBy = byName;
       const prev=eliminatedOrder[eliminatedOrder.length-1];
       if(prev && prev.outAt===now)prev.sameTick=f.sameTick=true;
-      eliminatedOrder.push(f);
+      eliminatedOrder.push(f); lastOutSim=simTime;
       if(watched===f)watched=null;
       syncWatchCards();
       if (killer) {
@@ -5222,6 +5233,7 @@
         itemFlash('reveal',f,now,850,{reward});
         it={...it,...reward};
       }
+      itemTip(f,it);
       if(!headlessMode) {
         const tier = ITEM_TIERS[it.tier];
         sfx(it.type,f.x);
@@ -5309,7 +5321,7 @@
       if (p <= currentPhase && reason !== 'sudden') return;
       currentPhase = p;
       if (headlessMode) return;
-      setPhaseHud('');
+      setPhaseHud(p + '단계');
       if (p > 1) sfx(p === 2 ? 'phase' : 'duel');
     }
 
@@ -5372,7 +5384,7 @@
       paused=false; acc=0; lastReal=0; drawAnnounce._last=null;
       silenceSound();
       savedBeat=0;
-      pace=matchPace(names.length,currentMapKey,gameMode==='team');pace.soft=firstOut()?FIRST_OUT_DAMAGE:1;duelStart=0;
+      pace=matchPace(names.length,currentMapKey,gameMode==='team');pace.soft=firstOut()?FIRST_OUT_DAMAGE:1;duelStart=0;lastOutSim=itemTipAt=-1e9;
       zoneRatio = 1; zoneR = WORLD_R;
       crown = { id: null, since: 0 };
       currentPhase = 0; suddenDeath = false;
@@ -5669,7 +5681,7 @@
         clearStickyToast();
         if (gameMode === 'team') doAnnounce(`${TEAM_INFO[pr.teams.winner].name} 팀 승리`, '', pr.teams.winner === 'A' ? '#93c5fd' : '#fdba74', true);
         else if (gameMode === 'rank') doAnnounce(pr.winners.length > 3 ? pr.winners.length + '명' : pr.winners.join(' · '), '걸렸다!', '#ffffff', true);
-        else doAnnounce(pr.ranking[0] || '', '우승', '#ffffff', true);
+        else doAnnounce(pr.ranking[0] || '', '걸렸다!', '#ffffff', true);
         sfx('win');
       }
     }
@@ -5965,7 +5977,7 @@
       };
       const icon = (b, path) => { b.className = 'btn result-mini'; const t = b.textContent; b.textContent = ''; b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="' + path + '"/></svg>'); b.appendChild(el('span', null, t)); };
       icon(copy, 'M8 8H20V21H8ZM4 16V3H15'); icon(image, 'M12 3V16M6 10L12 16 18 10M4 17V21H20V17');
-      actions.appendChild(again); actions.appendChild(kakao); actions.appendChild(copy); actions.appendChild(image); if (mapChoice !== 'random') { remap.textContent = '다른 아레나에서'; icon(remap, 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5'); actions.appendChild(remap); }
+      actions.appendChild(again); actions.appendChild(kakao); actions.appendChild(copy); actions.appendChild(image); if (mapPicked && mapChoice !== 'random') { remap.textContent = '다른 아레나에서'; icon(remap, 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5'); actions.appendChild(remap); }
       const score=todayTally(res);if(score)actions.prepend(score);
       card.appendChild(actions);card.appendChild(status);
       const cross = el('nav', 'result-cross');
@@ -6061,7 +6073,7 @@
       let headline;
       if (res.mode === 'team') { const w = res.teams.winner; headline = `${TEAM_INFO[w].name} 팀이 이겼어요! 다음 판은 어느 팀?`; }
       else if (res.mode === 'rank') headline = `${res.winners.slice(0,3).join(', ')}${res.winners.length>3?` 등 ${res.winners.length}명`:''} 걸렸다! 다음 판은 누구?`;
-      else headline = `${res.winners[0]} 우승! 다음 판은 누가 이길까?`;
+      else headline = `${res.winners[0]} 걸렸다! 다음 판은 누구?`;
       const title = clipText(headline, 60);
       const description = clipText(res.first ? `무사한 사람: ${res.ranking.slice(0,-1).join(', ')}` : `순위: ${res.ranking.join(' → ')}`, 90);
       if (kakaoShareSupported()) {
@@ -6092,7 +6104,7 @@
       } else if (res.mode === 'rank') {
         text = `[한판내기] 아레나 배틀로얄\n${prizeLabel(resultRanks(res),res.ranking.length)}: ${res.winners.join(', ')}\n순위: ${res.ranking.map((n, i) => `${i + 1}.${n}`).join(' ')}`;
       } else {
-        text = `[한판내기] 아레나 배틀로얄\n우승: ${res.winners[0]}\n순위: ${res.ranking.map((n, i) => `${i + 1}.${n}`).join(' ')}`;
+        text = `[한판내기] 아레나 배틀로얄\n걸린 사람: ${res.winners[0]}\n순위: ${res.ranking.map((n, i) => `${i + 1}.${n}`).join(' ')}`;
       }
       const ok=await copyText(`${text}\n\n같은 멤버로 다시 하기: ${res.shareUrl||SITE_URL}`,'결과를 복사했어요');
       if(ok)track('copy_result',{game_mode:res.mode});return ok;
@@ -6128,7 +6140,7 @@
       g.fillStyle = '#cbd5e1'; g.font = `600 34px ${FONT}`;
       g.fillText(fit((team ? '팀 대결 결과' : res.first ? '먼저 떨어진 1명' : res.mode === 'rank' ? '고른 등수' : '끝까지 남은 1명'), W - P * 2), W / 2, 160);
       g.fillStyle = accent; g.font = `800 30px ${FONT}`;
-      g.fillText(fit(team ? '승리 팀' : res.first ? '걸림' : res.mode === 'rank' ? prizeLabel(resultRanks(res),n) : '우승',W-P*2), W / 2, 214);
+      g.fillText(fit(team ? '승리 팀' : res.first ? '걸림' : res.mode === 'rank' ? prizeLabel(resultRanks(res),n) : '걸린 사람',W-P*2), W / 2, 214);
       g.fillStyle = '#f8fafc'; g.font = `800 66px ${FONT}`;
       const headline = team ? TEAM_INFO[w].name + ' 팀 승리' : indices.map((i) => list[i]?.name).filter(Boolean).join(' · ');
       g.fillText(fit(headline, W - P * 2), W / 2, 296);
@@ -6274,7 +6286,12 @@
         const ramp=.15;
         duelScale=Math.min(1.5,.30+Math.max(0,seconds-1.1)*ramp);
       } else {
-        duelScale=duel ? DUEL_DAMAGE : 1+pace.pressure*(t<12 ? .55 : .32);
+        duelScale=duel ? DUEL_DAMAGE : 1+pace.pressure*(t<12 ? .85 : .32);
+        // 한 명이 떨어지면 잠깐 모두가 덜 아프다. 탈락이 한꺼번에 몰리지 않고 하나씩 이어지게 한다
+        if(!duel && gameMode!=='team' && fighters.length>3){
+          const gap=Math.max(.9,Math.min(2.6,9/(fighters.length-2)));
+          duelScale*=Math.max(.12,Math.min(1,.12+.88*((now-lastOutSim)/1000-gap*.45)/(gap*.75)));
+        }
       }
 
       updateHazards(now, alive, dt);
@@ -9229,6 +9246,7 @@
       } else if (running && drawAnnounce._last !== 0 && countdownUntil > 0 && !pendingResult) {
         drawAnnounce._last = 0;
         sfx('fight');
+        itemTipAt=simTime+300;doAnnounce(MAP_CONFIGS[currentMapKey].name,MAP_TIP[currentMapKey],MAP_CONFIGS[currentMapKey].ring,false,2600);
       } else if (announce) {
         const e = (now - announce.t0) / announce.dur;
         if (e < 0) { updateCombatAnnouncement(null); return; }
@@ -9241,11 +9259,11 @@
       updateCombatAnnouncement(eventBadge ? text : null, sub, color, k, big);
       if (!text || eventBadge) return;
       if (hero && !countdown) {
-        // 우승 자막은 세 게임이 같은 모양을 쓴다
+        // 걸린 사람 자막은 다섯 게임이 같은 모양을 쓴다
         const tall=viewH>viewW, size=Math.max(30,Math.min(60,viewW*(tall?.105:.05))), font=(w,z)=>`${w} ${z}px 'Pretendard', 'Apple SD Gothic Neo', sans-serif`;
         ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,k));ctx.font=font(900,size);const w=Math.min(viewW*.92,Math.max(ctx.measureText(text).width+60,170)),lab=sub?20:0;
         const top=labelTopPx+12+size*.5+lab+14,solo=pendingResult&&gameMode!=='team'&&pendingResult.winners?.length===1&&pendingResult.winners[0]===pendingResult.ranking?.[0],champ=pendingResult?.first?pendingResult.rankingFighters.at(-1):gameMode==='champion'||solo?pendingResult?.rankingFighters[0]:null;
-        // 우승자 왕관 바로 위에 둔다. 위쪽에 자리가 없을 때만 화면 위에 붙인다
+        // 걸린 사람의 왕관 바로 위에 둔다. 위쪽에 자리가 없을 때만 화면 위에 붙인다
         const cx=champ?Math.max(w/2+10,Math.min(viewW-w/2-10,shot.x+champ.x*shot.s)):viewW/2,over=champ?shot.y+champ.y*shot.s-(gameMode==='champion'?champ.r*shot.s*2.7+16:pendingResult?.first?champ.r*shot.s*1.7+20:champ.r*shot.s+42)-size*.5-18:top;
         ctx.translate(cx,Math.max(top,over));ctx.scale(big,big);
         ctx.fillStyle='rgba(6,12,28,.92)';roundRect(-w/2,-size*.5-lab-14,w,size+lab+32,24);ctx.fill();ctx.strokeStyle='#ffd35c';ctx.lineWidth=2;ctx.stroke();
