@@ -304,7 +304,7 @@ async function checkLayout(browser, url, label, options) {
     assert.equal(await page.locator('#foldHeadMap').getAttribute('aria-expanded'), 'false');
     assert.equal(await page.locator('#btnStart').isEnabled(), true);
     assert.equal(await page.locator('#startBrief').textContent(), '', 'no summary line before anyone types a name');
-    assert.equal(await page.evaluate(() => mapChoice), 'random', 'a different arena every match by default');
+    assert.equal(await page.evaluate(() => mapChoice), 'neon', 'neon coliseum by default');
     assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.sidebar-main > .fold-card:not([hidden])')].map(e => e.id)), ['foldCardRoster', 'foldCardMode', 'foldCardMap'], 'who, which one, where');
     assert.equal(await page.locator('.hud .zone-pill').isVisible(), false, 'safe-zone figure hidden before the first match');
     if (label === 'mobile') {
@@ -426,7 +426,7 @@ async function checkLayout(browser, url, label, options) {
       await card.waitFor({ state: 'visible' });
       assert.equal(await card.locator('.result-rank').count(), 4);
       // The extra "other arena" button is only there when a fixed arena was picked.
-      assert.equal(await card.locator('.result-remap').count(), await page.evaluate(() => mapChoice !== 'random' ? 1 : 0));
+      assert.equal(await card.locator('.result-remap').count(), await page.evaluate(() => mapPicked && mapChoice !== 'random' ? 1 : 0));
       assert.equal(await card.locator('.result-damage-note').count(), 0);
       if (mode === 'champion') {
         // Read both boxes in one go: the card is still sliding in, so two separate reads can disagree by a few pixels.
