@@ -431,7 +431,8 @@ async function checkLayout(browser, url, label, options) {
       if (mode === 'champion') {
         // Read both boxes in one go: the card is still sliding in, so two separate reads can disagree by a few pixels.
         const [symbol, info] = await card.evaluate(c => ['.hero-symbol', '.hero-info'].map(q => { const r = c.querySelector(q).getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }));
-        assert.equal(await card.locator('.hero-emblem .hero-face').count(), 1, 'the winner keeps the face from the arena');
+        assert.equal(await card.locator('.hero-emblem .avatar').count(), 1, 'the winner is shown as the shape from the arena');
+        assert.equal(await card.locator('.hero-emblem svg:not(.crown-svg)').count(), 0, 'shapes have no face');
         const tall = await page.evaluate(() => matchMedia('(min-height:661px) and (min-width:861px),(min-height:700px)').matches);
         assert.ok(symbol && info && (tall ? info.y >= symbol.y + symbol.height - 1 : info.x >= symbol.x + symbol.width - 1), 'picture above the name, or beside it on short screens');
         assert.ok(await card.locator('.result-ranks').evaluate(e => e.scrollHeight <= e.clientHeight + 1), 'ranks never scroll inside the result window');
@@ -603,7 +604,7 @@ async function checkQuickPrize(browser,url) {
       for(let i=0;i<20000 && (running||pendingResult);i++){simTime+=STEP;updateSimulation(simTime);}
       const out=fighters.filter(f=>!f.alive),text=await new Promise(done=>{const save=copyText;copyText=async t=>{copyText=save;done(t);return true;};copyResult(lastResult);});
       return {link,out:out.length,pick:lastResult.winners.join()===out[0]?.name,safe:document.querySelector('.result-safe')?.textContent,ranks:document.querySelectorAll('.result-rank,.result-detail-toggle').length,
-        sad:!!document.querySelector('.hero-emblem.is-sad .hero-face'),text,names:fighters.filter(f=>f.alive).map(f=>f.origIdx).join()};
+        sad:!!document.querySelector('.hero-emblem.is-sad .avatar'),text,names:fighters.filter(f=>f.alive).map(f=>f.origIdx).join()};
     });
     assert.equal(early.out,1);assert.ok(early.pick&&early.sad);assert.equal(early.ranks,0);assert.match(early.safe,/모두 무사해요$/);
     assert.match(early.text,/먼저 떨어진 1명: [A-E]\n무사한 사람: /);assert.ok(!early.text.includes('순위'));
